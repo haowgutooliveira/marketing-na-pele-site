@@ -7,15 +7,10 @@ export const FOTO_HERO = {
   trabalho: { src: '/fotos/28.jpg', alt: 'Tatuador trabalhando no estúdio', legenda: 'Seu trabalho' },
   cliente: { src: '/fotos/36.jpg', alt: 'Mãos com dedos tatuados', legenda: 'Cliente certo' },
   raiox: { src: '/fotos/17.jpg', alt: 'Mãos tatuadas com anéis em fundo escuro', legenda: 'Seu perfil' },
-  passos: { src: '/fotos/04.jpg', alt: 'Tatuador com luvas pretas trabalhando' },
-  metodo: { src: '/fotos/20.jpg', alt: 'Tatuador preparando o equipamento' },
-  diagnostico: { src: '/fotos/03.jpg', alt: 'Máquina de tatuagem em uso' },
 }
 
 // fundos decorativos de CTA (alt vazio)
 export const FOTO_FUNDO = {
-  home: '/fotos/35.jpg',
-  diagnostico: '/fotos/18.jpg',
   blog: '/fotos/dor/anderson-perei.jpg',
   meio: '/fotos/dor/pascal-kuffer-.jpg',
   fim: '/fotos/dor/batupicture-13.jpg',

@@ -52,45 +52,11 @@ export const MODULOS = {
   },
 
   // módulos de seção: uma seção das telas escritas à mão, com HTML idêntico ao golden
-  SecaoSobre: {
-    campos: {
-      rotulo: campo('texto', true),
-      titulo: campo('texto', true),
-      foto: campo('imagem', true),
-      lead: campo('texto', true),
-      texto: campo('texto', true),
-      trajetoria: campo('lista'),
-      cta: campo('objeto', true),
-    },
-  },
-  SecaoMetodoTopo: {
-    campos: {
-      rotulo: campo('texto', true),
-      titulo: campo('texto', true),
-      lead: campo('texto', true),
-      foto: campo('imagem', true),
-      subtitulo: campo('texto', true),
-      passos: campo('lista', true),
-    },
-  },
   SecaoJornada: {
     campos: { titulo: campo('texto', true), etapas: campo('lista', true), cta: campo('objeto', true) },
   },
-  SecaoDiagnosticoTopo: {
-    campos: {
-      rotulo: campo('texto', true),
-      titulo: campo('texto', true),
-      destaque: campo('texto', true),
-      lead: campo('texto', true),
-      cta: campo('objeto', true),
-      foto: campo('imagem', true),
-    },
-  },
   SecaoComparar: {
     campos: { frase: campo('texto', true), fraseDestaque: campo('texto', true), colunas: campo('lista', true) },
-  },
-  SecaoListaSimples: {
-    campos: { titulo: campo('texto', true), lead: campo('texto', true), itens: campo('lista', true) },
   },
   SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true) } },
   SecaoFaq: { campos: { titulo: campo('texto', true), perguntas: campo('lista', true) } },

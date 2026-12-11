@@ -1,9 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
-import SecaoDiagnosticoTopo from '../SecaoDiagnosticoTopo.vue'
 import SecaoComparar from '../SecaoComparar.vue'
-import SecaoListaSimples from '../SecaoListaSimples.vue'
 import SecaoTextoEscuro from '../SecaoTextoEscuro.vue'
 import SecaoFaq from '../SecaoFaq.vue'
 import SecaoCtaFinal from '../SecaoCtaFinal.vue'
@@ -16,29 +14,6 @@ const montar = async (comp, props) => {
   return w
 }
 afterEach(() => w?.unmount())
-
-describe('SecaoDiagnosticoTopo (CF-16)', () => {
-  const dados = {
-    rotulo: 'Próximo passo',
-    titulo: 'Diagnóstico de',
-    destaque: 'Território',
-    lead: 'Mostra o caminho.',
-    cta: { texto: 'Começar pelo Raio-X', posicao: 'topo' },
-    foto: { src: '/fotos/03.jpg', alt: 'Máquina em uso' },
-  }
-  it('H1 com o destaque em amarelo, rótulo, lead e foto do JSON', async () => {
-    await montar(SecaoDiagnosticoTopo, dados)
-    expect(w.find('h1').text()).toBe('Diagnóstico de Território')
-    expect(w.find('h1 span').text()).toBe('Território')
-    expect(w.find('.rotulo').text()).toBe('Próximo passo')
-    expect(w.find('.lead').text()).toBe('Mostra o caminho.')
-    expect(w.find('img').attributes('alt')).toBe('Máquina em uso')
-  })
-  it('CTA do topo vai ao Raio-X com o texto do JSON', async () => {
-    await montar(SecaoDiagnosticoTopo, dados)
-    expect(w.find('.acoes a[href="/raio-x"]').text()).toBe('Começar pelo Raio-X')
-  })
-})
 
 describe('SecaoComparar (CF-16)', () => {
   const dados = {
@@ -63,15 +38,6 @@ describe('SecaoComparar (CF-16)', () => {
     expect(cols[0].classes()).not.toContain('comparar--azul')
     expect(cols[1].classes()).toContain('comparar--azul')
     expect(cols[1].find('li span').text()).toBe('→')
-  })
-})
-
-describe('SecaoListaSimples (CF-16)', () => {
-  it('H2, lead e itens na ordem', async () => {
-    await montar(SecaoListaSimples, { titulo: 'O que você recebe', lead: 'Para tatuadores.', itens: ['Um.', 'Dois.'] })
-    expect(w.find('h2').text()).toBe('O que você recebe')
-    expect(w.find('.lead').text()).toBe('Para tatuadores.')
-    expect(w.findAll('ul.lista-simples li').map((l) => l.text())).toEqual(['Um.', 'Dois.'])
   })
 })
 
