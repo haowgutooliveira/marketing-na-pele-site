@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "titulo": "Agenda por Evidência: o método | Marketing na Pele",
+    "descricao": "Antes de criar um post, auditamos quem já atrai o seu cliente ideal e produzimos só o que o mercado já provou que engaja.",
+    "caminho": "/metodo"
+  },
+  "components": [
+    {
+      "component": "SecaoMetodoTopo",
+      "data": {
+        "rotulo": "O método",
+        "titulo": "Agenda por Evidência",
+        "lead": "A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.",
+        "foto": { "src": "/fotos/20.jpg", "alt": "Tatuador preparando o equipamento" },
+        "subtitulo": "Como funciona",
+        "passos": [
+          {
+            "titulo": "Auditamos o mercado.",
+            "texto": "Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair."
+          },
+          {
+            "titulo": "Identificamos o que engajou.",
+            "texto": "O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova."
+          },
+          { "titulo": "Definimos a comunicação.", "texto": "Estilo, cliente-alvo e linguagem do seu perfil." },
+          { "titulo": "Desenhamos e implantamos a jornada.", "texto": "Seis etapas, do primeiro olhar à recomendação." }
+        ]
+      }
+    },
+    {
+      "component": "SecaoJornada",
+      "data": {
+        "titulo": "A jornada do cliente",
+        "etapas": [
+          { "nome": "Atrair", "texto": "O cliente certo encontra o seu trabalho." },
+          { "nome": "Ativar", "texto": "O perfil ajuda a decidir antes do primeiro \"oi\"." },
+          { "nome": "Converter", "texto": "Do orçamento ao sinal pago e à agenda marcada." },
+          { "nome": "Receita", "texto": "Mais valor por cliente, com preço posicionado." },
+          { "nome": "Recorrência", "texto": "O cliente volta para a próxima peça." },
+          { "nome": "Recomendação", "texto": "Quem gostou indica, de forma estruturada." }
+        ],
+        "cta": { "texto": "Ver isso aplicado no meu perfil", "posicao": "fim" }
+      }
+    }
+  ]
+}

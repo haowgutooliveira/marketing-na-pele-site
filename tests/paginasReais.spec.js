@@ -5,7 +5,10 @@ import { validarPaginas } from '../scripts/paginas.js'
 import PaginaModular from '../src/components/PaginaModular.vue'
 import { abrir } from './helpers.js'
 
-const MIGRADAS = [{ arquivo: 'sobre.json', rota: '/sobre', modulos: ['SecaoSobre'] }]
+const MIGRADAS = [
+  { arquivo: 'sobre.json', rota: '/sobre', modulos: ['SecaoSobre'] },
+  { arquivo: 'metodo.json', rota: '/metodo', modulos: ['SecaoMetodoTopo', 'SecaoJornada'] },
+]
 
 beforeEach(() => {
   document.body.innerHTML = ''

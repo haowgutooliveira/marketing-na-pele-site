@@ -8,6 +8,8 @@ import MuralDores from './base/MuralDores.vue'
 import PassosNumerados from './base/PassosNumerados.vue'
 import BannerCta from './base/BannerCta.vue'
 import SecaoSobre from './secoes/SecaoSobre.vue'
+import SecaoMetodoTopo from './secoes/SecaoMetodoTopo.vue'
+import SecaoJornada from './secoes/SecaoJornada.vue'
 
 export const COMPONENTES = {
   ModuloStage,
@@ -18,4 +20,6 @@ export const COMPONENTES = {
   PassosNumerados,
   BannerCta,
   SecaoSobre,
+  SecaoMetodoTopo,
+  SecaoJornada,
 }

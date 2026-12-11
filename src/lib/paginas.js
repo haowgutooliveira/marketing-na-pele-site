@@ -59,6 +59,19 @@ export const MODULOS = {
       cta: campo('objeto', true),
     },
   },
+  SecaoMetodoTopo: {
+    campos: {
+      rotulo: campo('texto', true),
+      titulo: campo('texto', true),
+      lead: campo('texto', true),
+      foto: campo('imagem', true),
+      subtitulo: campo('texto', true),
+      passos: campo('lista', true),
+    },
+  },
+  SecaoJornada: {
+    campos: { titulo: campo('texto', true), etapas: campo('lista', true), cta: campo('objeto', true) },
+  },
 }
 
 // Erro de conteúdo: a mensagem aponta `arquivo › components[i] › campo` para quem edita o JSON.
