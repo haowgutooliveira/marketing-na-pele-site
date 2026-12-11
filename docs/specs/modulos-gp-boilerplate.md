@@ -72,7 +72,7 @@ Conventional Commits é recusada.
 - [x] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
 - [x] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
 - [x] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
-- [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
+- [x] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
 - [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
 - [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
 - [ ] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
@@ -118,3 +118,5 @@ qualquer mudança de layout visível.
 - **CI-06:** cada campo é checado pelo tipo declarado (`numero` só finito, `objeto`/`imagem` não aceitam lista nem null).
   `null` conta como ausente. Texto obrigatório só com espaços dá `campo vazio`; imagem reusa `imagemValida` (`src` + `alt` ou
   `decorativa: true`). `data` ausente vira `{}` e acusa o primeiro obrigatório. Campos extras no `data` não são acusados (ainda).
+- **CI-07:** erros de nível de página saem como `arquivo › seo ausente`, `seo deve ser objeto`, `components ausente | deve ser lista | vazio`
+  e `a página deve ser um objeto`; item de `components` que não é objeto dá `components[i] › deve ser objeto`.

@@ -85,6 +85,7 @@ function validarModulo(item, i, arquivo) {
   const erro = (msg) => {
     throw new ErroPagina(arquivo, onde, msg)
   }
+  if (!ehObjeto(item)) erro('deve ser objeto')
   if (item.component === undefined) erro('component ausente')
   if (!existe(item.component)) erro(`"${item.component}" não existe`)
   const data = item.data === undefined ? {} : item.data
@@ -96,6 +97,15 @@ function validarModulo(item, i, arquivo) {
 
 // Valida a página e devolve { arquivo, seo, modulos: [{ chave, componente, props }] }, na ordem do JSON.
 export function validarPagina(json, arquivo) {
+  const erro = (msg) => {
+    throw new ErroPagina(arquivo, msg)
+  }
+  if (!ehObjeto(json)) erro('a página deve ser um objeto')
+  if (json.seo === undefined || json.seo === null) erro('seo ausente')
+  if (!ehObjeto(json.seo)) erro('seo deve ser objeto')
+  if (json.components === undefined || json.components === null) erro('components ausente')
+  if (!Array.isArray(json.components)) erro('components deve ser lista')
+  if (json.components.length === 0) erro('components vazio')
   json.components.forEach((item, i) => validarModulo(item, i, arquivo))
   const modulos = json.components.map((item, i) => ({
     chave: `${i}-${item.component}`,

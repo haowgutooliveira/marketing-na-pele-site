@@ -182,3 +182,38 @@ describe('lib/paginas — campo obrigatório ausente ou tipo errado (CI-06)', ()
     }
   })
 })
+
+describe('lib/paginas — página sem seo ou sem módulos (CI-07)', () => {
+  it('seo ausente acusa o arquivo', () => {
+    const json = paginaValida()
+    delete json.seo
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › seo ausente')
+  })
+  it('seo que não é objeto é recusado', () => {
+    expect(() => validarPagina({ ...paginaValida(), seo: 'Sobre' }, 'sobre.json')).toThrow(
+      'sobre.json › seo deve ser objeto',
+    )
+  })
+  it('components vazio acusa o arquivo', () => {
+    expect(() => validarPagina({ ...paginaValida(), components: [] }, 'sobre.json')).toThrow(
+      'sobre.json › components vazio',
+    )
+  })
+  it('components ausente ou que não é lista é recusado', () => {
+    const semComponents = paginaValida()
+    delete semComponents.components
+    expect(() => validarPagina(semComponents, 'sobre.json')).toThrow('sobre.json › components ausente')
+    expect(() => validarPagina({ ...paginaValida(), components: {} }, 'sobre.json')).toThrow(
+      'sobre.json › components deve ser lista',
+    )
+  })
+  it('JSON que não é objeto é recusado sem quebrar com TypeError', () => {
+    expect(() => validarPagina([], 'sobre.json')).toThrow('sobre.json › a página deve ser um objeto')
+    expect(() => validarPagina(null, 'sobre.json')).toThrow('sobre.json › a página deve ser um objeto')
+  })
+  it('item de components que não é objeto acusa o índice', () => {
+    const json = paginaValida()
+    json.components[1] = 'ModuloStage'
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[1] › deve ser objeto')
+  })
+})
