@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gerarImagens } from './scripts/imagens.js'
+import { pluginPaginas } from './scripts/paginas.js'
 
 const base = process.env.VITE_BASE || '/marketing-na-pele-site/'
 const site = (process.env.VITE_SITE_URL || 'https://haowgutooliveira.github.io').replace(/\/$/, '')
@@ -35,7 +36,7 @@ const imagens = () => ({
 export default defineConfig(({ command }) => ({
   // no dev local o site abre na raiz; o prefixo do GitHub Pages vale só no build
   base: command === 'serve' ? '/' : base,
-  plugins: [vue(), imagens()],
+  plugins: [vue(), imagens(), pluginPaginas()],
   ssgOptions: {
     dirStyle: 'nested',
     script: 'async',

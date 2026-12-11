@@ -73,7 +73,7 @@ Conventional Commits é recusada.
 - [x] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
 - [x] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
 - [x] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
-- [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
+- [x] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
 - [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
 - [ ] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
 - [ ] [CF-15] Migrar Método — idem
@@ -120,3 +120,8 @@ qualquer mudança de layout visível.
   `decorativa: true`). `data` ausente vira `{}` e acusa o primeiro obrigatório. Campos extras no `data` não são acusados (ainda).
 - **CI-07:** erros de nível de página saem como `arquivo › seo ausente`, `seo deve ser objeto`, `components ausente | deve ser lista | vazio`
   e `a página deve ser um objeto`; item de `components` que não é objeto dá `components[i] › deve ser objeto`.
+- **CF-12:** `scripts/paginas.js` (`validarPaginas`, `pluginPaginas`, `DIR_PAGINAS`) lê os `*.json` da pasta (sem subpastas), acusa
+  sintaxe (`arquivo › JSON inválido (…)`), conteúdo (`validarPagina`) e foto citada em qualquer campo que não existe em
+  `public/` (`components[i] › imagem.src: /fotos/x.jpg não existe em public/`, completa o CI-03 para JSON). O plugin
+  `mnp-paginas` roda em `buildStart` (dev, build e Vitest) e, no dev, revalida o JSON salvo e mostra o erro no overlay.
+  Pasta inexistente = 0 páginas (até a CF-14). Conferido à mão: `npm run build` sai 1 com JSON inválido e 0 sem ele.
