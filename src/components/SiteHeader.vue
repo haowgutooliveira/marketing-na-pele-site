@@ -17,7 +17,6 @@ defineProps({ reduzido: Boolean })
             <li><RouterLink to="/blog">Blog</RouterLink></li>
             <li><RouterLink to="/metodo">Método</RouterLink></li>
             <li><RouterLink to="/diagnostico">Diagnóstico</RouterLink></li>
-            <li><RouterLink to="/sobre">Sobre</RouterLink></li>
           </ul>
         </nav>
         <CtaButton texto="Pedir Raio-X" posicao="topo" />

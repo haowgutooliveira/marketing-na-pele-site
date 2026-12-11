@@ -12,7 +12,6 @@ const ROTAS = [
   '/blog',
   '/metodo',
   '/diagnostico',
-  '/sobre',
   '/privacidade',
   '/obrigado',
   '/guia-de-componentes',
@@ -101,11 +100,6 @@ describe('CF-29 a CF-31 Método, Diagnóstico e Sobre', () => {
     const w = await abrir('/diagnostico')
     expect(w.text()).toMatch(/valor é informado na devolutiva/i)
     expect(w.text()).not.toMatch(/R\$\s?\d/)
-  })
-  it('Sobre: H1 e foto do Guto com alt', async () => {
-    const w = await abrir('/sobre')
-    expect(w.find('h1').text()).toBe('Guto Oliveira')
-    expect(w.find('main img').attributes('alt')).toMatch(/Guto Oliveira/)
   })
 })
 

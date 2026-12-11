@@ -62,9 +62,9 @@ describe('ArticleCard', () => {
 })
 
 describe('AuthorBox', () => {
-  it('identifica o Guto e leva ao Sobre', () => {
+  it('identifica o autor, sem link para a página Sobre (removida)', () => {
     const w = mount(AuthorBox, { global })
     expect(w.text()).toContain('Guto Oliveira')
-    expect(w.find('a').attributes('href')).toBe('/sobre')
+    expect(w.find('a').exists()).toBe(false)
   })
 })

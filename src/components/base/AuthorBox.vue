@@ -12,7 +12,6 @@ import { FOTO_GUTO } from '../../data/fotos.js'
         >Fundador da Marketing na Pele. Ajuda tatuadores, body piercers e estúdios a ter uma Agenda cheia e previsível
         com o cliente certo.</p
       >
-      <RouterLink to="/sobre">Conhecer o Guto</RouterLink>
     </div>
   </aside>
 </template>

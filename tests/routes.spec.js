@@ -10,7 +10,6 @@ describe('rotas do site', () => {
     '/obrigado',
     '/diagnostico',
     '/metodo',
-    '/sobre',
     '/blog',
     '/blog/pilar/:pilar',
     '/blog/:slug',
@@ -18,6 +17,8 @@ describe('rotas do site', () => {
     '/guia-de-componentes',
     '/404',
   ])('tem a rota %s', (p) => expect(caminhos).toContain(p))
+
+  it('não tem mais a rota /sobre', () => expect(caminhos).not.toContain('/sobre'))
 
   it('a rota coringa vem por último (404 para o que não existe)', () => {
     expect(caminhos[caminhos.length - 1]).toBe('/:pathMatch(.*)*')
@@ -35,5 +36,9 @@ describe('rotas do site', () => {
 
   it('/blog/pilar/:pilar vem antes de /blog/:slug', () => {
     expect(caminhos.indexOf('/blog/pilar/:pilar')).toBeLessThan(caminhos.indexOf('/blog/:slug'))
+  })
+  it('o sitemap do build não lista /sobre', async () => {
+    const { readFileSync } = await import('node:fs')
+    expect(readFileSync('vite.config.js', 'utf8')).not.toMatch(/'\/sobre'/)
   })
 })

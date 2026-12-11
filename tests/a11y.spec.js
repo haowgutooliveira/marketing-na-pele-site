@@ -12,7 +12,6 @@ const rotas = [
   '/raio-x',
   '/diagnostico',
   '/metodo',
-  '/sobre',
   '/blog',
   '/blog/pilar/agenda',
   '/blog/agenda-cheia-tatuador',

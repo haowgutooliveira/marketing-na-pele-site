@@ -21,7 +21,7 @@ O guia do kit também fica no site, em `/guia-de-componentes` (fora do sitemap).
 
 ## Como criar ou editar uma página por JSON
 
-Home, Sobre, Método, Diagnóstico, Privacidade, Obrigado e 404 são montadas a partir de `src/content/paginas/<pagina>.json`.
+Home, Método, Diagnóstico, Privacidade, Obrigado e 404 são montadas a partir de `src/content/paginas/<pagina>.json`.
 Blog, artigos, pilares e Raio-X continuam escritos em Vue.
 
 ```json

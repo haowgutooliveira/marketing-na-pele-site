@@ -57,7 +57,6 @@ export default defineConfig(({ command }) => ({
         '/raio-x',
         '/diagnostico',
         '/metodo',
-        '/sobre',
         '/blog',
         '/privacidade',
         ...pilares.map((x) => `/blog/pilar/${x}`),

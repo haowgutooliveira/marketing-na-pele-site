@@ -9,7 +9,7 @@ beforeEach(() => {
   window.dataLayer = []
 })
 
-export const TELAS = ['/', '/sobre', '/metodo', '/diagnostico', '/privacidade', '/obrigado', '/404']
+export const TELAS = ['/', '/metodo', '/diagnostico', '/privacidade', '/obrigado', '/404']
 
 const meta = () => ({
   title: document.title,
