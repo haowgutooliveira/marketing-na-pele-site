@@ -9,6 +9,11 @@ import FotoArtigo from '../components/base/FotoArtigo.vue'
 import BannerCta from '../components/base/BannerCta.vue'
 import MuralDores from '../components/base/MuralDores.vue'
 import PilhaPolaroid from '../components/base/PilhaPolaroid.vue'
+import BaseImagem from '../components/base/BaseImagem.vue'
+import ModuloStage from '../components/base/ModuloStage.vue'
+import ModuloTextoImagem from '../components/base/ModuloTextoImagem.vue'
+import ModuloTextoCompleto from '../components/base/ModuloTextoCompleto.vue'
+import ModuloImagem from '../components/base/ModuloImagem.vue'
 import { FOTOS_DOR, FOTO_HERO, FOTO_FUNDO } from '../data/fotos.js'
 import { useSeo } from '../composables/useSeo.js'
 useSeo({
@@ -37,8 +42,8 @@ useSeo({
     <Breadcrumb :items="[{ texto: 'Blog', to: '/blog' }, { texto: 'Artigo' }]" />
     <h2>HeroEscuro</h2>
     <p
-      >Fundo escuro com grão, palavra em contorno e coluna lateral (slot "lateral"). Usado na Home, Raio-X, Diagnóstico
-      e Artigo.</p
+      >Fundo escuro com grão, palavra em contorno e coluna lateral (slot "lateral"). Usado no Raio-X e no Artigo (as
+      páginas por JSON abrem com o ModuloStage).</p
     >
     <h2>PilhaPolaroid</h2>
     <PilhaPolaroid :fotos="[FOTO_HERO.estilo, FOTO_HERO.trabalho, FOTO_HERO.cliente]" />
@@ -59,6 +64,38 @@ useSeo({
     <div style="max-width: 320px"><FotoArtigo :src="FOTO_HERO.estilo.src" :alt="FOTO_HERO.estilo.alt" /></div>
     <h2>BannerCta</h2>
     <BannerCta titulo="Quer ver isso no seu perfil?" :foto="FOTO_FUNDO.meio" posicao="guia" />
+    <h2>BaseImagem</h2>
+    <p
+      >Foto responsiva: AVIF e WebP em 4 larguras, com largura e altura, carregamento preguiçoso e alt obrigatório (ou
+      decorativa).</p
+    >
+    <div style="max-width: 320px"><BaseImagem :src="FOTO_HERO.estilo.src" :alt="FOTO_HERO.estilo.alt" /></div>
+
+    <p
+      >Módulos de página, com estrutura adaptada do gp-vue-boilerplate (Grabarz &amp; Partner, MIT) e montados por JSON
+      em src/content/paginas.</p
+    >
+    <h2>ModuloStage</h2>
+    <ModuloStage
+      titulo="Sua agenda cheia, com os"
+      destaque="clientes certos."
+      apoio="Foto cheia, título sobreposto, apoio, CTA ao Raio-X e link secundário opcional."
+      :imagem="FOTO_HERO.trabalho"
+      :cta="{ posicao: 'guia' }"
+      :link="{ texto: 'Ver como funciona', para: '/metodo' }"
+    />
+    <h2>ModuloTextoImagem</h2>
+    <ModuloTextoImagem
+      titulo="Texto e foto lado a lado"
+      texto="Texto em **markdown** seguro. A foto troca de lado só no CSS (`lado`)."
+      :imagem="FOTO_HERO.cliente"
+      lado="esquerda"
+      :link="{ texto: 'Entender o método', para: '/metodo' }"
+    />
+    <h2>ModuloTextoCompleto</h2>
+    <ModuloTextoCompleto titulo="Texto corrido" texto="Título e markdown, sem HTML cru vindo do JSON." />
+    <h2>ModuloImagem</h2>
+    <ModuloImagem :imagem="FOTO_HERO.estilo" legenda="Legenda opcional (figcaption só quando há legenda)." />
     <p>Também: SkipLink, TocSticky, ConsentBanner, ArticleCard e AuthorBox.</p>
   </section>
 </template>

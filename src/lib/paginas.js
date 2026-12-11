@@ -51,7 +51,7 @@ export const MODULOS = {
     },
   },
 
-  // módulos de seção: uma seção das telas escritas à mão, com HTML idêntico ao golden
+  // módulos de seção: seções com regra de negócio (src/components/secoes), vindas das telas escritas à mão
   SecaoJornada: {
     campos: { titulo: campo('texto', true), etapas: campo('lista', true), cta: campo('objeto', true) },
   },
