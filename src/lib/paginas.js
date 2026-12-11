@@ -7,6 +7,7 @@
 // os JSON no início do dev/build. O mapeamento nome → componente fica no PaginaModular.vue.
 
 import { imagemValida, textoPreenchido } from './modulos.js'
+import { negocio } from '../data/negocio.js'
 
 const campo = (tipo, obrigatorio = false) => ({ tipo, obrigatorio })
 
@@ -106,6 +107,23 @@ function validarCampo(nome, def, valor, erro) {
   if (def.tipo === 'imagem' && !imagemValida(valor)) erro(`${nome} precisa de src e alt (ou decorativa: true)`)
 }
 
+// Marcadores {{negocio.campo}} nos textos do JSON: só campos desta lista, com o valor atual de data/negocio.js.
+export const MARCADORES_NEGOCIO = ['nome', 'instagramHandle', 'prazoRaioX', 'prazoDiagnostico']
+const MARCADOR = /\{\{\s*negocio\.(\w+)\s*\}\}/g
+
+function resolverMarcadores(valor, erro) {
+  if (typeof valor === 'string') {
+    return valor.replace(MARCADOR, (_, nome) => {
+      if (!MARCADORES_NEGOCIO.includes(nome)) erro(`marcador {{negocio.${nome}}} não existe`)
+      return negocio[nome]
+    })
+  }
+  if (Array.isArray(valor)) return valor.map((v) => resolverMarcadores(v, erro))
+  if (ehObjeto(valor))
+    return Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, resolverMarcadores(v, erro)]))
+  return valor
+}
+
 function validarModulo(item, i, arquivo) {
   const onde = `components[${i}]`
   const erro = (msg) => {
@@ -119,6 +137,7 @@ function validarModulo(item, i, arquivo) {
   for (const [nome, def] of Object.entries(MODULOS[item.component].campos)) {
     validarCampo(nome, def, data[nome], erro)
   }
+  return resolverMarcadores(data, erro)
 }
 
 // Valida a página e devolve { arquivo, seo, modulos: [{ chave, componente, props }] }, na ordem do JSON.
@@ -132,11 +151,10 @@ export function validarPagina(json, arquivo) {
   if (json.components === undefined || json.components === null) erro('components ausente')
   if (!Array.isArray(json.components)) erro('components deve ser lista')
   if (json.components.length === 0) erro('components vazio')
-  json.components.forEach((item, i) => validarModulo(item, i, arquivo))
   const modulos = json.components.map((item, i) => ({
     chave: `${i}-${item.component}`,
     componente: item.component,
-    props: structuredClone(item.data ?? {}),
+    props: validarModulo(item, i, arquivo),
   }))
   return { arquivo, seo: structuredClone(json.seo), modulos }
 }

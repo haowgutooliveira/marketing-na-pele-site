@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { MODULOS, validarPagina } from '../src/lib/paginas.js'
+import { negocio } from '../src/data/negocio.js'
 
 const paginaValida = () => ({
   seo: { titulo: 'Sobre | Marketing na Pele', descricao: 'Quem somos.', caminho: '/sobre' },
@@ -217,5 +218,42 @@ describe('lib/paginas — página sem seo ou sem módulos (CI-07)', () => {
     const json = paginaValida()
     json.components[1] = 'ModuloStage'
     expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[1] › deve ser objeto')
+  })
+})
+
+describe('lib/paginas — marcadores {{negocio.campo}} (CF-21, CI-09)', () => {
+  const comTexto = (texto) => {
+    const json = paginaValida()
+    json.components[1].data.texto = texto
+    return json
+  }
+  it('marcador permitido vira o valor atual de negocio.js, em qualquer nível do data', () => {
+    const json = comTexto('Entregamos em {{negocio.prazoDiagnostico}}.')
+    json.components[2].data.itens[0].texto = 'Resposta em até {{ negocio.prazoRaioX }}'
+    const { modulos } = validarPagina(json, 'diagnostico.json')
+    expect(modulos[1].props.texto).toBe(`Entregamos em ${negocio.prazoDiagnostico}.`)
+    expect(modulos[2].props.itens[0].texto).toBe(`Resposta em até ${negocio.prazoRaioX}`)
+  })
+  it('não altera o JSON original (o marcador continua no arquivo)', () => {
+    const json = comTexto('Em {{negocio.prazoRaioX}}')
+    validarPagina(json, 'diagnostico.json')
+    expect(json.components[1].data.texto).toBe('Em {{negocio.prazoRaioX}}')
+  })
+  it('marcador inexistente quebra a validação com arquivo, índice e marcador', () => {
+    expect(() => validarPagina(comTexto('Em {{negocio.prazoX}}'), 'diagnostico.json')).toThrow(
+      'diagnostico.json › components[1] › marcador {{negocio.prazoX}} não existe',
+    )
+  })
+  it('campo de negocio.js fora da lista permitida também é recusado', () => {
+    expect(() => validarPagina(comTexto('{{negocio.whatsapp}}'), 'diagnostico.json')).toThrow(
+      'marcador {{negocio.whatsapp}} não existe',
+    )
+    expect(() => validarPagina(comTexto('{{negocio.toString}}'), 'diagnostico.json')).toThrow(
+      'marcador {{negocio.toString}} não existe',
+    )
+  })
+  it('chaves soltas que não são marcador de negocio ficam como texto', () => {
+    const { modulos } = validarPagina(comTexto('Use {{ outra.coisa }} e {chave}'), 'diagnostico.json')
+    expect(modulos[1].props.texto).toBe('Use {{ outra.coisa }} e {chave}')
   })
 })

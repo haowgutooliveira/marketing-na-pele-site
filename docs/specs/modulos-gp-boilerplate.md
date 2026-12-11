@@ -77,6 +77,8 @@ Conventional Commits é recusada.
 - [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
 - [x] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
 - [x] [CF-15] Migrar Método — idem
+- [x] [CI-09] Marcador `{{negocio.x}}` inexistente ou fora da lista permitida — Testes: erro `arquivo › components[i] › marcador {{negocio.x}} não existe`
+- [x] [CF-21] Marcador permitido renderiza o valor atual de `negocio.js` — Testes: resolvido em qualquer nível do `data`, sem alterar o JSON original
 - [ ] [CF-16] Migrar Diagnóstico — idem
 - [ ] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
 - [ ] [CF-18] Migrar Home (hero, mural de polaroides, passos, CTAs) — idem; print antes/depois no celular e desktop
@@ -133,3 +135,6 @@ qualquer mudança de layout visível.
   cheia"), mantido igual por causa do golden.
 - **CF-15:** Método virou `SecaoMetodoTopo` (rótulo, H1, lead, foto, subtítulo, passos) + `SecaoJornada` (título,
   etapas `{ nome, texto }`, CTA). A numeração `01 →` continua calculada no componente, não no JSON.
+- **CI-09/CF-21:** `validarPagina` resolve `{{negocio.campo}}` (espaços opcionais) em todo texto do `data`, inclusive dentro de
+  listas e objetos; lista permitida em `MARCADORES_NEGOCIO` (`nome`, `instagramHandle`, `prazoRaioX`, `prazoDiagnostico`).
+  Outras chaves `{{ ... }}` ficam como texto. O `seo` não passa pelos marcadores.
