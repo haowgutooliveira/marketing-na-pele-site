@@ -51,9 +51,9 @@ describe('CF-02 H1 com tamanho próprio unificados', () => {
 })
 
 describe('CF-03 texto do hero mais largo', () => {
-  it('em desktop a coluna de texto do hero com lateral ocupa ~62% (1.6fr/62%)', () => {
+  it('em desktop a coluna de texto do hero com lateral ocupa 70%', () => {
     const corpo = regra('.hero-escuro__in', desktop) ?? ''
-    expect(corpo).toMatch(/grid-template-columns:\s*minmax\(0,\s*(62%|1\.6fr)\)/)
+    expect(corpo).toMatch(/grid-template-columns:\s*minmax\(0,\s*(70%)\)/)
   })
   it('o lead do hero não fica limitado abaixo de 60ch', () => {
     const corpo = regra('.hero-escuro .lead') ?? ''

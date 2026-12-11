@@ -96,7 +96,7 @@ main:focus { outline: none; }
 
 /* hero com lateral: texto largo e imagem ao fundo, à direita (desktop) */
 @media (min-width: 900px) {
-  .hero-escuro__in { position: relative; grid-template-columns: minmax(0, 62%); }
+  .hero-escuro__in { position: relative; grid-template-columns: minmax(0, 70%); }
   .artigo-hero .hero-escuro__in { grid-template-columns: 1fr; }
   .hero-escuro__texto { position: relative; z-index: 2; }
   .hero-escuro__lateral { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); width: 42%; z-index: 0; isolation: isolate; }
