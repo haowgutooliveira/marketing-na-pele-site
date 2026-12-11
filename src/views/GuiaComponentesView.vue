@@ -4,6 +4,12 @@ import CtaButton from '../components/base/CtaButton.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
 import BaseAlert from '../components/base/BaseAlert.vue'
 import Breadcrumb from '../components/base/Breadcrumb.vue'
+import PassosNumerados from '../components/base/PassosNumerados.vue'
+import FotoArtigo from '../components/base/FotoArtigo.vue'
+import BannerCta from '../components/base/BannerCta.vue'
+import CarrosselDores from '../components/base/CarrosselDores.vue'
+import PilhaPolaroid from '../components/base/PilhaPolaroid.vue'
+import { FOTOS_DOR, FOTO_HERO, FOTO_FUNDO } from '../data/fotos.js'
 import { useSeo } from '../composables/useSeo.js'
 useSeo({ titulo: 'Guia de componentes | Marketing na Pele', descricao: 'Kit de componentes do site.', caminho: '/guia-de-componentes', noindex: true })
 </script>
@@ -21,6 +27,19 @@ useSeo({ titulo: 'Guia de componentes | Marketing na Pele', descricao: 'Kit de c
     <BaseAlert tipo="erro">Mensagem de erro.</BaseAlert>
     <h2>Breadcrumb</h2>
     <Breadcrumb :items="[{ texto: 'Blog', to: '/blog' }, { texto: 'Artigo' }]" />
+    <h2>HeroEscuro</h2>
+    <p>Fundo escuro com grão, palavra em contorno e coluna lateral (slot "lateral"). Usado na Home, Raio-X, Diagnóstico e Artigo.</p>
+    <h2>PilhaPolaroid</h2>
+    <PilhaPolaroid :fotos="[FOTO_HERO.estilo, FOTO_HERO.trabalho, FOTO_HERO.cliente]" />
+    <h2>CarrosselDores</h2>
+    <p>Troca sozinho, pausa em hover e foco, tem botão de pausa e não anima com movimento reduzido.</p>
+    <CarrosselDores :frases="FOTOS_DOR.slice(0, 3)" />
+    <h2>PassosNumerados</h2>
+    <PassosNumerados :itens="[{ titulo: 'Primeiro', texto: 'Descrição.' }, { titulo: 'Segundo', texto: 'Descrição.' }]" />
+    <h2>FotoArtigo</h2>
+    <div style="max-width: 320px"><FotoArtigo :src="FOTO_HERO.estilo.src" :alt="FOTO_HERO.estilo.alt" /></div>
+    <h2>BannerCta</h2>
+    <BannerCta titulo="Quer ver isso no seu perfil?" :foto="FOTO_FUNDO.meio" posicao="guia" />
     <p>Também: SkipLink, TocSticky, ConsentBanner, ArticleCard e AuthorBox.</p>
   </section>
 </template>

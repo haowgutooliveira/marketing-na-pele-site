@@ -1,21 +1,37 @@
 <script setup>
 import ArticleCard from '../components/base/ArticleCard.vue'
-import CtaButton from '../components/base/CtaButton.vue'
+import BannerCta from '../components/base/BannerCta.vue'
+import FotoArtigo from '../components/base/FotoArtigo.vue'
 import { artigos } from '../content/index.js'
-import { pilaresComArtigos } from '../data/pilares.js'
+import { pilaresComArtigos, PILARES } from '../data/pilares.js'
+import { FOTO_ARTIGO, FOTO_FUNDO } from '../data/fotos.js'
+import { vReveal } from '../lib/reveal.js'
 import { useSeo } from '../composables/useSeo.js'
-useSeo({ titulo: 'Blog | Marketing na Pele', descricao: 'Artigos para tatuadores, body piercers e estúdios sobre agenda, cliente certo, preço, Instagram e posicionamento.', caminho: '/blog' })
+useSeo({ titulo: 'Blog | Marketing na Pele', descricao: 'Artigos Para tatuadores, body piercers e estúdios de tatuagem sobre agenda, cliente certo, preço, Instagram e posicionamento.', caminho: '/blog' })
 const pilares = pilaresComArtigos(artigos)
+const [destaque, ...resto] = artigos
+const pilarNome = (s) => PILARES.find((p) => p.slug === s)?.nome || ''
 </script>
 
 <template>
   <section class="pagina container">
-    <h1>Blog</h1>
-    <p class="lead">Artigos para quem quer uma agenda previsível com o cliente certo.</p>
+    <div v-reveal class="blog-topo">
+      <h1>Blog</h1>
+      <p class="lead">Artigos para quem quer uma Agenda cheia e previsível com o cliente certo.</p>
+    </div>
     <nav data-teste="pilares" class="chips" aria-label="Filtrar por tema">
       <RouterLink v-for="p in pilares" :key="p.slug" :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink>
     </nav>
-    <div class="grid-cards"><ArticleCard v-for="a in artigos" :key="a.slug" :artigo="a" :nivel="2" /></div>
-    <div class="faixa-cta"><p>Quer ver isso aplicado ao seu perfil?</p><CtaButton posicao="fim" /></div>
+    <article v-if="destaque" v-reveal class="destaque card-artigo">
+      <FotoArtigo :src="FOTO_ARTIGO[destaque.slug].src" alt="" proporcao="16/11" />
+      <div class="destaque__texto">
+        <p class="card-artigo__pilar">{{ pilarNome(destaque.pilar) }}</p>
+        <h2><RouterLink :to="`/blog/${destaque.slug}`">{{ destaque.titulo }}</RouterLink></h2>
+        <p>{{ destaque.resumo }}</p>
+        <p class="meta">{{ destaque.minutos }} min de leitura</p>
+      </div>
+    </article>
+    <div class="grid-cards"><ArticleCard v-for="a in resto" :key="a.slug" v-reveal :artigo="a" :nivel="2" /></div>
+    <BannerCta titulo="Quer ver isso aplicado ao seu perfil?" :foto="FOTO_FUNDO.blog" posicao="fim" />
   </section>
 </template>

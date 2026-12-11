@@ -11,7 +11,7 @@ export const schemaOrganizacao = (cfg) => ({
   name: negocio.nome,
   url: montarUrl(cfg, '/'),
   sameAs: [negocio.instagram],
-  description: 'Marketing de performance para tatuadores, body piercers e estúdios de tatuagem.',
+  description: 'Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem.',
 })
 
 export const schemaArtigo = (a, cfg) => ({

@@ -1,7 +1,7 @@
 ---
 titulo: Agenda vazia em julho: por que o tatuador cheio em janeiro perde clientes no inverno (e como sair desse ciclo)
 seoTitulo: Agenda vazia em julho: por que o tatuador cheio em janeiro perde clientes no inverno
-resumo: Agenda vazia em julho não é azar — é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com agenda previsível do que oscila todo ano.
+resumo: Agenda vazia em julho não é azar — é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com Agenda cheia e previsível do que oscila todo ano.
 pilar: agenda
 data: 2026-12-07
 slug: agenda-vazia-tatuador
@@ -114,9 +114,9 @@ Outubro e novembro são os meses de preparação para o verão — clientes que 
 
 O tatuador que chega em janeiro com lista de espera, base de contatos aquecida e calendário de conteúdo pronto não está apenas aproveitando o pico — está construindo o próximo inverno com fundação melhor do que o anterior.
 
-## O que fazem os tatuadores com agenda previsível o ano todo
+## O que fazem os tatuadores com Agenda cheia e previsível o ano todo
 
-Agenda previsível não é agenda sempre cheia — é agenda com fluxo gerenciável durante o ano inteiro, onde os vales são suavizados e os picos são aproveitados estrategicamente. Isso é alcançado com quatro componentes que funcionam juntos.
+Agenda cheia e previsível não é agenda sempre cheia — é agenda com fluxo gerenciável durante o ano inteiro, onde os vales são suavizados e os picos são aproveitados estrategicamente. Isso é alcançado com quatro componentes que funcionam juntos.
 
 ### Componente 1 — conteúdo de decisão (além de portfólio)
 
@@ -156,9 +156,9 @@ No Brasil, os meses de maior demanda por tatuagem são dezembro (13º salário +
 
 As ações mais eficazes quando a agenda está vazia são: (1) reativar contatos antigos — clientes que pediram orçamento nos últimos seis meses e não fecharam são os leads mais quentes disponíveis; (2) criar uma oferta pontual de baixa barreira, como flash day com artes prontas e preço fechado, que reduz o tempo de decisão; (3) intensificar a produção de conteúdo de processo e bastidores no Instagram, que atinge pessoas em modo de pesquisa; (4) garantir que o Google Meu Negócio está atualizado com fotos recentes e horários de atendimento. O que não funciona é esperar que o mês passe — cada semana sem ação é uma semana sem plantar sementes para o próximo mês.
 
-### Como construir uma agenda previsível de tatuagem?
+### Como construir uma Agenda cheia e previsível de tatuagem?
 
-Agenda previsível resulta de quatro práticas combinadas: manter uma base de contatos de todos os clientes com política de reativação planejada; produzir conteúdo estratégico que fala com pessoas em diferentes fases de decisão (não só portfólio); cobrar sinal obrigatório para filtrar clientes comprometidos e reduzir no-show; e ter pelo menos um canal de captação ativo além das indicações espontâneas (Google Meu Negócio, tráfego pago ou conteúdo orgânico consistente). Nenhum desses elementos é complexo de implementar — o desafio é começar quando a agenda ainda está cheia, não quando já está vazia.
+Agenda cheia e previsível resulta de quatro práticas combinadas: manter uma base de contatos de todos os clientes com política de reativação planejada; produzir conteúdo estratégico que fala com pessoas em diferentes fases de decisão (não só portfólio); cobrar sinal obrigatório para filtrar clientes comprometidos e reduzir no-show; e ter pelo menos um canal de captação ativo além das indicações espontâneas (Google Meu Negócio, tráfego pago ou conteúdo orgânico consistente). Nenhum desses elementos é complexo de implementar — o desafio é começar quando a agenda ainda está cheia, não quando já está vazia.
 
 ### Dependência de indicação prejudica a agenda no longo prazo?
 

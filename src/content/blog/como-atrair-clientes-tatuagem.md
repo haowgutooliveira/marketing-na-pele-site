@@ -130,7 +130,7 @@ Essa proporção não é regra absoluta — é ponto de partida. O que importa �
 
 ## O que vai além do Instagram: o que tatuadores com agenda consistente usam
 
-O Instagram é o principal canal de captação de tatuadores no Brasil — mas não é o único. Tatuadores com agenda previsível o ano todo geralmente têm pelo menos mais um canal ativo além do Instagram. Os dois mais relevantes para o mercado brasileiro são o Google Meu Negócio e uma base de contatos ativa.
+O Instagram é o principal canal de captação de tatuadores no Brasil — mas não é o único. Tatuadores com Agenda cheia e previsível o ano todo geralmente têm pelo menos mais um canal ativo além do Instagram. Os dois mais relevantes para o mercado brasileiro são o Google Meu Negócio e uma base de contatos ativa.
 
 ### Google Meu Negócio — clientes que já decidiram buscam localização
 
@@ -181,6 +181,6 @@ Com uma estratégia de conteúdo equilibrada (portfólio + processo + decisão),
 
 Como atrair clientes tatuagem é uma pergunta que tem resposta técnica — e ela não está em postar mais, mas em publicar os tipos certos de conteúdo no momento certo da jornada do cliente. Portfólio constrói desejo. Processo constrói confiança. Decisão constrói ação. Os três são necessários, mas o terceiro é o mais ignorado e o que mais impacta agendamentos.
 
-O Instagram é extraordinário para gerar interesse em tatuagem. Mas ele só converte em agenda cheia quando o perfil é configurado como canal de captação — bio orientada para ação, destaques que respondem dúvidas, stories com CTA regular e ao menos um post de decisão por semana. Fora do Instagram, Google Meu Negócio e uma base de contatos ativa no WhatsApp são os outros dois pontos de entrada que tatuadores com agenda previsível o ano todo geralmente têm.
+O Instagram é extraordinário para gerar interesse em tatuagem. Mas ele só converte em agenda cheia quando o perfil é configurado como canal de captação — bio orientada para ação, destaques que respondem dúvidas, stories com CTA regular e ao menos um post de decisão por semana. Fora do Instagram, Google Meu Negócio e uma base de contatos ativa no WhatsApp são os outros dois pontos de entrada que tatuadores com Agenda cheia e previsível o ano todo geralmente têm.
 
 Se você sai deste artigo com uma mudança: publique na semana que vem ao menos um post de decisão. Não precisa ser perfeito. Pode ser um story simples: "agenda aberta para [mês] — manda mensagem aqui". Veja o que acontece. O cliente que estava esperando o próximo passo vai perceber que chegou a hora.

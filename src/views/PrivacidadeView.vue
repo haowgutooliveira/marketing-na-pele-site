@@ -13,6 +13,8 @@ useSeo({ titulo: 'Privacidade | Marketing na Pele', descricao: 'Como a Marketing
     <p>Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. O site não guarda esses dados: a mensagem é montada no seu aparelho e enviada por você pelo WhatsApp ({{ negocio.instagramHandle }} no Instagram, se preferir).</p>
     <h2>Medição do site</h2>
     <p>Usamos ferramentas de medição só se você aceitar no aviso do site. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site.</p>
+    <h2>Fontes de letra</h2>
+    <p>As fontes do site são carregadas do Google Fonts. Ao abrir uma página, o seu navegador se conecta aos servidores do Google e eles recebem o seu endereço IP, como em qualquer pedido de arquivo na internet. Não usamos essa conexão para identificar você.</p>
     <h2>Exclusão</h2>
     <p>Você pode pedir a exclusão dos seus dados a qualquer momento, pelo mesmo WhatsApp em que enviou a aplicação.</p>
   </section>
