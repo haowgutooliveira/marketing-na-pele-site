@@ -5,7 +5,7 @@ import BaseDetails from '../components/base/BaseDetails.vue'
 import ArticleCard from '../components/base/ArticleCard.vue'
 import HeroEscuro from '../components/base/HeroEscuro.vue'
 import PilhaPolaroid from '../components/base/PilhaPolaroid.vue'
-import CarrosselDores from '../components/base/CarrosselDores.vue'
+import MuralDores from '../components/base/MuralDores.vue'
 import PassosNumerados from '../components/base/PassosNumerados.vue'
 import FotoArtigo from '../components/base/FotoArtigo.vue'
 import TracoMarca from '../components/base/TracoMarca.vue'
@@ -34,7 +34,7 @@ const passos = [
 <template>
   <HeroEscuro palavra="NA PELE">
     <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro">Para tatuadores, body piercers e estúdios de tatuagem</span>
-    <h1 v-reveal>Agenda cheia e previsível, com o <span class="traco">cliente certo.<TracoMarca /></span></h1>
+    <h1 v-reveal>Sua agenda cheia e previsível, com o <span class="traco">cliente certo.<TracoMarca /></span></h1>
     <p v-reveal class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
     <div v-reveal class="acoes">
       <CtaButton posicao="hero" />
@@ -49,7 +49,7 @@ const passos = [
     <div class="container">
       <h2 v-reveal>Você já pensou <span style="color: var(--azul)">isso?</span></h2>
       <p v-reveal class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
-      <CarrosselDores :frases="FOTOS_DOR" />
+      <MuralDores :frases="FOTOS_DOR" />
     </div>
   </section>
 
