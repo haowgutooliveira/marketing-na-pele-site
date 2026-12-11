@@ -6,14 +6,19 @@
   },
   "components": [
     {
-      "component": "SecaoDiagnosticoTopo",
+      "component": "ModuloStage",
       "data": {
-        "rotulo": "Próximo passo depois do Raio-X",
-        "titulo": "Diagnóstico de",
-        "destaque": "Território",
-        "lead": "O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.",
-        "cta": { "texto": "Começar pelo Raio-X gratuito", "posicao": "topo" },
-        "foto": { "src": "/fotos/03.jpg", "alt": "Máquina de tatuagem em uso" }
+        "titulo": "Diagnóstico de Território",
+        "nivel": 1,
+        "apoio": "O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.",
+        "imagem": {
+          "src": "/fotos/03.jpg",
+          "alt": "Máquina de tatuagem em uso"
+        },
+        "cta": {
+          "texto": "Começar pelo Raio-X gratuito",
+          "posicao": "topo"
+        }
       }
     },
     {
@@ -48,16 +53,15 @@
       }
     },
     {
-      "component": "SecaoListaSimples",
+      "component": "ModuloTextoImagem",
       "data": {
         "titulo": "O que você recebe",
-        "lead": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.",
-        "itens": [
-          "Auditoria de 5 a 8 perfis de referência do seu estilo.",
-          "Mapa do que o seu público-alvo já engajou.",
-          "Plano de posicionamento e de conteúdo, por escrito.",
-          "Conversa de devolutiva para explicar cada ponto."
-        ]
+        "texto": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.\n\n- Auditoria de 5 a 8 perfis de referência do seu estilo.\n- Mapa do que o seu público-alvo já engajou.\n- Plano de posicionamento e de conteúdo, por escrito.\n- Conversa de devolutiva para explicar cada ponto.",
+        "imagem": {
+          "src": "/fotos/28.jpg",
+          "alt": "Tatuador trabalhando no estúdio"
+        },
+        "lado": "esquerda"
       }
     },
     {
@@ -76,7 +80,10 @@
             "pergunta": "Preciso fazer o Raio-X antes?",
             "resposta": "Sim. É por ele que entendemos o seu caso e conversamos sobre o próximo passo."
           },
-          { "pergunta": "Quanto custa?", "resposta": "O valor é informado na devolutiva do Raio-X." },
+          {
+            "pergunta": "Quanto custa?",
+            "resposta": "O valor é informado na devolutiva do Raio-X."
+          },
           {
             "pergunta": "E se eu não fechar o projeto depois?",
             "resposta": "O plano é seu. Você decide como e com quem executar."
@@ -91,7 +98,10 @@
         "titulo": "O primeiro passo é o",
         "destaque": "Raio-X gratuito.",
         "texto": "Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.",
-        "cta": { "texto": "Começar pelo Raio-X gratuito", "posicao": "fim" }
+        "cta": {
+          "texto": "Começar pelo Raio-X gratuito",
+          "posicao": "fim"
+        }
       }
     }
   ]

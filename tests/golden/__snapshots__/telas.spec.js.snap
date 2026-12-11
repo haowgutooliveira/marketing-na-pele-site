@@ -259,22 +259,15 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > head 1
 
 exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="hero-escuro">
-    <!--v-if-->
-    <div class="hero-escuro__in container-larga">
-      <div class="hero-escuro__texto"><span class="rotulo rotulo--amarelo rotulo--escuro">Próximo passo depois do Raio-X</span>
-        <h1>Diagnóstico de <span style="color: var(--amarelo);">Território</span></h1>
-        <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
-        <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a></div>
-      </div>
-      <div class="hero-escuro__lateral">
-        <div class="foto" style="aspect-ratio: 4/5;">
-          <picture>
-            <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-            <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="800" height="1000" loading="eager" decoding="async">
-          </picture>
-        </div>
-      </div>
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Diagnóstico de Território</h1>
+      <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a></div>
     </div>
   </section>
   <section class="secao">
@@ -299,18 +292,26 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       </div>
     </div>
   </section>
-  <section class="secao secao--claro">
-    <div class="container">
-      <div class="blog-topo">
-        <h2 style="margin: 0px;">O que você recebe</h2>
-        <p class="lead" style="margin: 0px;">Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">O que você recebe</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <p>Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
+          <ul>
+            <li>Auditoria de 5 a 8 perfis de referência do seu estilo.</li>
+            <li>Mapa do que o seu público-alvo já engajou.</li>
+            <li>Plano de posicionamento e de conteúdo, por escrito.</li>
+            <li>Conversa de devolutiva para explicar cada ponto.</li>
+          </ul>
+        </div>
       </div>
-      <ul class="lista-simples" style="margin-top: 32px; font-size: 1.15rem;">
-        <li>Auditoria de 5 a 8 perfis de referência do seu estilo.</li>
-        <li>Mapa do que o seu público-alvo já engajou.</li>
-        <li>Plano de posicionamento e de conteúdo, por escrito.</li>
-        <li>Conversa de devolutiva para explicar cada ponto.</li>
-      </ul>
+      <div class="modulo-texto-imagem__foto">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="lazy" decoding="async">
+        </picture>
+      </div>
     </div>
   </section>
   <section class="secao secao--escura">
@@ -369,34 +370,37 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > head 1`] = 
 
 exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="pagina container metodo-topo"><span class="rotulo">O método</span>
-    <div class="blog-topo" style="margin-top: 24px;">
-      <h1>Agenda por Evidência</h1>
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/20-480.avif 480w, /_img/fotos/20-960.avif 960w, /_img/fotos/20-1440.avif 1440w, /_img/fotos/20-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="1067" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Agenda por Evidência</h1>
       <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a></div>
     </div>
-    <div style="margin-top: 56px;">
-      <div class="foto" style="aspect-ratio: 21/9;">
+  </section>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <ol>
+            <li><strong>Auditamos o mercado.</strong> Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.</li>
+            <li><strong>Identificamos o que engajou.</strong> O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.</li>
+            <li><strong>Definimos a comunicação.</strong> Estilo, cliente-alvo e linguagem do seu perfil.</li>
+            <li><strong>Desenhamos e implantamos a jornada.</strong> Seis etapas, do primeiro olhar à recomendação.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modulo-texto-imagem__foto">
         <picture>
-          <source type="image/avif" srcset="/_img/fotos/20-480.avif 480w, /_img/fotos/20-960.avif 960w, /_img/fotos/20-1440.avif 1440w, /_img/fotos/20-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="686" loading="eager" decoding="async">
+          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
         </picture>
       </div>
     </div>
-    <h2 style="margin-top: 80px;">Como funciona</h2>
-    <ol class="passos-num passos-num--duas">
-      <li><span class="passo__n" aria-hidden="true">01</span>
-        <div><strong>Auditamos o mercado.</strong><span>Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.</span></div>
-      </li>
-      <li><span class="passo__n" aria-hidden="true">02</span>
-        <div><strong>Identificamos o que engajou.</strong><span>O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.</span></div>
-      </li>
-      <li><span class="passo__n" aria-hidden="true">03</span>
-        <div><strong>Definimos a comunicação.</strong><span>Estilo, cliente-alvo e linguagem do seu perfil.</span></div>
-      </li>
-      <li><span class="passo__n" aria-hidden="true">04</span>
-        <div><strong>Desenhamos e implantamos a jornada.</strong><span>Seis etapas, do primeiro olhar à recomendação.</span></div>
-      </li>
-    </ol>
   </section>
   <section class="secao secao--escura">
     <div class="container">
@@ -480,20 +484,22 @@ exports[`Golden das telas > HTML e metadados de /sobre não mudam > head 1`] = `
 
 exports[`Golden das telas > HTML e metadados de /sobre não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="pagina container">
-    <div class="grid-2 sobre-grid">
-      <div class="foto" style="aspect-ratio: 3/4;">
-        <picture>
-          <source type="image/avif" srcset="/_img/fotos/guto-480.avif 480w, /_img/fotos/guto-900.avif 900w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/guto-480.webp 480w, /_img/fotos/guto-900.webp 900w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/guto.jpg" alt="Guto Oliveira, fundador da Marketing na Pele" width="900" height="1200" loading="eager" decoding="async">
-        </picture>
-      </div>
-      <div><span class="rotulo">Sobre</span>
-        <h1>Guto Oliveira</h1>
-        <p class="lead" style="color: var(--tinta); font-family: var(--display); font-stretch: 90%; font-weight: 600; line-height: 1.2;">Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.</p>
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/guto-480.avif 480w, /_img/fotos/guto-900.avif 900w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/guto-480.webp 480w, /_img/fotos/guto-900.webp 900w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/guto.jpg" alt="Guto Oliveira, fundador da Marketing na Pele" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Guto Oliveira</h1>
+      <p class="lead">Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a></div>
+    </div>
+  </section>
+  <section class="secao modulo-texto" aria-labelledby="v-1">
+    <div class="container">
+      <h2 id="v-1">Por que a Marketing na Pele existe</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+      <div class="corpo">
         <p>A Marketing na Pele nasceu Para tatuadores, body piercers e estúdios de tatuagem terem uma Agenda cheia e previsível com o cliente certo, a partir de dados e não de palpite.</p>
-        <!--v-if-->
-        <p style="margin-top: 32px;"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a></p>
       </div>
     </div>
   </section>

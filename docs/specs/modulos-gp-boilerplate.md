@@ -37,6 +37,19 @@ Conventional Commits é recusada.
 | Licença | Código adaptado do template leva crédito MIT (`THIRD_PARTY_NOTICES.md` + comentário no topo do arquivo) |
 | Git | Nunca commitar na `main`. Pendências atuais (README, spec do redesign, H1 da Home) vão para `fix/home-h1-clientes-certos`; a feature sai dessa branch para que a Home migrada já tenha o H1 novo |
 
+## Mudança de decisão (11/12/2026): layout do template nas telas
+O aceite "idêntico ao atual" foi **revogado** pelo usuário: migrar sem mudar nada na tela não entregava o que ele esperava do
+template. As telas passam a usar os layouts do gp-vue-boilerplate (Stage, TextImage, FullText, SinglePicture), na identidade
+da marca. Textos, links, CTAs (destino e `posicao` do tracking), SEO e um H1 por tela continuam iguais; o golden é regravado
+de propósito a cada tela que muda de layout, e só o snapshot do `<main>` pode mudar (o do `<head>` não).
+- [x] [CF-22] Sobre, Método e Diagnóstico abrem com `ModuloStage` (foto cheia + H1 sobreposto + apoio + CTA). Sobre segue com
+  `ModuloTextoCompleto`; Método com `ModuloTextoImagem` ("Como funciona", passos em lista numerada ao lado da foto 04) + Jornada;
+  Diagnóstico troca "O que você recebe" por `ModuloTextoImagem` (foto 28, à esquerda) — Testes: cada tela abre com
+  `section.modulo-stage` com o único H1; composição de módulos esperada em `paginasReais`; Método mantém 4 passos e 6 etapas.
+  Perdas visuais aceitas: rótulo acima do H1 e a palavra em amarelo do H1 do Diagnóstico (o Stage não tem esses campos).
+  `SecaoSobre`, `SecaoMetodoTopo`, `SecaoDiagnosticoTopo` e `SecaoListaSimples` ficaram sem uso (remover na CF-20).
+- [ ] [CF-18] Home também passa a abrir com o layout do template (decidir com o usuário o que fazer com o mural de polaroides).
+
 ## Componentes da plataforma
 - **Reutilizados do kit:** HeroEscuro, MuralDores, PassosNumerados, BannerCta, CtaButton, BaseButton, BaseDetails, AuthorBox, Breadcrumb, TracoMarca, SkipLink.
 - **Novos em `base/`** (cada um com teste Vitest + story + entrada no `ComoUsar.mdx` + seção no guia):

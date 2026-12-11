@@ -6,19 +6,18 @@ import PaginaModular from '../src/components/PaginaModular.vue'
 import { abrir } from './helpers.js'
 
 const MIGRADAS = [
-  { arquivo: 'sobre.json', rota: '/sobre', modulos: ['SecaoSobre'] },
-  { arquivo: 'metodo.json', rota: '/metodo', modulos: ['SecaoMetodoTopo', 'SecaoJornada'] },
+  { arquivo: 'sobre.json', rota: '/sobre', modulos: ['ModuloStage', 'ModuloTextoCompleto'], stage: true },
+  {
+    arquivo: 'metodo.json',
+    rota: '/metodo',
+    modulos: ['ModuloStage', 'ModuloTextoImagem', 'SecaoJornada'],
+    stage: true,
+  },
   {
     arquivo: 'diagnostico.json',
     rota: '/diagnostico',
-    modulos: [
-      'SecaoDiagnosticoTopo',
-      'SecaoComparar',
-      'SecaoListaSimples',
-      'SecaoTextoEscuro',
-      'SecaoFaq',
-      'SecaoCtaFinal',
-    ],
+    stage: true,
+    modulos: ['ModuloStage', 'SecaoComparar', 'ModuloTextoImagem', 'SecaoTextoEscuro', 'SecaoFaq', 'SecaoCtaFinal'],
   },
   { arquivo: 'privacidade.json', rota: '/privacidade', modulos: ['SecaoLeitura'] },
   { arquivo: 'obrigado.json', rota: '/obrigado', modulos: ['SecaoLeitura'] },
@@ -32,6 +31,17 @@ beforeEach(() => {
 
 describe('Páginas por JSON reais', () => {
   const paginas = () => Object.fromEntries(validarPaginas().map((p) => [p.arquivo, p]))
+
+  // Layout do gp-vue-boilerplate: a tela abre com o Stage (foto cheia + H1 sobreposto), não com o topo antigo.
+  for (const { rota } of MIGRADAS.filter((m) => m.stage)) {
+    it(`${rota} abre com o Stage do template e o H1 dentro dele`, async () => {
+      const w = await abrir(rota)
+      const primeira = w.find('main').element.querySelector('section')
+      expect(primeira.classList.contains('modulo-stage')).toBe(true)
+      expect(w.findAll('main h1')).toHaveLength(1)
+      expect(primeira.querySelector('h1')).not.toBeNull()
+    })
+  }
 
   for (const { arquivo, rota, modulos } of MIGRADAS) {
     it(`${arquivo} é válido e tem os módulos esperados`, () => {
