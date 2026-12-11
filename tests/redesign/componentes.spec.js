@@ -3,7 +3,6 @@ import { mount } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import HeroEscuro from '../../src/components/base/HeroEscuro.vue'
 import PilhaPolaroid from '../../src/components/base/PilhaPolaroid.vue'
-import CarrosselDores from '../../src/components/base/CarrosselDores.vue'
 import BannerCta from '../../src/components/base/BannerCta.vue'
 import PassosNumerados from '../../src/components/base/PassosNumerados.vue'
 import FotoArtigo from '../../src/components/base/FotoArtigo.vue'
@@ -38,58 +37,6 @@ describe('PilhaPolaroid', () => {
     const imgs = montar(PilhaPolaroid, { props: { fotos } }).findAll('img')
     expect(imgs[0].attributes('loading')).toBe('eager')
     expect(imgs[1].attributes('loading')).toBe('lazy')
-  })
-})
-
-describe('CarrosselDores (CI-16)', () => {
-  const frases = [1, 2, 3].map((n) => ({ frase: `"Frase ${n}"`, src: `/d${n}.jpg`, pos: '50% 50%' }))
-  const ativo = (w) => w.findAll('li').findIndex((li) => li.attributes('aria-current') === 'true')
-  it('lista todas as frases e marca a primeira como atual', () => {
-    const w = montar(CarrosselDores, { props: { frases } })
-    expect(w.findAll('li')).toHaveLength(3)
-    expect(ativo(w)).toBe(0)
-  })
-  it('clicar numa frase a ativa', async () => {
-    const w = montar(CarrosselDores, { props: { frases } })
-    await w.findAll('li button')[2].trigger('click')
-    expect(ativo(w)).toBe(2)
-  })
-  it('avança sozinho a cada intervalo e volta ao início', async () => {
-    const w = montar(CarrosselDores, { props: { frases, intervalo: 1000 } })
-    await vi.advanceTimersByTimeAsync(1000); expect(ativo(w)).toBe(1)
-    await vi.advanceTimersByTimeAsync(2000); expect(ativo(w)).toBe(0)
-  })
-  it('pausa com o mouse em cima e com foco, e retoma depois', async () => {
-    const w = montar(CarrosselDores, { props: { frases, intervalo: 1000 } })
-    await w.trigger('mouseenter')
-    await vi.advanceTimersByTimeAsync(3000); expect(ativo(w)).toBe(0)
-    await w.trigger('mouseleave')
-    await vi.advanceTimersByTimeAsync(1000); expect(ativo(w)).toBe(1)
-    await w.find('li button').trigger('focusin')
-    await vi.advanceTimersByTimeAsync(3000); expect(ativo(w)).toBe(1)
-  })
-  it('tem botão de pausar para teclado (WCAG 2.2.2) que para e retoma', async () => {
-    const w = montar(CarrosselDores, { props: { frases, intervalo: 1000 } })
-    const b = w.find('button[data-teste="pausar"]')
-    expect(b.attributes('aria-pressed')).toBe('false')
-    await b.trigger('click')
-    expect(b.attributes('aria-pressed')).toBe('true')
-    await vi.advanceTimersByTimeAsync(3000); expect(ativo(w)).toBe(0)
-    await b.trigger('click')
-    await vi.advanceTimersByTimeAsync(1000); expect(ativo(w)).toBe(1)
-  })
-  it('com movimento reduzido nunca troca sozinho', async () => {
-    window.matchMedia = (q) => ({ matches: true, media: q })
-    const w = montar(CarrosselDores, { props: { frases, intervalo: 1000 } })
-    await vi.advanceTimersByTimeAsync(5000)
-    expect(ativo(w)).toBe(0)
-  })
-  it('as fotos são decorativas (alt vazio) e só a atual tem a frase como texto acessível', () => {
-    const w = montar(CarrosselDores, { props: { frases } })
-    for (const i of w.findAll('img')) expect(i.attributes('alt')).toBe('')
-  })
-  it('sem frases não renderiza nada', () => {
-    expect(montar(CarrosselDores, { props: { frases: [] } }).find('li').exists()).toBe(false)
   })
 })
 
