@@ -40,7 +40,7 @@ Kit base (cada um com teste)
 - [x] [CF-07] `BaseButton`, `CtaButton` (texto por contexto), `SkipLink`, `BaseDetails` (FAQ), `BaseAlert` (`role=status`), `ConsentBanner`, `ArticleCard`, `AuthorBox`, `Breadcrumb`, `TocSticky` (seção ativa)
 
 Telas
-- [ ] [CF-08] `RaioXForm` (erro por campo, `aria-describedby`, sucesso com 3 passos, copiar mensagem) — Testes: fluxo completo gera a URL esperada; foco no primeiro campo com erro
+- [x] [CF-08] `RaioXForm` (erro por campo, `aria-describedby`, sucesso com 3 passos, copiar mensagem) — Testes: fluxo completo gera a URL esperada; foco no primeiro campo com erro
 - [ ] [CF-09] Landing `/raio-x` — Testes: um só H1; link de pular conteúdo; cabeçalho reduzido
 - [ ] [CF-10] `/obrigado` com passos e "Copiar mensagem"
 - [ ] [CF-11] Home, Diagnóstico, Método, Sobre, Privacidade, guia de componentes
@@ -49,18 +49,18 @@ Telas
 - [ ] [CF-14] Auditoria de acessibilidade (axe) e peso da landing
 
 Caminhos infelizes
-- [ ] [CI-01] Campo vazio ou inválido: erro na linha do campo, foco nele, mensagem diz como corrigir
-- [ ] [CI-02] @ digitado sem arroba, com URL do Instagram ou com espaços: normaliza ou explica
-- [ ] [CI-03] Telefone sem DDD ou com letras: bloqueia o envio e explica
-- [ ] [CI-04] Sem consentimento LGPD marcado: bloqueia e explica
-- [ ] [CI-05] Sem número de WhatsApp configurado: mostra "Copiar mensagem" e direct do @mktnapele
-- [ ] [CI-06] Clipboard indisponível: seleciona o texto para copiar manualmente
+- [x] [CI-01] Campo vazio ou inválido: erro na linha do campo, foco nele, mensagem diz como corrigir
+- [x] [CI-02] @ digitado sem arroba, com URL do Instagram ou com espaços: normaliza ou explica
+- [x] [CI-03] Telefone sem DDD ou com letras: bloqueia o envio e explica
+- [x] [CI-04] Sem consentimento LGPD marcado: bloqueia e explica
+- [x] [CI-05] Sem número de WhatsApp configurado: mostra "Copiar mensagem" e direct do @mktnapele
+- [x] [CI-06] Clipboard indisponível: seleciona o texto para copiar manualmente
 - [ ] [CI-07] Slug de blog inexistente: 404 com links úteis
 - [ ] [CI-08] Pilar sem artigo: sem rota, sem menu, sem sitemap
-- [ ] [CI-09] Consentimento recusado ou ausente: nenhum script de terceiros carrega
-- [ ] [CI-10] Sem IDs de rastreio: eventos vão ao dataLayer e nada externo carrega
+- [x] [CI-09] Consentimento recusado ou ausente: nenhum script de terceiros carrega
+- [x] [CI-10] Sem IDs de rastreio: eventos vão ao dataLayer e nada externo carrega
 - [ ] [CI-11] Sem cases, depoimentos ou foto do Guto: blocos não renderizam (sem espaço vazio)
-- [ ] [CI-12] Envio duplo rápido do formulário: gera uma só mensagem
+- [x] [CI-12] Envio duplo rápido do formulário: gera uma só mensagem
 
 ## Critérios de aceite
 - Todos os testes verdes; `npm run build` gera HTML pré-renderizado de todas as rotas.
