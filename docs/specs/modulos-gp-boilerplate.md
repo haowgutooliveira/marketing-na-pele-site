@@ -170,3 +170,6 @@ qualquer mudança de layout visível.
   com teste, story e `ComoUsar.mdx`. Sobre fundo escuro o secundário precisava de `.modulo-stage .btn--secundario` claro (achado no
   navegador; testado lendo o CSS). JSON-LD por nome em `seo.jsonld`, lista em `SCHEMAS_JSONLD`, montado no `PaginaModular`.
   Os artigos em destaque vêm de `content/index.js`; o JSON só diz título, link e quantidade.
+- **Ajuste da Home (pedido do usuário):** headline em duas linhas no desktop alargando a coluna (`.modulo-stage h1/h2` de 20ch para
+  30ch, sem reduzir a fonte) e "clientes certos." destacado como no hero antigo: `ModuloStage` ganhou `destaque` (span `.traco`
+  amarelo + `TracoMarca`). Conferido: 2 linhas a 1024, 1280 e 1440 px; no celular (375 px) são 3 linhas, sem rolagem horizontal.

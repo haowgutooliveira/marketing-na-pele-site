@@ -5,12 +5,15 @@ import { computed, useId } from 'vue'
 import BaseImagem from './BaseImagem.vue'
 import CtaButton from './CtaButton.vue'
 import BaseButton from './BaseButton.vue'
+import TracoMarca from './TracoMarca.vue'
 import { vReveal } from '../../lib/reveal.js'
 import { imagemValida, textoPreenchido } from '../../lib/modulos.js'
 
 const props = defineProps({
   titulo: { type: String, required: true, validator: textoPreenchido },
   nivel: { type: Number, default: 2, validator: (v) => [1, 2].includes(v) },
+  // fim do título em amarelo com o traço da marca (ex.: "clientes certos.")
+  destaque: { type: String, default: '' },
   apoio: { type: String, default: '' },
   // { src, alt } ou { src, decorativa: true }
   imagem: { type: Object, required: true, validator: imagemValida },
@@ -33,7 +36,9 @@ const temTitulo = computed(() => textoPreenchido(props.titulo))
       prioridade
     />
     <div class="modulo-stage__in container-larga">
-      <component :is="nivel === 1 ? 'h1' : 'h2'" v-if="temTitulo" :id="idTitulo" v-reveal>{{ titulo }}</component>
+      <component :is="nivel === 1 ? 'h1' : 'h2'" v-if="temTitulo" :id="idTitulo" v-reveal
+        >{{ destaque ? `${titulo} ` : titulo }}<span v-if="destaque" class="traco">{{ destaque }}<TracoMarca /></span
+      ></component>
       <p v-if="apoio" v-reveal class="lead">{{ apoio }}</p>
       <div v-if="cta || link" v-reveal class="acoes">
         <CtaButton v-if="cta" v-bind="cta.texto ? { texto: cta.texto } : {}" :posicao="cta.posicao || 'stage'" />

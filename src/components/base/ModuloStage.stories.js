@@ -22,3 +22,6 @@ export const ImagemDecorativa = { args: { imagem: { src: '/fotos/06.jpg', decora
 export const ComLinkSecundario = {
   args: { nivel: 1, cta: { posicao: 'hero' }, link: { texto: 'Ver como funciona', para: '/metodo' } },
 }
+export const ComDestaque = {
+  args: { nivel: 1, titulo: 'Sua agenda cheia e previsível, com os', destaque: 'clientes certos.' },
+}

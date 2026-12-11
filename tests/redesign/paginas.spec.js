@@ -40,6 +40,7 @@ describe('CF-25 Home', () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage h1').text()).toBe('Sua agenda cheia e previsível, com os clientes certos.')
     expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
+    expect(w.find('main .modulo-stage h1 .traco').text()).toBe('clientes certos.')
     expect(w.findAll('.mural__frase')).toHaveLength(6)
     expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)

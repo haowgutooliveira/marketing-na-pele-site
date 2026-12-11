@@ -17,6 +17,7 @@ export const MODULOS = {
     campos: {
       titulo: campo('texto', true),
       nivel: campo('numero'),
+      destaque: campo('texto'),
       apoio: campo('texto'),
       imagem: campo('imagem', true),
       cta: campo('objeto'),

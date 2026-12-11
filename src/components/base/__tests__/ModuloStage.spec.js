@@ -120,3 +120,22 @@ describe('ModuloStage — contraste do link secundário (CF-18)', () => {
     expect(css).toMatch(/\.modulo-stage \.btn--secundario:hover \{[^}]*color: var\(--amarelo\)/)
   })
 })
+
+describe('ModuloStage — destaque no título (ajuste da Home)', () => {
+  it('destaque vira o fim do título com o traço da marca, como no hero antigo', () => {
+    const w = montar({ nivel: 1, titulo: 'Sua agenda, com os', destaque: 'clientes certos.' })
+    expect(w.find('h1').text()).toBe('Sua agenda, com os clientes certos.')
+    const span = w.find('h1 span.traco')
+    expect(span.text()).toBe('clientes certos.')
+    expect(span.find('svg[aria-hidden="true"]').exists()).toBe(true)
+  })
+  it('sem destaque o título não tem traço', () => {
+    expect(montar({ nivel: 1 }).find('.traco').exists()).toBe(false)
+  })
+  it('a coluna do título no Stage é larga o bastante para a headline da Home caber em duas linhas', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    const largura = Number(css.match(/\.modulo-stage h1, \.modulo-stage h2 \{[^}]*max-width: (\d+)ch/)[1])
+    expect(largura).toBeGreaterThanOrEqual(28)
+  })
+})

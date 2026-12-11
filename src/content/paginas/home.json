@@ -9,7 +9,8 @@
     {
       "component": "ModuloStage",
       "data": {
-        "titulo": "Sua agenda cheia e previsível, com os clientes certos.",
+        "titulo": "Sua agenda cheia e previsível, com os",
+        "destaque": "clientes certos.",
         "nivel": 1,
         "apoio": "A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.",
         "imagem": {

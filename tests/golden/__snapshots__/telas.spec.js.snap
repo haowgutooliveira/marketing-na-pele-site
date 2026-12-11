@@ -20,7 +20,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Sua agenda cheia e previsível, com os clientes certos.</h1>
+      <h1 id="v-0">Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
       <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
     </div>
@@ -239,7 +239,9 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Diagnóstico de Território</h1>
+      <h1 id="v-0">Diagnóstico de Território
+        <!--v-if-->
+      </h1>
       <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
         <!--v-if-->
@@ -353,7 +355,9 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="1067" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Agenda por Evidência</h1>
+      <h1 id="v-0">Agenda por Evidência
+        <!--v-if-->
+      </h1>
       <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
         <!--v-if-->
@@ -470,7 +474,9 @@ exports[`Golden das telas > HTML e metadados de /sobre não mudam > main 1`] = `
       <source type="image/webp" srcset="/_img/fotos/guto-480.webp 480w, /_img/fotos/guto-900.webp 900w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/guto.jpg" alt="Guto Oliveira, fundador da Marketing na Pele" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Guto Oliveira</h1>
+      <h1 id="v-0">Guto Oliveira
+        <!--v-if-->
+      </h1>
       <p class="lead">Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a>
         <!--v-if-->
