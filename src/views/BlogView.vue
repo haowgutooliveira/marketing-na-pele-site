@@ -22,7 +22,7 @@ const pilarNome = (s) => PILARES.find((p) => p.slug === s)?.nome || ''
   <section class="pagina container">
     <div v-reveal class="blog-topo">
       <h1>Blog</h1>
-      <p class="lead">Artigos para quem quer uma Agenda cheia e previsível com o cliente certo.</p>
+      <p class="lead">Artigos para quem quer uma Agenda cheia e previsível com os clientes certos.</p>
     </div>
     <nav data-teste="pilares" class="chips" aria-label="Filtrar por tema">
       <RouterLink v-for="p in pilares" :key="p.slug" :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink>

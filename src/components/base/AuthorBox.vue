@@ -10,7 +10,7 @@ import { FOTO_GUTO } from '../../data/fotos.js'
       <p class="autor__nome">Guto Oliveira</p>
       <p
         >Fundador da Marketing na Pele. Ajuda tatuadores, body piercers e estúdios a ter uma Agenda cheia e previsível
-        com o cliente certo.</p
+        com os clientes certos.</p
       >
     </div>
   </aside>

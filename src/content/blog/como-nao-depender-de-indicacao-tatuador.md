@@ -100,7 +100,7 @@ Um Reel viral traz um pico de visitantes ao perfil. A maioria não está pronta 
 
 O tatuador que não viralizou mas publica com consistência há oito meses tem algo mais valioso: uma audiência que voltou ao perfil várias vezes, que conhece o estilo, que já imaginou tatuar com ele. Quando essa pessoa decide tatuar, o tatuador consistente já está no topo da lista — não porque foi indicado, mas porque foi visto repetidamente. Essa é a diferença entre captação por acúmulo e captação por sorte.
 
-Consistência de três a cinco publicações por semana, mantida por seis meses, cria um volume de conteúdo indexável suficiente para que o perfil funcione como canal ativo. Não precisa ser viral. Precisa ser consistente, relevante para o cliente certo e fiel ao estilo que você quer desenvolver.
+Consistência de três a cinco publicações por semana, mantida por seis meses, cria um volume de conteúdo indexável suficiente para que o perfil funcione como canal ativo. Não precisa ser viral. Precisa ser consistente, relevante para os clientes certos e fiel ao estilo que você quer desenvolver.
 
 O resultado visível aparece entre o terceiro e o quinto mês — não antes. Quem para no segundo mês porque "não está funcionando" nunca terá a experiência de um mês tranquilo mesmo sem indicação.
 

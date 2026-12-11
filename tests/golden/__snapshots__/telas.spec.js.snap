@@ -3,7 +3,7 @@
 exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 {
   "canonical": "https://haowgutooliveira.github.io/",
-  "description": "Agenda cheia e previsível com o cliente certo. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
+  "description": "Agenda cheia e previsível com os clientes certos. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
   "jsonld": [
     "{"@context":"https://schema.org","@type":"Organization","name":"Marketing na Pele","url":"https://haowgutooliveira.github.io/","sameAs":["https://instagram.com/mktnapele"],"description":"Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem."}",
   ],
@@ -390,7 +390,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
     <div class="container">
       <h2>A jornada do cliente</h2>
       <ol class="jornada">
-        <li><span class="jornada__n">01 →</span><strong>Atrair</strong><span>O cliente certo encontra o seu trabalho.</span></li>
+        <li><span class="jornada__n">01 →</span><strong>Atrair</strong><span>Os clientes certos encontram o seu trabalho.</span></li>
         <li><span class="jornada__n">02 →</span><strong>Ativar</strong><span>O perfil ajuda a decidir antes do primeiro "oi".</span></li>
         <li><span class="jornada__n">03 →</span><strong>Converter</strong><span>Do orçamento ao sinal pago e à agenda marcada.</span></li>
         <li><span class="jornada__n">04 →</span><strong>Receita</strong><span>Mais valor por cliente, com preço posicionado.</span></li>

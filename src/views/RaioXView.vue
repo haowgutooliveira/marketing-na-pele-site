@@ -15,7 +15,7 @@ import { useSeo } from '../composables/useSeo.js'
 useSeo({
   titulo: 'Raio-X gratuito do seu Instagram | Marketing na Pele',
   descricao:
-    'Descubra se o seu perfil de tatuador atrai o cliente certo ou qualquer um. Comparamos o seu Instagram com perfis de referência e mostramos 3 achados.',
+    'Descubra se o seu perfil de tatuador atrai os clientes certos ou qualquer um. Comparamos o seu Instagram com perfis de referência e mostramos 3 achados.',
   caminho: '/raio-x',
 })
 const route = useRoute()
@@ -54,7 +54,7 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
             ><span class="passo__n" aria-hidden="true">02</span
             ><div
               ><strong>Comparação com referências</strong
-              ><span>Como perfis do seu estilo que atraem o cliente certo se posicionam.</span></div
+              ><span>Como perfis do seu estilo que atraem os clientes certos se posicionam.</span></div
             ></li
           >
           <li

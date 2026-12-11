@@ -99,7 +99,7 @@ A agenda do tatuador nichado tende a ser mais previsível por dois motivos. Prim
 
 O generalista tem agenda mais imprevisível: um dia chegam pedidos de fineline, no outro chegam pedidos de cobertura de cicatrizes, depois um retrato realista. Cada tipo exige um ritmo diferente, um briefing diferente e uma preparação diferente. Isso aumenta o trabalho invisível — o tempo entre sessões gasto em briefings, ajustes de expectativa e recusas.
 
-O nichado também tem mais facilidade de criar uma fila de espera funcional. Quando os clientes sabem exatamente o que querem e sabem que você é o artista para aquilo, eles esperam. Uma fila de espera de duas a três semanas não afasta o cliente certo — ao contrário, reforça a percepção de que vale esperar. No generalista, a fila afasta porque o cliente simplesmente procura outro artista que "também faz aquilo".
+O nichado também tem mais facilidade de criar uma fila de espera funcional. Quando os clientes sabem exatamente o que querem e sabem que você é o artista para aquilo, eles esperam. Uma fila de espera de duas a três semanas não afasta os clientes certos — ao contrário, reforça a percepção de que vale esperar. No generalista, a fila afasta porque o cliente simplesmente procura outro artista que "também faz aquilo".
 
 ## Perguntas Frequentes sobre tatuador nichado
 
