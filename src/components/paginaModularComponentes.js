@@ -7,6 +7,7 @@ import ModuloImagem from './base/ModuloImagem.vue'
 import MuralDores from './base/MuralDores.vue'
 import PassosNumerados from './base/PassosNumerados.vue'
 import BannerCta from './base/BannerCta.vue'
+import SecaoSobre from './secoes/SecaoSobre.vue'
 
 export const COMPONENTES = {
   ModuloStage,
@@ -16,4 +17,5 @@ export const COMPONENTES = {
   MuralDores,
   PassosNumerados,
   BannerCta,
+  SecaoSobre,
 }

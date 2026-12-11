@@ -46,6 +46,19 @@ export const MODULOS = {
       posicao: campo('texto'),
     },
   },
+
+  // módulos de seção: uma seção das telas escritas à mão, com HTML idêntico ao golden
+  SecaoSobre: {
+    campos: {
+      rotulo: campo('texto', true),
+      titulo: campo('texto', true),
+      foto: campo('imagem', true),
+      lead: campo('texto', true),
+      texto: campo('texto', true),
+      trajetoria: campo('lista'),
+      cta: campo('objeto', true),
+    },
+  },
 }
 
 // Erro de conteúdo: a mensagem aponta `arquivo › components[i] › campo` para quem edita o JSON.

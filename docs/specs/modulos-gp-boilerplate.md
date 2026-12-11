@@ -75,7 +75,7 @@ Conventional Commits é recusada.
 - [x] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
 - [x] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
 - [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
-- [ ] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
+- [x] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
 - [ ] [CF-15] Migrar Método — idem
 - [ ] [CF-16] Migrar Diagnóstico — idem
 - [ ] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
@@ -125,3 +125,9 @@ qualquer mudança de layout visível.
   `public/` (`components[i] › imagem.src: /fotos/x.jpg não existe em public/`, completa o CI-03 para JSON). O plugin
   `mnp-paginas` roda em `buildStart` (dev, build e Vitest) e, no dev, revalida o JSON salvo e mostra o erro no overlay.
   Pasta inexistente = 0 páginas (até a CF-14). Conferido à mão: `npm run build` sai 1 com JSON inválido e 0 sem ele.
+- **CF-14:** módulos de seção ficam em `src/components/secoes/` (têm regra de negócio, fora do kit `base/`); o teste do
+  registro passou a aceitar `Secao*` em `secoes/`. Views migradas usam `pagina('<nome>')` de `src/content/paginas/index.js`
+  (`import.meta.glob` eager + `validarPagina`). `tests/paginasReais.spec.js` lista as telas migradas e confere JSON válido +
+  render pelo `PaginaModular`. A trajetória do Guto passou para o `sobre.json` (`trajetoria: []`) e `src/data/guto.js` foi removido.
+- **Achado pré-existente, fora do escopo:** o texto da Sobre tem maiúsculas no meio da frase ("nasceu Para tatuadores… uma Agenda
+  cheia"), mantido igual por causa do golden.

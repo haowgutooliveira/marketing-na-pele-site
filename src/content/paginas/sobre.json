@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "titulo": "Sobre o Guto Oliveira | Marketing na Pele",
+    "descricao": "Guto Oliveira é o fundador da Marketing na Pele e quem atende cada cliente.",
+    "caminho": "/sobre"
+  },
+  "components": [
+    {
+      "component": "SecaoSobre",
+      "data": {
+        "rotulo": "Sobre",
+        "titulo": "Guto Oliveira",
+        "foto": { "src": "/fotos/guto.jpg", "alt": "Guto Oliveira, fundador da Marketing na Pele" },
+        "lead": "Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.",
+        "texto": "A Marketing na Pele nasceu Para tatuadores, body piercers e estúdios de tatuagem terem uma Agenda cheia e previsível com o cliente certo, a partir de dados e não de palpite.",
+        "trajetoria": [],
+        "cta": { "texto": "Pedir o meu Raio-X", "posicao": "fim" }
+      }
+    }
+  ]
+}

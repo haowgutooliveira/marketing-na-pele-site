@@ -29,9 +29,11 @@ describe('lib/paginas — registro de módulos (CF-10)', () => {
       ]),
     )
   })
-  it('todo módulo registrado existe como componente em src/components/base', () => {
+  // Módulos de seção (Secao*) têm regra de negócio: ficam em src/components/secoes, fora do kit base/.
+  it('todo módulo registrado existe como componente (Secao* em secoes/, o resto em base/)', () => {
     for (const nome of Object.keys(MODULOS)) {
-      expect(existsSync(`src/components/base/${nome}.vue`), nome).toBe(true)
+      const pasta = nome.startsWith('Secao') ? 'secoes' : 'base'
+      expect(existsSync(`src/components/${pasta}/${nome}.vue`), nome).toBe(true)
     }
   })
   it('cada módulo declara seus campos com tipo e se é obrigatório', () => {
