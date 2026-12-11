@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Kit/Como usar" />
+
+# Kit base da Marketing na Pele
+
+Toda tela é montada com os componentes de `src/components/base/`. Nunca escreva à mão markup que o kit já cobre.
+Se faltar uma variação, estenda o componente (nova prop ou slot, com teste e story).
+
+## Componentes
+
+| Componente | Para quê | Props principais |
+|---|---|---|
+
+## Regras
+
+- Componentes do kit não têm regra de negócio.
+- Todo componente novo entrega, no mesmo commit: teste Vitest, story e uma linha nesta tabela.
+- Imagem é sempre `BaseImagem` (nunca `<img>` solto): ela gera `srcset`, `width`/`height` e lazy load.
