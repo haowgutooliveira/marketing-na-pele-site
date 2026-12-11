@@ -84,6 +84,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
 <template>
   <div class="raiox">
     <form v-show="!envio" novalidate class="form" @submit.prevent="enviar" @input="aoEditar" @change="aoEditar">
+      <ol class="form__etapas" aria-label="Etapas"><li>01 Preencha</li><li>02 Envie pelo WhatsApp</li><li>03 Receba o Raio-X</li></ol>
       <div class="form__linha">
         <div class="campo">
           <label for="rx-nome">Seu nome</label>

@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ArticleCard from '../components/base/ArticleCard.vue'
-import CtaButton from '../components/base/CtaButton.vue'
+import BannerCta from '../components/base/BannerCta.vue'
 import NotFoundView from './NotFoundView.vue'
 import { artigos } from '../content/index.js'
 import { PILARES, artigosDoPilar, pilaresComArtigos } from '../data/pilares.js'
+import { FOTO_FUNDO } from '../data/fotos.js'
 import { useSeo } from '../composables/useSeo.js'
 
 const route = useRoute()
@@ -22,13 +23,15 @@ if (existe.value) {
 <template>
   <NotFoundView v-if="!existe" />
   <section v-else class="pagina container">
-    <h1>{{ pilar.nome }}</h1>
-    <p class="lead">{{ pilar.descricao }}</p>
+    <div class="blog-topo">
+      <h1 style="font-size: clamp(3rem, 8vw, 6.5rem)">{{ pilar.nome }}</h1>
+      <p class="lead">{{ pilar.descricao }}</p>
+    </div>
     <nav class="chips" aria-label="Filtrar por tema">
       <RouterLink to="/blog">Todos</RouterLink>
       <RouterLink v-for="p in todos" :key="p.slug" :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink>
     </nav>
     <div class="grid-cards"><ArticleCard v-for="a in lista" :key="a.slug" :artigo="a" :nivel="2" /></div>
-    <div class="faixa-cta"><p>Quer ver isso aplicado ao seu perfil?</p><CtaButton posicao="fim" /></div>
+    <BannerCta titulo="Quer ver isso aplicado ao seu perfil?" :foto="FOTO_FUNDO.blog" posicao="fim" />
   </section>
 </template>

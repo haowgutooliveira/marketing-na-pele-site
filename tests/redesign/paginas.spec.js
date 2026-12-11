@@ -1,0 +1,109 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { abrir } from '../helpers.js'
+import { artigos } from '../../src/content/index.js'
+
+beforeEach(() => { document.body.innerHTML = ''; window.dataLayer = [] })
+const ROTAS = ['/', '/raio-x', '/blog', '/metodo', '/diagnostico', '/sobre', '/privacidade', '/obrigado', '/guia-de-componentes', '/nao-existe', `/blog/${artigos[0].slug}`, '/blog/pilar/agenda']
+
+describe('CF-22 cabeçalho e rodapé', () => {
+  it('rodapé mantém os navs nomeados e a palavra grande é decorativa', async () => {
+    const w = await abrir('/')
+    expect(w.find('footer nav[aria-label="Temas do blog"]').exists()).toBe(true)
+    expect(w.find('footer nav[aria-label^="Rodap"]').exists()).toBe(true)
+    expect(w.find('footer .rodape__marca').attributes('aria-hidden')).toBe('true')
+  })
+  it('CTA do topo leva ao Raio-X', async () => {
+    const w = await abrir('/blog')
+    expect(w.find('header a.btn--primario').attributes('href')).toBe('/raio-x')
+  })
+})
+
+describe('CF-25 Home', () => {
+  it('hero com pilha de 3 fotos, carrossel de 6 frases, 3 passos, Guto com foto e FAQ', async () => {
+    const w = await abrir('/')
+    expect(w.findAll('.pilha figure')).toHaveLength(3)
+    expect(w.findAll('.dores__lista li')).toHaveLength(6)
+    expect(w.findAll('.passos-num li')).toHaveLength(3)
+    expect(w.find('img[alt*="Guto Oliveira"]').exists()).toBe(true)
+    expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
+    expect(w.find('.hero-escuro__palavra').text()).toBe('NA PELE')
+  })
+})
+
+describe('CF-26 Blog e Pilar', () => {
+  it('H1 Blog, destaque + cards, todos os 7 artigos e CTA de fim', async () => {
+    const w = await abrir('/blog')
+    expect(w.find('h1').text()).toBe('Blog')
+    expect(w.find('.destaque').exists()).toBe(true)
+    expect(w.findAll('main .card-artigo')).toHaveLength(artigos.length)
+    expect(w.find('.banner-cta a').attributes('href')).toMatch(/^\/raio-x/)
+  })
+  it('pilar sem artigo continua 404', async () => {
+    const w = await abrir('/blog/pilar/estudios-e-piercers')
+    expect(w.text()).toMatch(/não encontrada/i)
+  })
+})
+
+describe('CF-27 Artigo', () => {
+  it('hero escuro com trilha, H1 e autor; capa com alt; resumo; TOC; dois CTAs com origem; autor com foto; 3 relacionados', async () => {
+    const a = artigos[0]
+    const w = await abrir(`/blog/${a.slug}`)
+    expect(w.findAll('h1')).toHaveLength(1)
+    expect(w.find('.artigo-hero nav[aria-label]').exists()).toBe(true)
+    expect(w.find('.artigo-capa img').attributes('alt').length).toBeGreaterThan(8)
+    expect(w.find('[data-teste="resumo"]').text()).toContain('Em 30 segundos')
+    expect(w.find('.toc').exists()).toBe(true)
+    const ctas = w.findAll('.banner-cta a')
+    expect(ctas.length).toBe(2)
+    for (const c of ctas) expect(c.attributes('href')).toBe(`/raio-x?de=${a.slug}`)
+    expect(w.find('aside[aria-label="Sobre o autor"] img').exists()).toBe(true)
+    expect(w.findAll('[data-teste="relacionados"] .card-artigo')).toHaveLength(3)
+  })
+})
+
+describe('CF-28 Raio-X', () => {
+  it('hero com âncora para o formulário, etapas, coluna "O que você recebe" e FAQ', async () => {
+    const w = await abrir('/raio-x')
+    expect(w.find('.hero-escuro a[href="#form-raiox"]').exists()).toBe(true)
+    expect(w.find('#form-raiox form').exists()).toBe(true)
+    expect(w.find('.form__etapas').text()).toMatch(/Preencha.*WhatsApp.*Receba/)
+    expect(w.findAll('.beneficios li')).toHaveLength(3)
+    expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
+  })
+})
+
+describe('CF-29 a CF-31 Método, Diagnóstico e Sobre', () => {
+  it('Método: 4 passos e jornada de 6 etapas', async () => {
+    const w = await abrir('/metodo')
+    expect(w.find('h1').text()).toBe('Agenda por Evidência')
+    expect(w.findAll('.passos-num li')).toHaveLength(4)
+    expect(w.findAll('.jornada li')).toHaveLength(6)
+  })
+  it('Diagnóstico mantém o texto atual: valor só na devolutiva, sem preço', async () => {
+    const w = await abrir('/diagnostico')
+    expect(w.text()).toMatch(/valor é informado na devolutiva/i)
+    expect(w.text()).not.toMatch(/R\$\s?\d/)
+  })
+  it('Sobre: H1 e foto do Guto com alt', async () => {
+    const w = await abrir('/sobre')
+    expect(w.find('h1').text()).toBe('Guto Oliveira')
+    expect(w.find('main img').attributes('alt')).toMatch(/Guto Oliveira/)
+  })
+})
+
+describe('CF-32 telas herdeiras', () => {
+  it('Privacidade informa o Google Fonts e o envio do IP', async () => {
+    const w = await abrir('/privacidade')
+    expect(w.text()).toMatch(/Google Fonts/)
+    expect(w.text()).toMatch(/endereço IP/)
+  })
+})
+
+describe('CI-17 nenhuma imagem sem alt em nenhuma tela', () => {
+  for (const r of ROTAS) {
+    it(r, async () => {
+      const w = await abrir(r)
+      for (const img of w.findAll('img')) expect(img.attributes('alt'), img.attributes('src')).toBeDefined()
+    })
+  }
+})

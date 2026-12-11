@@ -64,7 +64,7 @@ O conteúdo é forte e o SEO está bem pensado, mas hoje nada conecta o artigo a
 
 ### MÉDIO. Consistência de linguagem
 **Problema:** o plano usa "método", "sistema de captação", "funil de decisão". A pesquisa de mercado alerta contra jargão de marketing sem tradução.
-**Melhoria proposta:** glossário editorial curto (ex.: "cliente certo", "agenda previsível") aplicado em menus, botões e títulos de seção.
+**Melhoria proposta:** glossário editorial curto (ex.: "cliente certo", "Agenda cheia e previsível") aplicado em menus, botões e títulos de seção.
 
 ---
 

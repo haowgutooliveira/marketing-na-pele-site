@@ -2,6 +2,7 @@
 import { artigos } from '../content/index.js'
 import { pilaresComArtigos } from '../data/pilares.js'
 import { negocio } from '../data/negocio.js'
+import icone from '../assets/icone-marketing-na-pele.svg'
 const pilares = pilaresComArtigos(artigos)
 </script>
 
@@ -9,8 +10,9 @@ const pilares = pilaresComArtigos(artigos)
   <footer class="rodape">
     <div class="container rodape__grid">
       <div>
+        <img :src="icone" alt="" width="30" height="44" />
         <h2>Marketing na Pele</h2>
-        <p>Marketing de performance para tatuadores, body piercers e estúdios.</p>
+        <p>Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem.</p>
       </div>
       <nav aria-label="Temas do blog">
         <h2>Blog</h2>
@@ -27,5 +29,6 @@ const pilares = pilaresComArtigos(artigos)
         </ul>
       </nav>
     </div>
+    <p class="container rodape__marca" aria-hidden="true">Marketing na Pele</p>
   </footer>
 </template>

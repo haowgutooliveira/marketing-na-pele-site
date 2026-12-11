@@ -85,7 +85,8 @@ describe('Páginas institucionais', () => {
     const w = await abrir('/sobre')
     expect(w.text()).toContain('Guto Oliveira')
     expect(w.find('[data-teste="trajetoria"]').exists()).toBe(false)
-    expect(w.findAll('img')).toHaveLength(1) // só o logo do cabeçalho; sem foto inventada
+    expect(w.findAll('main img')).toHaveLength(1) // só a foto do Guto, com alt; nada de trajetória inventada
+    expect(w.find('main img').attributes('alt')).toMatch(/Guto Oliveira/)
   })
   it('Privacidade fala de dados, WhatsApp e exclusão', async () => {
     const w = await abrir('/privacidade')
