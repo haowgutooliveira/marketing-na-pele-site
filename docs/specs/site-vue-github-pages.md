@@ -25,8 +25,8 @@ Número do WhatsApp; domínio próprio; valor do Diagnóstico (a página diz "in
 
 ## Tarefas (fatias TDD: RED → GREEN → GATE → commit)
 Infra
-- [ ] [IN-01] Scaffold Vue3+Vite+Router+vite-ssg+Vitest, `base` configurável, 404.html — Testes: `npm run test:unit` roda; build gera HTML por rota
-- [ ] [IN-02] Workflow de deploy no GitHub Pages — Testes: build de CI verde
+- [x] [IN-01] Scaffold Vue3+Vite+Router+vite-ssg+Vitest, `base` configurável, 404.html — Testes: `npm run test:unit` roda; build gera HTML por rota
+- [x] [IN-02] Workflow de deploy no GitHub Pages — Testes: build de CI verde
 
 Lógica pura
 - [ ] [CF-01] `negocio.js`: WhatsApp, @, prazo do Raio-X, pilares — Testes: valores oficiais e fallback sem número
