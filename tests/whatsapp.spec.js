@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { montarMensagem, urlEnvio } from '../src/lib/whatsapp.js'
 
-const dados = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: 'Tatuador(a) autônomo(a)', estilo: 'fineline', cidade: 'São Paulo/SP', dor: 'Agenda irregular', telefone: '11999998888' }
+const dados = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: 'Tatuador(a) autônomo(a)', estilo: 'fineline', cidade: 'São Paulo/SP', dor: 'Agenda irregular', telefone: '11999998888', referencias: ['@ref.um', '@ref.dois', '@ref.tres'] }
 
 describe('montarMensagem (CF-02)', () => {
+  it('lista os perfis de referência na mensagem', () => {
+    expect(montarMensagem(dados)).toContain('Perfis para analisar: @ref.um, @ref.dois, @ref.tres')
+  })
   it('traz todos os campos do Raio-X', () => {
     const m = montarMensagem(dados)
     for (const v of ['Ana Souza', '@ana.tattoo', 'Tatuador(a) autônomo(a)', 'fineline', 'São Paulo/SP', 'Agenda irregular', '11999998888']) expect(m).toContain(v)

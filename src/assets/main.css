@@ -114,6 +114,16 @@ main:focus { outline: none; }
 .faq__corpo p:last-child { margin-bottom: 0; }
 
 /* formulário */
+.chips-ref { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 2px solid var(--tinta); border-radius: 10px; background: #fff; padding: 8px; }
+.chips-ref--erro { border-color: var(--magenta); background: #fff5fa; }
+.chips-ref:focus-within { outline: 3px solid var(--magenta); outline-offset: 2px; }
+.chips-ref input { flex: 1 1 140px; min-width: 120px; border: 0 !important; outline: 0; background: transparent !important; min-height: 40px !important; padding: 4px 6px !important; width: auto !important; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--azul); color: #fff; border-radius: 999px; padding: 4px 6px 4px 14px; font-weight: 600; font-size: .95rem; }
+.chip button { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.22); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.chip button:hover { background: #fff; color: var(--azul); }
+.chips-ref__add { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--tinta); background: transparent; font: 700 .9rem var(--fonte); cursor: pointer; }
+.chips-ref__add:disabled { opacity: .4; cursor: not-allowed; }
+
 .form { background: var(--papel); border: 2px solid var(--tinta); border-radius: 18px; padding: 28px; box-shadow: 8px 8px 0 var(--tinta); }
 .form__linha { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
 @media (max-width: 640px) { .form__linha { grid-template-columns: 1fr; } .form { padding: 20px; box-shadow: 5px 5px 0 var(--tinta); } }

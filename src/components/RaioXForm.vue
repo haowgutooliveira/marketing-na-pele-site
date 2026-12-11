@@ -1,6 +1,6 @@
 <script setup>
-import { reactive, ref, nextTick } from 'vue'
-import { validar, TIPOS, DORES } from '../lib/raioxForm.js'
+import { reactive, ref, computed, nextTick } from 'vue'
+import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES } from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
 import { track } from '../lib/tracking.js'
@@ -11,8 +11,12 @@ const props = defineProps({
   numero: { type: String, default: negocio.whatsapp },
 })
 
-const campos = ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'dor', 'telefone', 'consentimento']
-const f = reactive({ nome: '', insta: '', tipo: '', estilo: '', cidade: '', dor: '', telefone: '', consentimento: false })
+const campos = ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'referencias', 'dor', 'telefone', 'consentimento']
+const f = reactive({ nome: '', insta: '', tipo: '', estilo: '', cidade: '', dor: '', telefone: '', referencias: [], consentimento: false })
+const refTexto = ref('')
+const erroRef = ref('')
+const cheio = computed(() => f.referencias.length >= MAX_REFERENCIAS)
+const erroRefVisivel = computed(() => erroRef.value || erros.value.referencias || '')
 const erros = ref({})
 const envio = ref(null)
 const aviso = ref('')
@@ -24,7 +28,34 @@ function aoEditar() {
   track('iniciar_raio_x', { origem: props.origem })
 }
 
+// Confirma o que está no campo: aceita vários @ colados (espaço, vírgula ou linha).
+function confirmarRef() {
+  erroRef.value = ''
+  for (const t of refTexto.value.split(/[\s,;]+/).filter(Boolean)) {
+    const r = adicionarReferencia(f.referencias, t)
+    f.referencias = r.lista
+    if (r.erro) { erroRef.value = r.erro; break }
+  }
+  refTexto.value = erroRef.value ? refTexto.value : ''
+  if (!erroRef.value) delete erros.value.referencias
+}
+function aoTeclarRef(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault()
+    confirmarRef()
+  } else if (e.key === 'Backspace' && !refTexto.value && f.referencias.length) {
+    f.referencias = f.referencias.slice(0, -1)
+  }
+}
+async function removerRef(i) {
+  f.referencias = f.referencias.filter((_, k) => k !== i)
+  erroRef.value = ''
+  await nextTick()
+  document.getElementById('rx-referencias')?.focus()
+}
+
 async function enviar() {
+  if (refTexto.value.trim()) confirmarRef()
   if (envio.value) return // CI-12: envio duplo
   const r = validar(f)
   erros.value = r.erros
@@ -79,6 +110,33 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
           <input id="rx-estilo" v-model="f.estilo" placeholder="fineline, realismo, blackwork..." :aria-invalid="erros.estilo ? 'true' : undefined" :aria-describedby="descreve('estilo')" />
           <p v-if="erros.estilo" id="erro-estilo" class="erro">{{ erros.estilo }}</p>
         </div>
+      </div>
+      <div class="campo">
+        <label for="rx-referencias">Perfis de referência para analisarmos (de 3 a {{ MAX_REFERENCIAS }})</label>
+        <p id="dica-ref" class="dica">Perfis do Instagram que já atendem bem o cliente que você quer atrair. Digite o @ e aperte Enter.</p>
+        <div class="chips-ref" :class="{ 'chips-ref--erro': erroRefVisivel }">
+          <div v-for="(r, i) in f.referencias" :key="r" class="chip" data-teste="chip">
+            <span>{{ r }}</span>
+            <button type="button" :aria-label="`Remover ${r}`" @click="removerRef(i)">×</button>
+          </div>
+          <input
+            id="rx-referencias"
+            v-model="refTexto"
+            :disabled="cheio"
+            :placeholder="cheio ? 'Limite atingido' : '@perfil'"
+            autocapitalize="none"
+            autocomplete="off"
+            :aria-invalid="erroRefVisivel ? 'true' : undefined"
+            :aria-describedby="erroRefVisivel ? 'erro-referencias dica-ref' : 'dica-ref'"
+            @keydown="aoTeclarRef"
+            @paste="$nextTick(confirmarRef)"
+            @input="erroRef = ''"
+          />
+          <button type="button" class="chips-ref__add" data-teste="adicionar-ref" :disabled="cheio" @click="confirmarRef">Adicionar</button>
+        </div>
+        <p data-teste="contador" class="dica">{{ f.referencias.length }} de {{ MAX_REFERENCIAS }} perfis</p>
+        <p v-if="cheio" data-teste="status-ref" role="status" class="dica">Você chegou ao limite de {{ MAX_REFERENCIAS }} perfis. Remova um para trocar.</p>
+        <p v-if="erroRefVisivel" id="erro-referencias" role="alert" class="erro">{{ erroRefVisivel }}</p>
       </div>
       <div class="form__linha">
         <div class="campo">

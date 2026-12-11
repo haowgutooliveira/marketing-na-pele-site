@@ -9,6 +9,20 @@ export function normalizarInsta(v = '') {
   return t.startsWith('@') ? t : `@${t}`
 }
 
+export const MIN_REFERENCIAS = 3
+export const MAX_REFERENCIAS = 8
+const USUARIO = /^@[A-Za-z0-9._]{1,30}$/
+
+// Adiciona um perfil de referência à lista: normaliza, recusa inválido, repetido e o excedente.
+export function adicionarReferencia(lista, valor) {
+  const insta = normalizarInsta(valor)
+  if (!insta) return { lista, erro: '' }
+  if (!USUARIO.test(insta)) return { lista, erro: `"${String(valor).trim()}" não é um @ válido. Use letras, números, ponto ou sublinhado.` }
+  if (lista.some((l) => l.toLowerCase() === insta.toLowerCase())) return { lista, erro: `${insta} já está na lista.` }
+  if (lista.length >= MAX_REFERENCIAS) return { lista, erro: `Você chegou ao limite de ${MAX_REFERENCIAS} perfis.` }
+  return { lista: [...lista, insta], erro: '' }
+}
+
 export function normalizarTelefone(v = '') {
   let d = String(v).replace(/\D/g, '')
   if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2)
@@ -25,6 +39,7 @@ export function validar(entrada = {}) {
     cidade: String(entrada.cidade || '').trim(),
     dor: entrada.dor,
     telefone: normalizarTelefone(entrada.telefone),
+    referencias: (entrada.referencias || []).map(normalizarInsta).filter(Boolean),
   }
   if (dados.nome.length < 2) erros.nome = 'Informe o seu nome.'
   if (!/^@[A-Za-z0-9._]{1,30}$/.test(dados.insta)) erros.insta = 'Informe o seu @ do Instagram, por exemplo @seuperfil.'
@@ -32,6 +47,8 @@ export function validar(entrada = {}) {
   if (!dados.estilo) erros.estilo = 'Informe o seu estilo principal, por exemplo fineline ou realismo.'
   if (!dados.cidade) erros.cidade = 'Informe a sua cidade e estado.'
   if (!DORES.includes(dados.dor)) erros.dor = 'Escolha o que mais incomoda hoje.'
+  if (dados.referencias.length < MIN_REFERENCIAS) erros.referencias = `Informe pelo menos ${MIN_REFERENCIAS} perfis de referência (de 3 a ${MAX_REFERENCIAS}).`
+  else if (dados.referencias.length > MAX_REFERENCIAS) erros.referencias = `Informe no máximo ${MAX_REFERENCIAS} perfis.`
   if (!dados.telefone) erros.telefone = 'Informe o WhatsApp com DDD, por exemplo (11) 99999-8888.'
   if (!entrada.consentimento) erros.consentimento = 'Marque a autorização para podermos enviar o seu Raio-X.'
   return { ok: Object.keys(erros).length === 0, erros, dados }

@@ -40,6 +40,7 @@ Kit base (cada um com teste)
 - [x] [CF-07] `BaseButton`, `CtaButton` (texto por contexto), `SkipLink`, `BaseDetails` (FAQ), `BaseAlert` (`role=status`), `ConsentBanner`, `ArticleCard`, `AuthorBox`, `Breadcrumb`, `TocSticky` (seção ativa)
 
 Telas
+- [x] [CF-15] Campo de 3 a 8 perfis de referência no Raio-X (chips `<div>` removíveis, limite 8, mínimo 3, entra na mensagem) — Testes: adicionar/remover/limite/duplicado/inválido/foco/mensagem
 - [x] [CF-08] `RaioXForm` (erro por campo, `aria-describedby`, sucesso com 3 passos, copiar mensagem) — Testes: fluxo completo gera a URL esperada; foco no primeiro campo com erro
 - [x] [CF-09] Landing `/raio-x` — Testes: um só H1; link de pular conteúdo; cabeçalho reduzido
 - [x] [CF-10] `/obrigado` com passos e "Copiar mensagem"
