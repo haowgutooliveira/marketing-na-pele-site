@@ -34,7 +34,7 @@ const passos = [
 <template>
   <HeroEscuro palavra="NA PELE">
     <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro">Para tatuadores, body piercers e estúdios de tatuagem</span>
-    <h1 v-reveal>Sua agenda cheia e previsível, com o <span class="traco">cliente certo.<TracoMarca /></span></h1>
+    <h1 v-reveal>Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<TracoMarca /></span></h1>
     <p v-reveal class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
     <div v-reveal class="acoes">
       <CtaButton posicao="hero" />

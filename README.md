@@ -1,6 +1,6 @@
 # Marketing na Pele: site, blog e landing do Raio-X
 
-Site da agência Marketing na Pele (marketing de performance para tatuadores, body piercers e estúdios).
+Site da agência Marketing na Pele (marketing de performance Para tatuadores, body piercers e estúdios de tatuagem).
 Vue 3 + Vite + vite-ssg, publicado no GitHub Pages.
 
 - Plano de UX/UI: [`docs/ux/plano-ux-ui-marketing-na-pele.md`](docs/ux/plano-ux-ui-marketing-na-pele.md)
