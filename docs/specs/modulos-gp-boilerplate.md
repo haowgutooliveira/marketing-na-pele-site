@@ -80,7 +80,7 @@ Conventional Commits é recusada.
 - [x] [CI-09] Marcador `{{negocio.x}}` inexistente ou fora da lista permitida — Testes: erro `arquivo › components[i] › marcador {{negocio.x}} não existe`
 - [x] [CF-21] Marcador permitido renderiza o valor atual de `negocio.js` — Testes: resolvido em qualquer nível do `data`, sem alterar o JSON original
 - [x] [CF-16] Migrar Diagnóstico — idem
-- [ ] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
+- [x] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
 - [ ] [CF-18] Migrar Home (hero, mural de polaroides, passos, CTAs) — idem; print antes/depois no celular e desktop
 - [ ] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
 
@@ -144,4 +144,9 @@ qualquer mudança de layout visível.
   `SecaoCtaFinal` já têm o HTML do FAQ e do CTA final da Home, para reúso na CF-18. Prazos vêm por `{{negocio.prazoRaioX}}` e
   `{{negocio.prazoDiagnostico}}`. Armadilhas do golden: `:class` que resolve vazio grava `class=""` (usar `v-bind` de objeto);
   comentário HTML no template aparece no HTML de dev/teste; espaço entre `<template v-if>` e `<span>` é descartado.
-  `FOTO_HERO.diagnostico`/`FOTO_FUNDO.diagnostico` em `src/data/fotos.js` ficaram sem uso (a limpar com o resto na CF-20).
+  `FOTO_HERO.diagnostico`/`FOTO_FUNDO.diagnostico` em `src/data/fotos.js` ficaram sem uso (a limpar com o resto na CF-20), assim como `FOTO_HERO.metodo`, sem uso desde a CF-15.
+- **CF-17:** Privacidade, Obrigado e 404 usam um só módulo, `SecaoLeitura` (`titulo` + opcionais `lead`, `blocos: [{ titulo, texto }]`,
+  `lista: { ordenada?, itens: [{ texto, para? }] }` com `para` virando `RouterLink`, `botao: { texto, para, variante? }`). Ele é
+  escrito com função de render, não template: `v-if` falso deixa `<!--v-if-->` no HTML (golden e pré-render), e na função
+  de render a parte ausente só não entra nos filhos. O `seo.noindex` do JSON mantém Obrigado e 404 com `noindex, nofollow`;
+  sitemap e robots continuam excluindo essas rotas pela lista `fora` do `vite.config.js`. Conferido no `npm run build`.

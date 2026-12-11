@@ -1,0 +1,26 @@
+{
+  "seo": {
+    "titulo": "Recebemos a sua aplicação | Marketing na Pele",
+    "descricao": "Próximos passos do seu Raio-X.",
+    "caminho": "/obrigado",
+    "noindex": true
+  },
+  "components": [
+    {
+      "component": "SecaoLeitura",
+      "data": {
+        "titulo": "Recebemos a sua aplicação",
+        "lead": "Veja o que acontece agora:",
+        "lista": {
+          "ordenada": true,
+          "itens": [
+            { "texto": "Confirmamos o recebimento pelo WhatsApp." },
+            { "texto": "Analisamos o seu perfil público em até {{negocio.prazoRaioX}}." },
+            { "texto": "Você recebe o Raio-X e uma conversa curta para explicar os achados." }
+          ]
+        },
+        "botao": { "texto": "Ler os artigos enquanto isso", "para": "/blog", "variante": "secundario" }
+      }
+    }
+  ]
+}

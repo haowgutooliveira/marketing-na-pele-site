@@ -20,6 +20,9 @@ const MIGRADAS = [
       'SecaoCtaFinal',
     ],
   },
+  { arquivo: 'privacidade.json', rota: '/privacidade', modulos: ['SecaoLeitura'] },
+  { arquivo: 'obrigado.json', rota: '/obrigado', modulos: ['SecaoLeitura'] },
+  { arquivo: '404.json', rota: '/404', modulos: ['SecaoLeitura'] },
 ]
 
 beforeEach(() => {

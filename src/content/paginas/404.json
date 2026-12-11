@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "titulo": "Página não encontrada | Marketing na Pele",
+    "descricao": "A página que você procura não existe.",
+    "caminho": "/404",
+    "noindex": true
+  },
+  "components": [
+    {
+      "component": "SecaoLeitura",
+      "data": {
+        "titulo": "Página não encontrada",
+        "lead": "O endereço pode ter mudado ou nunca existiu. Estes caminhos ajudam:",
+        "lista": {
+          "itens": [
+            { "texto": "Voltar para a página inicial", "para": "/" },
+            { "texto": "Ler os artigos do blog", "para": "/blog" },
+            { "texto": "Pedir o Raio-X gratuito do seu Instagram", "para": "/raio-x" }
+          ]
+        }
+      }
+    }
+  ]
+}

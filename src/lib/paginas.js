@@ -91,6 +91,15 @@ export const MODULOS = {
   },
   SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true) } },
   SecaoFaq: { campos: { titulo: campo('texto', true), perguntas: campo('lista', true) } },
+  SecaoLeitura: {
+    campos: {
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      blocos: campo('lista'),
+      lista: campo('objeto'),
+      botao: campo('objeto'),
+    },
+  },
   SecaoCtaFinal: {
     campos: {
       foto: campo('texto', true),

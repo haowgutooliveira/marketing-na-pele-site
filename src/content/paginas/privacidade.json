@@ -1,0 +1,37 @@
+{
+  "seo": {
+    "titulo": "Privacidade | Marketing na Pele",
+    "descricao": "Como a Marketing na Pele trata os dados enviados no formulário do Raio-X.",
+    "caminho": "/privacidade"
+  },
+  "components": [
+    {
+      "component": "SecaoLeitura",
+      "data": {
+        "titulo": "Privacidade",
+        "blocos": [
+          {
+            "titulo": "Quais dados coletamos",
+            "texto": "No formulário do Raio-X: nome, @ do Instagram, tipo de atuação, estilo, cidade, perfis de referência, faixa de faturamento mensal, principal incômodo e telefone de WhatsApp."
+          },
+          {
+            "titulo": "Como usamos",
+            "texto": "Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. O site não guarda esses dados: a mensagem é montada no seu aparelho e enviada por você pelo WhatsApp ({{negocio.instagramHandle}} no Instagram, se preferir)."
+          },
+          {
+            "titulo": "Medição do site",
+            "texto": "Usamos ferramentas de medição só se você aceitar no aviso do site. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site."
+          },
+          {
+            "titulo": "Fontes de letra",
+            "texto": "As fontes do site são carregadas do Google Fonts. Ao abrir uma página, o seu navegador se conecta aos servidores do Google e eles recebem o seu endereço IP, como em qualquer pedido de arquivo na internet. Não usamos essa conexão para identificar você."
+          },
+          {
+            "titulo": "Exclusão",
+            "texto": "Você pode pedir a exclusão dos seus dados a qualquer momento, pelo mesmo WhatsApp em que enviou a aplicação."
+          }
+        ]
+      }
+    }
+  ]
+}
