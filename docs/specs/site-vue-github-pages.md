@@ -37,7 +37,7 @@ Lógica pura
 - [x] [CF-06] `pilares.js` e relacionados — Testes: 3 relacionados do mesmo pilar, sem repetir o próprio; pilar vazio não aparece
 
 Kit base (cada um com teste)
-- [ ] [CF-07] `BaseButton`, `CtaButton` (texto por contexto), `SkipLink`, `BaseDetails` (FAQ), `BaseAlert` (`role=status`), `ConsentBanner`, `ArticleCard`, `AuthorBox`, `Breadcrumb`, `TocSticky` (seção ativa)
+- [x] [CF-07] `BaseButton`, `CtaButton` (texto por contexto), `SkipLink`, `BaseDetails` (FAQ), `BaseAlert` (`role=status`), `ConsentBanner`, `ArticleCard`, `AuthorBox`, `Breadcrumb`, `TocSticky` (seção ativa)
 
 Telas
 - [ ] [CF-08] `RaioXForm` (erro por campo, `aria-describedby`, sucesso com 3 passos, copiar mensagem) — Testes: fluxo completo gera a URL esperada; foco no primeiro campo com erro
