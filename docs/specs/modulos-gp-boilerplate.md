@@ -1,0 +1,91 @@
+# Spec: Módulos e infraestrutura do gp-vue-boilerplate no site
+Data: 11/12/2026
+Branch: `feat/modulos-gp-boilerplate`
+Origem: `../site/gp-vue-boilerplate-main` (Grabarz & Partner, licença MIT, Nuxt 3)
+
+## Contexto
+O gp-vue-boilerplate é um template de infraestrutura Nuxt 3 (i18n, SEO, Pinia, nuxt-booster, lint),
+com conteúdo lorem ipsum e sem identidade visual própria. O site atual já é Vue 3 + Vite + vite-ssg,
+com a UI do Claude Design, kit `src/components/base/` e suíte Vitest. Decisão: **não migrar para Nuxt**.
+Trazemos do template só as partes que agregam, reescritas na stack atual e na identidade da marca:
+
+1. Módulos de página (Stage, TextImage, FullText, SinglePicture).
+2. Páginas montadas por JSON (lista de módulos + dados), como `content/pages` do template.
+3. Qualidade de código (ESLint, Prettier, Stylelint, commitlint, husky + lint-staged).
+4. Performance de imagem (variações responsivas geradas no build, no espírito do nuxt-booster).
+
+## Fluxo
+**Quem edita conteúdo:** abre `src/content/paginas/<pagina>.json`, muda texto/ordem/módulos, roda
+`npm run dev`. Se o JSON estiver errado, o dev/build/teste falha dizendo arquivo, módulo e campo.
+**Visitante:** nada muda visualmente; as fotos chegam em AVIF/WebP no tamanho da tela, com lazy load.
+**Quem commita:** o pre-commit formata e lint os arquivos tocados; mensagem fora do padrão
+Conventional Commits é recusada.
+
+## Decisões de design (entrevista)
+| Tema | Decisão |
+|---|---|
+| Escopo | Partes úteis do template; stack Vue 3 + Vite + vite-ssg mantida. Nuxt, i18n, Pinia ficam fora |
+| Telas em JSON | Home, Sobre, Método, Diagnóstico, Privacidade, Obrigado e 404. **Blog, artigos, pilares e Raio-X ficam como estão** |
+| Aceite visual | Idêntico ao atual: mesmo HTML semântico, textos, links, CTAs e tracking. Testes atuais passam **sem alterar expectativas**. Snapshot de HTML gravado antes da migração e print antes/depois |
+| JSON inválido | Quebra dev, build e testes, com mensagem `arquivo › components[i] › campo` |
+| Texto rico no JSON | Markdown via `markdown-it` (já é dependência) com `html: false`. Sem `v-html` de HTML cru vindo do JSON |
+| Vídeo | StageVideo/SingleVideo fora por ora (feature própria quando houver material) |
+| Visual dos módulos | Identidade Marketing na Pele (tokens de `main.css`, `v-reveal`). Só estrutura/comportamento vem do template |
+| Documentação | Criar Storybook (`.storybook/`, `storybook`, `build-storybook`, `ComoUsar.mdx`) **e** manter `/guia-de-componentes` |
+| Lint | Config + autofix em todo o código num **commit só de formatação** (`style:`), sem mudança de comportamento |
+| Imagens | Geradas no build (`vite-imagetools`/sharp): AVIF + WebP em 480/960/1440/1920 px, `srcset`/`sizes`, `loading="lazy"`, `width`/`height`. Hero/LCP com `loading="eager"` e `fetchpriority="high"`. Originais em `public/fotos` intactas |
+| Licença | Código adaptado do template leva crédito MIT (`THIRD_PARTY_NOTICES.md` + comentário no topo do arquivo) |
+| Git | Nunca commitar na `main`. Pendências atuais (README, spec do redesign, H1 da Home) vão para `fix/home-h1-clientes-certos`; a feature sai dessa branch para que a Home migrada já tenha o H1 novo |
+
+## Componentes da plataforma
+- **Reutilizados do kit:** HeroEscuro, MuralDores, PassosNumerados, BannerCta, CtaButton, BaseButton, BaseDetails, AuthorBox, Breadcrumb, TracoMarca, SkipLink.
+- **Novos em `base/`** (cada um com teste Vitest + story + entrada no `ComoUsar.mdx` + seção no guia):
+  `BaseImagem` (picture responsiva), `ModuloStage`, `ModuloTextoImagem`, `ModuloTextoCompleto`, `ModuloImagem`.
+- **Infra da feature:** `src/lib/paginas.js` (registro de módulos + validação), `src/components/PaginaModular.vue` (renderizador).
+- Componentes de seção hoje escritos à mão dentro das views (blocos da Home etc.) viram módulos registrados,
+  migração 1:1. Variações com layout próprio que não couberem ficam listadas no relatório final.
+
+## Tarefas (fatiadas em TDD)
+
+### Fase 0 — Git e qualidade
+- [ ] [CH-00] Branch `fix/home-h1-clientes-certos` a partir da `main` com as 3 alterações pendentes commitadas; `feat/modulos-gp-boilerplate` sai dela — Testes: suíte atual verde nas duas branches
+- [ ] [CF-01] ESLint (flat config, plugin vue, security, no-secrets), Prettier, Stylelint, scripts `lint`, `lint:fix`, `format` — Testes: `npm run lint` sai 0 após o autofix; commit `style:` separado só com formatação; suíte atual verde sem alterar expectativas
+- [ ] [CF-02] husky + lint-staged + commitlint (Conventional Commits) — Testes: commit com mensagem `blah` é recusado; `feat: x` passa; arquivo com erro de lint bloqueia o commit
+- [ ] [CI-01] Lint não pode mudar comportamento — Testes: snapshots de HTML das 7 telas (gravados antes do autofix) continuam iguais
+
+### Fase 1 — Storybook e imagem
+- [ ] [CF-03] Bootstrap Storybook (Vue 3 + Vite) com tokens/fontes de `main.css` e `ComoUsar.mdx` — Testes: `npm run build-storybook` sai 0
+- [ ] [CF-04] Pipeline de imagem no build + `BaseImagem` — Testes: renderiza `<picture>` com `<source type="image/avif">` e `image/webp`, `srcset` com 4 larguras, `sizes` padrão, `width`/`height`, `loading="lazy"` e `decoding="async"`; prop `prioridade` gera `loading="eager"` + `fetchpriority="high"`; respeita `comBase()`
+- [ ] [CI-02] `BaseImagem` sem `alt` e sem `decorativa` — Testes: falha (erro em dev, teste vermelho); com `decorativa` sai `alt=""` e `aria-hidden` no figure quando aplicável
+- [ ] [CI-03] Foto inexistente em `public/fotos` referenciada em JSON/dados — Testes: validação acusa o caminho e o build falha
+- [ ] [CF-05] Migrar 1:1 os `<img>` atuais (hero, artigos, polaroides, Guto) para `BaseImagem` — Testes: a11y (axe) e SEO atuais verdes; nenhuma imagem sem `width`/`height`
+
+### Fase 2 — Módulos do template, na identidade da marca
+- [ ] [CF-06] `ModuloStage` (imagem cheia + título + linha de apoio + CTA opcional, H1 só se `nivel=1`) — Testes: heading no nível certo, imagem com prioridade, CTA usa `CtaButton` com `posicao`
+- [ ] [CF-07] `ModuloTextoCompleto` (título + markdown) — Testes: markdown vira HTML; `<script>`/HTML cru é escapado; links externos ganham `rel="noopener"`
+- [ ] [CF-08] `ModuloTextoImagem` (texto + imagem, lado `esquerda|direita`) — Testes: ordem visual muda, ordem do DOM (texto primeiro) não muda
+- [ ] [CF-09] `ModuloImagem` (figura única + legenda opcional) — Testes: `figcaption` só com legenda
+- [ ] [CI-04] Props inválidas nos módulos (`lado` fora do enum, título vazio) — Testes: validator da prop recusa e o módulo não renderiza heading vazio
+
+### Fase 3 — Páginas por JSON
+- [ ] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
+- [ ] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
+- [ ] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
+- [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
+- [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
+- [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
+- [ ] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
+- [ ] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
+- [ ] [CF-15] Migrar Método — idem
+- [ ] [CF-16] Migrar Diagnóstico — idem
+- [ ] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
+- [ ] [CF-18] Migrar Home (hero, mural de polaroides, passos, CTAs) — idem; print antes/depois no celular e desktop
+- [ ] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
+
+### Fase 4 — Documentação e entrega
+- [ ] [CF-19] Stories (uma por variação) + `ComoUsar.mdx` + seção no `/guia-de-componentes` para os 5 componentes novos; README com "como criar uma página por JSON" e `THIRD_PARTY_NOTICES.md` — Testes: `build-storybook` OK; teste do guia lista os módulos novos
+- [ ] [CF-20] Gate final — `npm run lint`, `npm run test:unit`, `npm run test:unit:coverage` (cobertura antes/depois), `npm run build`, `npm run build-storybook`
+
+## Fora do escopo
+Migração para Nuxt, i18n, Pinia, nuxt-booster em si, módulos de vídeo, blog/artigos/pilares/Raio-X em JSON,
+qualquer mudança de layout visível.
