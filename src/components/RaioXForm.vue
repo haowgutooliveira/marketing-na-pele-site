@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref, computed, nextTick } from 'vue'
-import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES } from '../lib/raioxForm.js'
+import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
 import { track } from '../lib/tracking.js'
@@ -11,8 +11,8 @@ const props = defineProps({
   numero: { type: String, default: negocio.whatsapp },
 })
 
-const campos = ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'referencias', 'dor', 'telefone', 'consentimento']
-const f = reactive({ nome: '', insta: '', tipo: '', estilo: '', cidade: '', dor: '', telefone: '', referencias: [], consentimento: false })
+const campos = ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'referencias', 'faturamento', 'dor', 'telefone', 'consentimento']
+const f = reactive({ nome: '', insta: '', tipo: '', estilo: '', cidade: '', dor: '', faturamento: '', telefone: '', referencias: [], consentimento: false })
 const refTexto = ref('')
 const erroRef = ref('')
 const cheio = computed(() => f.referencias.length >= MAX_REFERENCIAS)
@@ -66,7 +66,7 @@ async function enviar() {
     return
   }
   envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
-  track('enviar_raio_x', { origem: props.origem })
+  track('enviar_raio_x', { origem: props.origem, faturamento: f.faturamento })
 }
 
 async function copiar() {
@@ -145,13 +145,21 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
           <p v-if="erros.cidade" id="erro-cidade" class="erro">{{ erros.cidade }}</p>
         </div>
         <div class="campo">
-          <label for="rx-dor">O que mais incomoda hoje</label>
-          <select id="rx-dor" v-model="f.dor" :aria-invalid="erros.dor ? 'true' : undefined" :aria-describedby="descreve('dor')">
+          <label for="rx-faturamento">Faturamento mensal</label>
+          <select id="rx-faturamento" v-model="f.faturamento" :aria-invalid="erros.faturamento ? 'true' : undefined" :aria-describedby="descreve('faturamento')">
             <option value="">Selecione</option>
-            <option v-for="d in DORES" :key="d">{{ d }}</option>
+            <option v-for="x in FATURAMENTOS" :key="x">{{ x }}</option>
           </select>
-          <p v-if="erros.dor" id="erro-dor" class="erro">{{ erros.dor }}</p>
+          <p v-if="erros.faturamento" id="erro-faturamento" class="erro">{{ erros.faturamento }}</p>
         </div>
+      </div>
+      <div class="campo">
+        <label for="rx-dor">O que mais incomoda hoje</label>
+        <select id="rx-dor" v-model="f.dor" :aria-invalid="erros.dor ? 'true' : undefined" :aria-describedby="descreve('dor')">
+          <option value="">Selecione</option>
+          <option v-for="d in DORES" :key="d">{{ d }}</option>
+        </select>
+        <p v-if="erros.dor" id="erro-dor" class="erro">{{ erros.dor }}</p>
       </div>
       <div class="campo">
         <label for="rx-telefone">WhatsApp (com DDD)</label>

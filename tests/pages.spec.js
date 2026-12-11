@@ -92,6 +92,11 @@ describe('Páginas institucionais', () => {
     expect(w.text()).toMatch(/exclus/i)
     expect(w.text()).toMatch(/WhatsApp/)
   })
+  it('Privacidade cita o faturamento e o envio à medição só com aceite (CI-14)', async () => {
+    const w = await abrir('/privacidade')
+    expect(w.text()).toMatch(/faturamento/i)
+    expect(w.text()).toMatch(/faixa de faturamento[^.]*aceit/i)
+  })
   it('/obrigado é noindex e tem os próximos passos', async () => {
     const w = await abrir('/obrigado')
     expect(w.findAll('ol li').length).toBeGreaterThanOrEqual(3)

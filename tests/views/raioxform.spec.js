@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RaioXForm from '../../src/components/RaioXForm.vue'
-import { TIPOS, DORES } from '../../src/lib/raioxForm.js'
+import { TIPOS, DORES, FATURAMENTOS } from '../../src/lib/raioxForm.js'
 
 const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
 const montar = (props = {}) => mount(RaioXForm, { props: { numero: '5511999999999', ...props }, global: { stubs: { RouterLink } }, attachTo: document.body })
@@ -16,7 +16,7 @@ async function preencher(w, extra = {}) {
   const { refs = ['ref.um', 'ref.dois', 'ref.tres'], ...resto } = extra
   for (const r of refs) await addRef(w, r)
   extra = resto
-  const v = { nome: 'Ana Souza', insta: 'ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], telefone: '(11) 99999-8888', ...extra }
+  const v = { nome: 'Ana Souza', insta: 'ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], faturamento: FATURAMENTOS[1], telefone: '(11) 99999-8888', ...extra }
   for (const [k, val] of Object.entries(v)) await w.find(`#rx-${k}`).setValue(val)
   await w.find('#rx-consentimento').setValue(extra.consentimento ?? true)
 }
@@ -26,7 +26,7 @@ beforeEach(() => { window.dataLayer = []; document.body.innerHTML = '' })
 describe('RaioXForm: caminho feliz (CF-08)', () => {
   it('todo campo tem rótulo associado', () => {
     const w = montar()
-    for (const c of ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'dor', 'telefone']) {
+    for (const c of ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'faturamento', 'dor', 'telefone']) {
       expect(w.find(`label[for="rx-${c}"]`).exists()).toBe(true)
       expect(w.find(`#rx-${c}`).exists()).toBe(true)
     }
@@ -46,7 +46,7 @@ describe('RaioXForm: caminho feliz (CF-08)', () => {
     const w = montar({ origem: 'agenda-cheia-tatuador' })
     await preencher(w)
     await w.find('form').trigger('submit')
-    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'agenda-cheia-tatuador' })
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'agenda-cheia-tatuador', faturamento: FATURAMENTOS[1] })
   })
   it('iniciar_raio_x dispara uma vez, no primeiro campo editado', async () => {
     const w = montar()
@@ -219,5 +219,35 @@ describe('RaioXForm: perfis de referência', () => {
     const w = montar()
     await addRef(w, 'a')
     expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+  })
+})
+
+describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
+  it('select com as 5 faixas e a opção inicial vazia', () => {
+    const w = montar()
+    const op = w.findAll('#rx-faturamento option').map((o) => o.text())
+    expect(op).toEqual(['Selecione', ...FATURAMENTOS])
+    expect(w.find('label[for="rx-faturamento"]').text()).toMatch(/faturamento/i)
+  })
+  it('sem escolher, bloqueia o envio, marca aria-invalid e explica', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: '' })
+    await w.find('form').trigger('submit')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+    expect(w.find('#erro-faturamento').text()).toMatch(/faturamento/i)
+    expect(w.find('#rx-faturamento').attributes('aria-invalid')).toBe('true')
+    expect(w.find('#rx-faturamento').attributes('aria-describedby')).toBe('erro-faturamento')
+  })
+  it('a faixa vai na mensagem do WhatsApp', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: FATURAMENTOS[4] })
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('Faturamento mensal: Acima de R$ 15.000')
+  })
+  it('o evento de medição leva a faixa escolhida', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await w.find('form').trigger('submit')
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[0] })
   })
 })

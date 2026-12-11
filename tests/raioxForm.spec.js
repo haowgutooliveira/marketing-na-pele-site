@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { normalizarInsta, normalizarTelefone, validar, adicionarReferencia, MIN_REFERENCIAS, MAX_REFERENCIAS, TIPOS, DORES } from '../src/lib/raioxForm.js'
+import { normalizarInsta, normalizarTelefone, validar, adicionarReferencia, MIN_REFERENCIAS, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../src/lib/raioxForm.js'
 
-const ok = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], telefone: '(11) 99999-8888', referencias: ['@ref.um', '@ref.dois', '@ref.tres'], consentimento: true }
+const ok = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], telefone: '(11) 99999-8888', referencias: ['@ref.um', '@ref.dois', '@ref.tres'], faturamento: 'De R$ 3.001 a R$ 6.000', consentimento: true }
 
 describe('normalizarInsta (CF-03, CI-02)', () => {
   it('acrescenta a arroba quando falta', () => expect(normalizarInsta('seu.perfil')).toBe('@seu.perfil'))
@@ -95,4 +95,22 @@ describe('perfis de referência (3 a 8)', () => {
     expect(validar({ ...ok, referencias: Array.from({ length: 9 }, (_, i) => `@p${i}`) }).erros.referencias).toMatch(/8/)
     expect(validar({ ...ok, referencias: ['a', 'b', 'c'] }).dados.referencias).toEqual(['@a', '@b', '@c'])
   })
+})
+
+describe('faixa de faturamento mensal (CF-16, CI-13)', () => {
+  it('são 5 faixas contínuas, na ordem', () => {
+    expect(FATURAMENTOS).toEqual(['Até R$ 3.000', 'De R$ 3.001 a R$ 6.000', 'De R$ 6.001 a R$ 10.000', 'De R$ 10.001 a R$ 15.000', 'Acima de R$ 15.000'])
+  })
+  it('cada faixa da lista é aceita', () => {
+    for (const f of FATURAMENTOS) expect(validar({ ...ok, faturamento: f }).ok).toBe(true)
+  })
+  it('vazio gera erro no campo', () => {
+    const r = validar({ ...ok, faturamento: '' })
+    expect(r.ok).toBe(false)
+    expect(r.erros.faturamento).toMatch(/faturamento/i)
+  })
+  it('valor fora da lista é recusado', () => {
+    expect(validar({ ...ok, faturamento: 'R$ 1 milhão' }).erros.faturamento).toBeTruthy()
+  })
+  it('devolve a faixa nos dados', () => expect(validar(ok).dados.faturamento).toBe('De R$ 3.001 a R$ 6.000'))
 })

@@ -8,6 +8,7 @@ export function montarMensagem(d, origem = '') {
     `Sou: ${d.tipo}`,
     `Estilo: ${d.estilo}`,
     `Cidade: ${d.cidade}`,
+    `Faturamento mensal: ${d.faturamento}`,
     `Maior incômodo: ${d.dor}`,
     `Perfis para analisar: ${(d.referencias || []).join(', ')}`,
     `WhatsApp: ${d.telefone}`,

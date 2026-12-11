@@ -1,6 +1,8 @@
 export const TIPOS = ['Tatuador(a) autônomo(a)', 'Body piercer', 'Dono(a) de estúdio', 'Tatuador(a) em estúdio']
 export const DORES = ['Agenda irregular', 'Dependo só de indicação', 'Atraio cliente que pede desconto', 'Instagram não vira cliente', 'Não sei como me posicionar', 'Outro']
 
+export const FATURAMENTOS = ['Até R$ 3.000', 'De R$ 3.001 a R$ 6.000', 'De R$ 6.001 a R$ 10.000', 'De R$ 10.001 a R$ 15.000', 'Acima de R$ 15.000']
+
 export function normalizarInsta(v = '') {
   const t = String(v).trim()
   if (!t) return ''
@@ -38,6 +40,7 @@ export function validar(entrada = {}) {
     estilo: String(entrada.estilo || '').trim(),
     cidade: String(entrada.cidade || '').trim(),
     dor: entrada.dor,
+    faturamento: entrada.faturamento,
     telefone: normalizarTelefone(entrada.telefone),
     referencias: (entrada.referencias || []).map(normalizarInsta).filter(Boolean),
   }
@@ -46,6 +49,7 @@ export function validar(entrada = {}) {
   if (!TIPOS.includes(dados.tipo)) erros.tipo = 'Escolha como você atua.'
   if (!dados.estilo) erros.estilo = 'Informe o seu estilo principal, por exemplo fineline ou realismo.'
   if (!dados.cidade) erros.cidade = 'Informe a sua cidade e estado.'
+  if (!FATURAMENTOS.includes(dados.faturamento)) erros.faturamento = 'Escolha a faixa de faturamento mensal.'
   if (!DORES.includes(dados.dor)) erros.dor = 'Escolha o que mais incomoda hoje.'
   if (dados.referencias.length < MIN_REFERENCIAS) erros.referencias = `Informe pelo menos ${MIN_REFERENCIAS} perfis de referência (de 3 a ${MAX_REFERENCIAS}).`
   else if (dados.referencias.length > MAX_REFERENCIAS) erros.referencias = `Informe no máximo ${MAX_REFERENCIAS} perfis.`
