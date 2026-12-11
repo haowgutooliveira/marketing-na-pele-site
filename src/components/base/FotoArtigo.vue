@@ -1,6 +1,6 @@
 <script setup>
+import BaseImagem from './BaseImagem.vue'
 import { ref } from 'vue'
-import { comBase } from '../../lib/base.js'
 defineProps({
   src: { type: String, required: true },
   alt: { type: String, default: '' },
@@ -9,19 +9,20 @@ defineProps({
   altura: { type: Number, default: 600 },
   carregamento: { type: String, default: 'lazy' },
   posicao: { type: String, default: '50% 50%' },
+  sizes: { type: String, default: '(min-width: 900px) 50vw, 100vw' },
 })
 const falhou = ref(false)
 </script>
 
 <template>
   <div class="foto" :class="{ 'foto--falhou': falhou }" :style="`aspect-ratio: ${proporcao}`">
-    <img
-      :src="comBase(src)"
+    <BaseImagem
+      :src="src"
       :alt="alt"
-      :width="largura"
-      :height="altura"
-      :loading="carregamento"
-      decoding="async"
+      :largura="largura"
+      :altura="altura"
+      :sizes="sizes"
+      :carregamento="carregamento"
       :style="{ objectPosition: posicao }"
       @error="falhou = true"
     />

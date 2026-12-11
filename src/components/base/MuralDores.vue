@@ -1,6 +1,6 @@
 <script setup>
+import BaseImagem from './BaseImagem.vue'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { comBase } from '../../lib/base.js'
 const props = defineProps({ frases: { type: Array, default: () => [] }, intervalo: { type: Number, default: 3800 } })
 // Inclinação e deslocamento de cada polaroide na pilha (fixos: o mesmo HTML no pré-render e no navegador)
 const POSES = [
@@ -52,13 +52,13 @@ onBeforeUnmount(() => clearInterval(timer))
         :class="{ 'mural__polaroide--topo': i === atual }"
         :style="{ '--r': pose(i).r + 'deg', '--x': pose(i).x + '%', '--y': pose(i).y + '%' }"
       >
-        <img
-          :src="comBase(f.src)"
-          alt=""
-          width="600"
-          height="750"
-          :loading="i === 0 ? 'eager' : 'lazy'"
-          decoding="async"
+        <BaseImagem
+          :src="f.src"
+          decorativa
+          :largura="600"
+          :altura="750"
+          sizes="(min-width: 900px) 30vw, 70vw"
+          :carregamento="i === 0 ? 'eager' : 'lazy'"
           :style="{ objectPosition: f.pos }"
         />
       </figure>

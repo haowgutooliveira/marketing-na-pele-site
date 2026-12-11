@@ -1,4 +1,5 @@
 <script setup>
+import BaseImagem from '../components/base/BaseImagem.vue'
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import Breadcrumb from '../components/base/Breadcrumb.vue'
@@ -12,7 +13,6 @@ import NotFoundView from './NotFoundView.vue'
 import { artigos, artigoPorSlug } from '../content/index.js'
 import { PILARES, CTA_POR_PILAR, relacionados } from '../data/pilares.js'
 import { FOTO_ARTIGO, FOTO_FUNDO, FOTO_GUTO } from '../data/fotos.js'
-import { comBase } from '../lib/base.js'
 import { useSeo, cfgSeo } from '../composables/useSeo.js'
 import { schemaArtigo, schemaFaq, schemaBreadcrumb } from '../lib/seo.js'
 import { track } from '../lib/tracking.js'
@@ -84,7 +84,7 @@ onBeforeUnmount(() => obs?.disconnect())
       <Breadcrumb :items="trilha" />
       <h1>{{ a.titulo }}</h1>
       <p class="artigo-meta">
-        <img :src="comBase(FOTO_GUTO.src)" alt="" width="40" height="40" />
+        <BaseImagem :src="FOTO_GUTO.src" decorativa :largura="40" :altura="40" sizes="40px" carregamento="eager" />
         <span
           >Por Guto Oliveira · <time :datetime="a.data">{{ dataFmt }}</time> · {{ a.minutos }} min de leitura</span
         >

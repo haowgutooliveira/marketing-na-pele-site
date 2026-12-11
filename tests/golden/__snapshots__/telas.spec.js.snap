@@ -24,13 +24,25 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       </div>
       <div class="hero-escuro__lateral">
         <div class="pilha">
-          <figure class="pilha__foto pilha__foto--1"><img src="/fotos/06.jpg" alt="Braço com tatuagem oriental colorida" width="600" height="750" loading="eager" decoding="async">
+          <figure class="pilha__foto pilha__foto--1">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/06-480.avif 480w, /_img/fotos/06-960.avif 960w, /_img/fotos/06-1440.avif 1440w, /_img/fotos/06-1600.avif 1600w" sizes="(min-width: 900px) 22vw, 45vw">
+              <source type="image/webp" srcset="/_img/fotos/06-480.webp 480w, /_img/fotos/06-960.webp 960w, /_img/fotos/06-1440.webp 1440w, /_img/fotos/06-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/06.jpg" alt="Braço com tatuagem oriental colorida" width="600" height="750" loading="eager" decoding="async" fetchpriority="high">
+            </picture>
             <figcaption>Estilo</figcaption>
           </figure>
-          <figure class="pilha__foto pilha__foto--2"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="600" height="750" loading="lazy" decoding="async">
+          <figure class="pilha__foto pilha__foto--2">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 22vw, 45vw">
+              <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
             <figcaption>Seu trabalho</figcaption>
           </figure>
-          <figure class="pilha__foto pilha__foto--3"><img src="/fotos/36.jpg" alt="Mãos com dedos tatuados" width="600" height="750" loading="lazy" decoding="async">
+          <figure class="pilha__foto pilha__foto--3">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/36-480.avif 480w, /_img/fotos/36-960.avif 960w, /_img/fotos/36-1440.avif 1440w, /_img/fotos/36-1600.avif 1600w" sizes="(min-width: 900px) 22vw, 45vw">
+              <source type="image/webp" srcset="/_img/fotos/36-480.webp 480w, /_img/fotos/36-960.webp 960w, /_img/fotos/36-1440.webp 1440w, /_img/fotos/36-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/36.jpg" alt="Mãos com dedos tatuados" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
             <figcaption>Cliente certo</figcaption>
           </figure>
         </div>
@@ -43,12 +55,42 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <p class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
       <div class="mural">
         <div class="mural__pilha" aria-hidden="true">
-          <figure class="mural__polaroide mural__polaroide--topo" style="--r: -7deg; --x: -9%; --y: 4%;"><img src="/fotos/dor/taylen-hippoly.jpg" alt="" width="600" height="750" loading="eager" decoding="async" style="object-position: 50% 20%;"></figure>
-          <figure class="mural__polaroide" style="--r: 5deg; --x: 8%; --y: -5%;"><img src="/fotos/dor/pavel-danilyuk.jpg" alt="" width="600" height="750" loading="lazy" decoding="async" style="object-position: 60% 50%;"></figure>
-          <figure class="mural__polaroide" style="--r: -3deg; --x: -4%; --y: 7%;"><img src="/fotos/dor/chuck-2738466.jpg" alt="" width="600" height="750" loading="lazy" decoding="async" style="object-position: 50% 30%;"></figure>
-          <figure class="mural__polaroide" style="--r: 8deg; --x: 10%; --y: 3%;"><img src="/fotos/dor/miguel-rodrigu.jpg" alt="" width="600" height="750" loading="lazy" decoding="async" style="object-position: 50% 35%;"></figure>
-          <figure class="mural__polaroide" style="--r: -9deg; --x: -8%; --y: -4%;"><img src="/fotos/dor/cottonbro-5319.jpg" alt="" width="600" height="750" loading="lazy" decoding="async" style="object-position: 50% 25%;"></figure>
-          <figure class="mural__polaroide" style="--r: 3deg; --x: 3%; --y: 6%;"><img src="/fotos/dor/ralph-rabago-3.jpg" alt="" width="600" height="750" loading="lazy" decoding="async" style="object-position: 50% 40%;"></figure>
+          <figure class="mural__polaroide mural__polaroide--topo" style="--r: -7deg; --x: -9%; --y: 4%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/taylen-hippoly-480.avif 480w, /_img/fotos/dor/taylen-hippoly-929.avif 929w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/taylen-hippoly-480.webp 480w, /_img/fotos/dor/taylen-hippoly-929.webp 929w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 20%;" src="/fotos/dor/taylen-hippoly.jpg" alt="" width="600" height="750" loading="eager" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 5deg; --x: 8%; --y: -5%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/pavel-danilyuk-480.avif 480w, /_img/fotos/dor/pavel-danilyuk-960.avif 960w, /_img/fotos/dor/pavel-danilyuk-1400.avif 1400w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/pavel-danilyuk-480.webp 480w, /_img/fotos/dor/pavel-danilyuk-960.webp 960w, /_img/fotos/dor/pavel-danilyuk-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 60% 50%;" src="/fotos/dor/pavel-danilyuk.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: -3deg; --x: -4%; --y: 7%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/chuck-2738466-480.avif 480w, /_img/fotos/dor/chuck-2738466-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/chuck-2738466-480.webp 480w, /_img/fotos/dor/chuck-2738466-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 30%;" src="/fotos/dor/chuck-2738466.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 8deg; --x: 10%; --y: 3%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/miguel-rodrigu-480.avif 480w, /_img/fotos/dor/miguel-rodrigu-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/miguel-rodrigu-480.webp 480w, /_img/fotos/dor/miguel-rodrigu-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 35%;" src="/fotos/dor/miguel-rodrigu.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: -9deg; --x: -8%; --y: -4%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/cottonbro-5319-480.avif 480w, /_img/fotos/dor/cottonbro-5319-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/cottonbro-5319-480.webp 480w, /_img/fotos/dor/cottonbro-5319-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 25%;" src="/fotos/dor/cottonbro-5319.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 3deg; --x: 3%; --y: 6%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/ralph-rabago-3-480.avif 480w, /_img/fotos/dor/ralph-rabago-3-788.avif 788w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/ralph-rabago-3-480.webp 480w, /_img/fotos/dor/ralph-rabago-3-788.webp 788w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 40%;" src="/fotos/dor/ralph-rabago-3.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
         </div>
         <ul class="mural__frases">
           <li class="mural__frase mural__frase--esq mural__frase--1" aria-current="true"><button type="button">"Dependo só de indicação."</button></li>
@@ -63,7 +105,12 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
   </section>
   <section class="secao secao--claro">
     <div class="container grid-2">
-      <div class="foto" style="aspect-ratio: 4/5;"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="800" height="1000" loading="lazy" decoding="async" style="object-position: 50% 50%;"></div>
+      <div class="foto" style="aspect-ratio: 4/5;">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="800" height="1000" loading="lazy" decoding="async">
+        </picture>
+      </div>
       <div>
         <h2>O método Agenda por Evidência, em 3 passos</h2>
         <ol class="passos-num">
@@ -88,21 +135,36 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       </div>
       <div class="grid-cards">
         <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;"><img src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async" style="object-position: 50% 50%;"></div>
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/17-480.avif 480w, /_img/fotos/17-960.avif 960w, /_img/fotos/17-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/17-480.webp 480w, /_img/fotos/17-960.webp 960w, /_img/fotos/17-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <p class="card-artigo__pilar">Agenda cheia e previsível</p>
           <h3><a href="/blog/como-nao-depender-de-indicacao-tatuador" class="">Como não depender de indicação: o que um mês silencioso faz ao seu faturamento</a></h3>
           <p>Como não depender de indicação como tatuador começa por entender o que acontece ao seu faturamento quando um mês de boca a boca some. Leia o diagnóstico completo.</p>
           <p class="meta">14 min de leitura</p>
         </article>
         <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;"><img src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async" style="object-position: 50% 50%;"></div>
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/01-480.avif 480w, /_img/fotos/01-960.avif 960w, /_img/fotos/01-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/01-480.webp 480w, /_img/fotos/01-960.webp 960w, /_img/fotos/01-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <p class="card-artigo__pilar">Cliente certo e preço</p>
           <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem — e por que a conta não é o seu problema</a></h3>
           <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula — é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
           <p class="meta">15 min de leitura</p>
         </article>
         <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;"><img src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async" style="object-position: 50% 50%;"></div>
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/39-480.avif 480w, /_img/fotos/39-960.avif 960w, /_img/fotos/39-1440.avif 1440w, /_img/fotos/39-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/39-480.webp 480w, /_img/fotos/39-960.webp 960w, /_img/fotos/39-1440.webp 1440w, /_img/fotos/39-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <p class="card-artigo__pilar">Agenda cheia e previsível</p>
           <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
           <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos — e o que fazer com cada um.</p>
@@ -148,7 +210,11 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       </div>
     </div>
   </section>
-  <section class="cta-final"><img src="/fotos/35.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  <section class="cta-final">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/35-480.avif 480w, /_img/fotos/35-960.avif 960w, /_img/fotos/35-1440.avif 1440w, /_img/fotos/35-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/35-480.webp 480w, /_img/fotos/35-960.webp 960w, /_img/fotos/35-1440.webp 1440w, /_img/fotos/35-1600.webp 1600w" sizes="100vw"><img src="/fotos/35.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
     <div class="container">
       <h2>Comece pelo Raio-X do seu Instagram</h2>
       <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a>
@@ -202,7 +268,12 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
         <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a></div>
       </div>
       <div class="hero-escuro__lateral">
-        <div class="foto" style="aspect-ratio: 4/5;"><img src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="800" height="1000" loading="eager" decoding="async" style="object-position: 50% 50%;"></div>
+        <div class="foto" style="aspect-ratio: 4/5;">
+          <picture>
+            <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+            <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="800" height="1000" loading="eager" decoding="async">
+          </picture>
+        </div>
       </div>
     </div>
   </section>
@@ -273,7 +344,11 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       </div>
     </div>
   </section>
-  <section class="cta-final"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  <section class="cta-final">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/18-480.avif 480w, /_img/fotos/18-960.avif 960w, /_img/fotos/18-1068.avif 1068w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/18-480.webp 480w, /_img/fotos/18-960.webp 960w, /_img/fotos/18-1068.webp 1068w" sizes="100vw"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
     <div class="container">
       <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X gratuito.</span></h2>
       <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
@@ -300,7 +375,12 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
     </div>
     <div style="margin-top: 56px;">
-      <div class="foto" style="aspect-ratio: 21/9;"><img src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="686" loading="eager" decoding="async" style="object-position: 50% 50%;"></div>
+      <div class="foto" style="aspect-ratio: 21/9;">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/20-480.avif 480w, /_img/fotos/20-960.avif 960w, /_img/fotos/20-1440.avif 1440w, /_img/fotos/20-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="686" loading="eager" decoding="async">
+        </picture>
+      </div>
     </div>
     <h2 style="margin-top: 80px;">Como funciona</h2>
     <ol class="passos-num passos-num--duas">
@@ -402,7 +482,12 @@ exports[`Golden das telas > HTML e metadados de /sobre não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
   <section class="pagina container">
     <div class="grid-2 sobre-grid">
-      <div class="foto" style="aspect-ratio: 3/4;"><img src="/fotos/guto.jpg" alt="Guto Oliveira, fundador da Marketing na Pele" width="900" height="1200" loading="eager" decoding="async" style="object-position: 50% 50%;"></div>
+      <div class="foto" style="aspect-ratio: 3/4;">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/guto-480.avif 480w, /_img/fotos/guto-900.avif 900w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/guto-480.webp 480w, /_img/fotos/guto-900.webp 900w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/guto.jpg" alt="Guto Oliveira, fundador da Marketing na Pele" width="900" height="1200" loading="eager" decoding="async">
+        </picture>
+      </div>
       <div><span class="rotulo">Sobre</span>
         <h1>Guto Oliveira</h1>
         <p class="lead" style="color: var(--tinta); font-family: var(--display); font-stretch: 90%; font-weight: 600; line-height: 1.2;">Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.</p>

@@ -12,6 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cab) + 16px); }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18px/1.6 var(--corpo); -webkit-font-smoothing: antialiased; }
+/* <picture> do BaseImagem não cria caixa: o <img> continua sendo o item de layout */
+picture { display: contents; }
 img, svg { max-width: 100%; display: block; }
 ::selection { background: var(--azul); color: #fff; }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 0 0 .5em; text-wrap: balance; }
@@ -197,7 +199,7 @@ main:focus { outline: none; }
 .banner-cta__in { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 760px; }
 .banner-cta__titulo { font: 800 clamp(2.2rem, 4.2vw, 3.5rem)/.98 var(--display); font-stretch: 78%; margin: 0; }
 .cta-final { position: relative; isolation: isolate; background: var(--tinta); color: var(--papel); overflow: hidden; padding: clamp(72px, 9vw, 128px) 0; }
-.cta-final > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
+.cta-final > img, .cta-final > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
 .cta-final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--tinta) 25%, rgba(20, 20, 20, .5)); }
 .cta-final h2 { font-size: clamp(3rem, 6.6vw, 6.25rem); font-stretch: 76%; max-width: 13ch; }
 .cta-final p { color: var(--claro-escuro); font-size: clamp(1.15rem, 1.5vw, 1.3rem); max-width: 48ch; }

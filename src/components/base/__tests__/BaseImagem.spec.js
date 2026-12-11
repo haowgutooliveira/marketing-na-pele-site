@@ -68,3 +68,15 @@ describe('BaseImagem: casos infelizes (CI-02, CI-03)', () => {
     expect(() => mount(BaseImagem, { props: { src: '/fotos/nao-existe.jpg', alt: 'x' } })).toThrow(/nao-existe\.jpg/)
   })
 })
+
+describe('BaseImagem: carregamento (CF-05)', () => {
+  it('carregamento eager sem prioridade não marca fetchpriority', () => {
+    const img = mount(BaseImagem, { props: { src: conhecida, alt: 'x', carregamento: 'eager' } }).find('img')
+    expect(img.attributes('loading')).toBe('eager')
+    expect(img.attributes('fetchpriority')).toBeUndefined()
+  })
+  it('carregamento só aceita lazy ou eager', () => {
+    expect(BaseImagem.props.carregamento.validator('rapido')).toBe(false)
+    expect(BaseImagem.props.carregamento.validator('lazy')).toBe(true)
+  })
+})

@@ -1,4 +1,5 @@
 <script setup>
+import BaseImagem from '../components/base/BaseImagem.vue'
 import CtaButton from '../components/base/CtaButton.vue'
 import BaseButton from '../components/base/BaseButton.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
@@ -11,7 +12,6 @@ import FotoArtigo from '../components/base/FotoArtigo.vue'
 import TracoMarca from '../components/base/TracoMarca.vue'
 import { artigos } from '../content/index.js'
 import { FOTO_HERO, FOTO_FUNDO, FOTOS_DOR } from '../data/fotos.js'
-import { comBase } from '../lib/base.js'
 import { vReveal } from '../lib/reveal.js'
 import { useSeo, cfgSeo } from '../composables/useSeo.js'
 import { schemaOrganizacao } from '../lib/seo.js'
@@ -133,7 +133,7 @@ const passos = [
   </section>
 
   <section class="cta-final">
-    <img :src="comBase(FOTO_FUNDO.home)" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+    <BaseImagem :src="FOTO_FUNDO.home" decorativa :largura="1600" :altura="900" />
     <div v-reveal class="container">
       <h2>Comece pelo Raio-X do seu Instagram</h2>
       <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p>

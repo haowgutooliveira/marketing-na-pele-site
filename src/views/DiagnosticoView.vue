@@ -1,11 +1,11 @@
 <script setup>
+import BaseImagem from '../components/base/BaseImagem.vue'
 import CtaButton from '../components/base/CtaButton.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
 import HeroEscuro from '../components/base/HeroEscuro.vue'
 import FotoArtigo from '../components/base/FotoArtigo.vue'
 import { negocio } from '../data/negocio.js'
 import { FOTO_HERO, FOTO_FUNDO } from '../data/fotos.js'
-import { comBase } from '../lib/base.js'
 import { vReveal } from '../lib/reveal.js'
 import { useSeo } from '../composables/useSeo.js'
 useSeo({
@@ -111,7 +111,7 @@ useSeo({
   </section>
 
   <section class="cta-final">
-    <img :src="comBase(FOTO_FUNDO.diagnostico)" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+    <BaseImagem :src="FOTO_FUNDO.diagnostico" decorativa :largura="1600" :altura="900" />
     <div v-reveal class="container">
       <h2>O primeiro passo é o <span style="color: var(--amarelo)">Raio-X gratuito.</span></h2>
       <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p>

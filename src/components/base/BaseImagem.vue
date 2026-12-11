@@ -15,6 +15,7 @@ const props = defineProps({
   altura: { type: Number, default: undefined },
   sizes: { type: String, default: '100vw' },
   prioridade: { type: Boolean, default: false },
+  carregamento: { type: String, default: 'lazy', validator: (v) => ['lazy', 'eager'].includes(v) },
 })
 const attrs = useAttrs()
 
@@ -38,7 +39,7 @@ const img = computed(() => ({
   alt: props.decorativa ? '' : (props.alt ?? ''),
   width: props.largura ?? info.value?.w,
   height: props.altura ?? info.value?.h,
-  loading: props.prioridade ? 'eager' : 'lazy',
+  loading: props.prioridade ? 'eager' : props.carregamento,
   decoding: 'async',
   fetchpriority: props.prioridade ? 'high' : undefined,
 }))
