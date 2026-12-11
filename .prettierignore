@@ -1,0 +1,8 @@
+dist
+coverage
+storybook-static
+public
+package-lock.json
+*.md
+*.snap
+src/assets/main.css

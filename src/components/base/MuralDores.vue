@@ -17,6 +17,10 @@ let timer = null
 const pausado = () => sobre.value || foco.value || manual.value || reduzido.value
 // Clique de mouse não deve deixar o foco preso no botão (senão a troca pararia para sempre);
 // Enter/Espaço (detail 0) mantêm o foco: quem usa teclado continua pausado.
+function entrar(i) {
+  sobre.value = true
+  atual.value = i
+}
 function escolher(e, i) {
   atual.value = i
   if (e.detail > 0) { foco.value = false; e.currentTarget.blur?.() }
@@ -50,7 +54,7 @@ onBeforeUnmount(() => clearInterval(timer))
         :class="[i < Math.ceil(frases.length / 2) ? 'mural__frase--esq' : 'mural__frase--dir', `mural__frase--${i + 1}`]"
         :aria-current="i === atual ? 'true' : undefined"
       >
-        <button type="button" @click="escolher($event, i)" @focus="atual = i" @mouseenter="sobre = true; atual = i" @mouseleave="sobre = false">{{ f.frase }}</button>
+        <button type="button" @click="escolher($event, i)" @focus="atual = i" @mouseenter="entrar(i)" @mouseleave="sobre = false">{{ f.frase }}</button>
       </li>
     </ul>
     <button v-if="frases.length > 1 && !reduzido" type="button" class="mural__pausa" data-teste="pausar" :aria-pressed="manual ? 'true' : 'false'" @click="manual = !manual">

@@ -331,6 +331,7 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   .btn, .pilha__foto, .pilha__selo, .mural__polaroide, .mural__frase button { transition: none; }
 }
+/* stylelint-disable-next-line no-duplicate-selectors -- animação separada do traço base, de propósito */
 .traco path { stroke-dasharray: 1; animation: traco .9s .65s cubic-bezier(.6, 0, .2, 1) backwards; }
 @keyframes traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .desce::after { content: '↓' !important; }
