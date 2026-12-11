@@ -1,6 +1,6 @@
 <script setup>
+import BaseImagem from './BaseImagem.vue'
 import CtaButton from './CtaButton.vue'
-import { comBase } from '../../lib/base.js'
 defineProps({
   titulo: { type: String, required: true },
   foto: { type: String, required: true },
@@ -12,7 +12,7 @@ defineProps({
 
 <template>
   <aside class="banner-cta">
-    <img :src="comBase(foto)" alt="" width="1200" height="600" loading="lazy" decoding="async" />
+    <BaseImagem :src="foto" decorativa :largura="1200" :altura="600" />
     <div class="banner-cta__in">
       <p class="banner-cta__titulo">{{ titulo }}</p>
       <CtaButton :texto="texto" :origem="origem" :posicao="posicao" />

@@ -7,10 +7,16 @@ import BannerCta from '../../src/components/base/BannerCta.vue'
 import PassosNumerados from '../../src/components/base/PassosNumerados.vue'
 import FotoArtigo from '../../src/components/base/FotoArtigo.vue'
 
-const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { template: '<i/>' } }] })
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [{ path: '/:p(.*)*', component: { template: '<i/>' } }],
+})
 const montar = (c, opts = {}) => mount(c, { global: { plugins: [router] }, ...opts })
 
-beforeEach(() => { window.matchMedia = (q) => ({ matches: false, media: q }); vi.useFakeTimers() })
+beforeEach(() => {
+  window.matchMedia = (q) => ({ matches: false, media: q })
+  vi.useFakeTimers()
+})
 afterEach(() => vi.useRealTimers())
 
 describe('HeroEscuro', () => {
@@ -27,7 +33,11 @@ describe('HeroEscuro', () => {
 })
 
 describe('PilhaPolaroid', () => {
-  const fotos = [{ src: '/a.jpg', alt: 'A', legenda: 'Estilo' }, { src: '/b.jpg', alt: 'B', legenda: 'Seu trabalho' }, { src: '/c.jpg', alt: 'C', legenda: 'Cliente certo' }]
+  const fotos = [
+    { src: '/a.jpg', alt: 'A', legenda: 'Estilo' },
+    { src: '/b.jpg', alt: 'B', legenda: 'Seu trabalho' },
+    { src: '/c.jpg', alt: 'C', legenda: 'Cliente certo' },
+  ]
   it('renderiza 3 fotos com alt e legenda', () => {
     const w = montar(PilhaPolaroid, { props: { fotos } })
     expect(w.findAll('img').map((i) => i.attributes('alt'))).toEqual(['A', 'B', 'C'])
@@ -42,7 +52,9 @@ describe('PilhaPolaroid', () => {
 
 describe('BannerCta', () => {
   it('mostra o título e leva ao Raio-X com a origem', () => {
-    const w = montar(BannerCta, { props: { titulo: 'Quer ver no seu perfil?', foto: '/f.jpg', origem: 'meu-artigo', posicao: 'fim' } })
+    const w = montar(BannerCta, {
+      props: { titulo: 'Quer ver no seu perfil?', foto: '/f.jpg', origem: 'meu-artigo', posicao: 'fim' },
+    })
     expect(w.text()).toContain('Quer ver no seu perfil?')
     expect(w.find('a').attributes('href')).toBe('/raio-x?de=meu-artigo')
     expect(w.find('img').attributes('alt')).toBe('')
@@ -51,7 +63,14 @@ describe('BannerCta', () => {
 
 describe('PassosNumerados', () => {
   it('lista ordenada com 01, 02, 03…', () => {
-    const w = montar(PassosNumerados, { props: { itens: [{ titulo: 'A', texto: 'a' }, { titulo: 'B', texto: 'b' }] } })
+    const w = montar(PassosNumerados, {
+      props: {
+        itens: [
+          { titulo: 'A', texto: 'a' },
+          { titulo: 'B', texto: 'b' },
+        ],
+      },
+    })
     expect(w.find('ol').exists()).toBe(true)
     expect(w.findAll('li .passo__n').map((n) => n.text())).toEqual(['01', '02'])
     expect(w.text()).toContain('B')
@@ -60,7 +79,9 @@ describe('PassosNumerados', () => {
 
 describe('FotoArtigo (CI-17)', () => {
   it('tem alt, proporção fixa, dimensões e carregamento preguiçoso', () => {
-    const w = montar(FotoArtigo, { props: { src: '/x.jpg', alt: 'Descrição', proporcao: '4/3', largura: 800, altura: 600 } })
+    const w = montar(FotoArtigo, {
+      props: { src: '/x.jpg', alt: 'Descrição', proporcao: '4/3', largura: 800, altura: 600 },
+    })
     const i = w.find('img')
     expect(i.attributes('alt')).toBe('Descrição')
     expect(i.attributes('loading')).toBe('lazy')

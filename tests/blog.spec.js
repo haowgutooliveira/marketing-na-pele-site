@@ -43,7 +43,10 @@ describe('lerArtigo (CF-05)', () => {
     expect(a.html).toContain('<h2 id="primeira-secao">')
   })
   it('gera o índice só com os h2, com id e texto', () => {
-    expect(a.toc).toEqual([{ id: 'primeira-secao', texto: 'Primeira seção' }, { id: 'perguntas-frequentes', texto: 'Perguntas Frequentes' }])
+    expect(a.toc).toEqual([
+      { id: 'primeira-secao', texto: 'Primeira seção' },
+      { id: 'perguntas-frequentes', texto: 'Perguntas Frequentes' },
+    ])
   })
   it('extrai o FAQ para o JSON-LD', () => {
     expect(a.faq).toEqual([

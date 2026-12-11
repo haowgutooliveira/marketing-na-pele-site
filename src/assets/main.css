@@ -12,6 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cab) + 16px); }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18px/1.6 var(--corpo); -webkit-font-smoothing: antialiased; }
+/* <picture> do BaseImagem não cria caixa: o <img> continua sendo o item de layout */
+picture { display: contents; }
 img, svg { max-width: 100%; display: block; }
 ::selection { background: var(--azul); color: #fff; }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 0 0 .5em; text-wrap: balance; }
@@ -93,6 +95,30 @@ main:focus { outline: none; }
 .hero-escuro .acoes, .hero-escuro .lead { margin-bottom: 0; }
 .hero-escuro .lead + .acoes { margin-top: 36px; }
 .hero-escuro .selos { list-style: none; padding: 0; margin: 36px 0 0; display: flex; gap: 24px; flex-wrap: wrap; font: 400 .8rem var(--mono); color: var(--claro-escuro); }
+
+/* módulo Stage: imagem cheia ao fundo, texto sobre véu escuro (identidade do hero) */
+.modulo-stage { position: relative; display: flex; align-items: flex-end; min-height: clamp(420px, 70vh, 720px); background: var(--tinta); color: var(--papel); overflow: hidden; isolation: isolate; }
+.modulo-stage__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.modulo-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(20, 20, 20, .94) 0%, rgba(20, 20, 20, .55) 55%, rgba(20, 20, 20, .2) 100%); }
+.modulo-stage__in { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(56px, 7vw, 104px); }
+.modulo-stage h1, .modulo-stage h2 { margin: 0; max-width: 30ch; }
+.modulo-stage .lead { color: var(--claro-escuro); margin: 28px 0 0; max-width: 64ch; }
+.modulo-stage .acoes { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
+.modulo-stage .btn--primario { background: var(--amarelo); color: var(--tinta); }
+.modulo-stage .btn--primario:hover { color: var(--tinta); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--azul); }
+.modulo-stage :focus-visible { outline-color: var(--amarelo); }
+.modulo-stage .btn--secundario { color: var(--papel); border-color: var(--apagado); }
+.modulo-stage .btn--secundario:hover { background: transparent; border-color: var(--amarelo); color: var(--amarelo); }
+
+/* módulo texto + imagem: no DOM o texto vem primeiro; o lado da foto muda só com order */
+.modulo-texto-imagem__in { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; }
+.modulo-texto-imagem__link { margin: 36px 0 0; }
+.modulo-texto-imagem__foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+/* módulo de imagem única: figura na largura do container, legenda opcional */
+.modulo-imagem__fig { margin-block: 0; }
+.modulo-imagem__fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.modulo-imagem figcaption { margin-top: 12px; font-size: .9rem; color: var(--suave); }
 
 /* hero com lateral: texto largo e imagem ao fundo, à direita (desktop) */
 @media (min-width: 900px) {
@@ -197,7 +223,7 @@ main:focus { outline: none; }
 .banner-cta__in { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 760px; }
 .banner-cta__titulo { font: 800 clamp(2.2rem, 4.2vw, 3.5rem)/.98 var(--display); font-stretch: 78%; margin: 0; }
 .cta-final { position: relative; isolation: isolate; background: var(--tinta); color: var(--papel); overflow: hidden; padding: clamp(72px, 9vw, 128px) 0; }
-.cta-final > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
+.cta-final > img, .cta-final > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
 .cta-final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--tinta) 25%, rgba(20, 20, 20, .5)); }
 .cta-final h2 { font-size: clamp(3rem, 6.6vw, 6.25rem); font-stretch: 76%; max-width: 13ch; }
 .cta-final p { color: var(--claro-escuro); font-size: clamp(1.15rem, 1.5vw, 1.3rem); max-width: 48ch; }
@@ -331,7 +357,11 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   .btn, .pilha__foto, .pilha__selo, .mural__polaroide, .mural__frase button { transition: none; }
 }
+/* stylelint-disable-next-line no-duplicate-selectors -- animação separada do traço base, de propósito */
 .traco path { stroke-dasharray: 1; animation: traco .9s .65s cubic-bezier(.6, 0, .2, 1) backwards; }
 @keyframes traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .desce::after { content: '↓' !important; }
 @media (prefers-reduced-motion: reduce) { .traco path { animation: none; } }
+
+/* módulo texto + imagem: foto à esquerda só no desktop (fica no fim: testes do hero leem o 1º bloco de media) */
+@media (min-width: 900px) { .modulo-texto-imagem--esquerda .modulo-texto-imagem__foto { order: -1; } }

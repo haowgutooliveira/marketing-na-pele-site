@@ -11,7 +11,10 @@ const montar = (props = { frases }, opts = {}) => mount(MuralDores, { props, ...
 const atual = (w) => w.findAll('.mural__frase').findIndex((li) => li.attributes('aria-current') === 'true')
 const topo = (w) => w.findAll('.mural__polaroide').findIndex((p) => p.classes('mural__polaroide--topo'))
 
-beforeEach(() => { window.matchMedia = (q) => ({ matches: false, media: q }); vi.useFakeTimers() })
+beforeEach(() => {
+  window.matchMedia = (q) => ({ matches: false, media: q })
+  vi.useFakeTimers()
+})
 afterEach(() => vi.useRealTimers())
 
 describe('CF-33 pilha e frases em volta', () => {
@@ -59,11 +62,14 @@ describe('CF-35 e CF-36 interação e pausa', () => {
   it('pausa com mouse ou foco e retoma ao sair', async () => {
     const w = montar({ frases, intervalo: 1000 })
     await w.find('.mural__pilha').trigger('mouseenter')
-    await vi.advanceTimersByTimeAsync(3000); expect(atual(w)).toBe(0)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(atual(w)).toBe(0)
     await w.find('.mural__pilha').trigger('mouseleave')
-    await vi.advanceTimersByTimeAsync(1000); expect(atual(w)).toBe(1)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(atual(w)).toBe(1)
     await w.trigger('focusin')
-    await vi.advanceTimersByTimeAsync(3000); expect(atual(w)).toBe(1)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(atual(w)).toBe(1)
   })
   it('botão de pausa (WCAG 2.2.2) com aria-pressed para e retoma', async () => {
     const w = montar({ frases, intervalo: 1000 })
@@ -71,9 +77,11 @@ describe('CF-35 e CF-36 interação e pausa', () => {
     expect(b.attributes('aria-pressed')).toBe('false')
     await b.trigger('click')
     expect(b.attributes('aria-pressed')).toBe('true')
-    await vi.advanceTimersByTimeAsync(3000); expect(atual(w)).toBe(0)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(atual(w)).toBe(0)
     await b.trigger('click')
-    await vi.advanceTimersByTimeAsync(1000); expect(atual(w)).toBe(1)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(atual(w)).toBe(1)
   })
 })
 
@@ -81,22 +89,30 @@ describe('BUG troca automática não pode travar', () => {
   it('mouse parado em área vazia da seção não pausa a troca', async () => {
     const w = montar({ frases, intervalo: 1000 })
     await w.trigger('mouseenter')
-    await vi.advanceTimersByTimeAsync(1000); expect(atual(w)).toBe(1)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(atual(w)).toBe(1)
   })
   it('depois de clicar numa frase com o mouse a troca continua dali', async () => {
     const w = montar({ frases, intervalo: 1000 })
     const b = w.findAll('.mural__frase button')[2]
-    await b.trigger('mouseenter'); await b.trigger('focusin'); await b.trigger('click', { detail: 1 }); await b.trigger('mouseleave')
+    await b.trigger('mouseenter')
+    await b.trigger('focusin')
+    await b.trigger('click', { detail: 1 })
+    await b.trigger('mouseleave')
     expect(atual(w)).toBe(2)
-    await vi.advanceTimersByTimeAsync(1000); expect(atual(w)).toBe(3)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(atual(w)).toBe(3)
   })
   it('foco de teclado numa frase pausa e soltar o foco retoma', async () => {
     const w = montar({ frases, intervalo: 1000 })
     const b = w.findAll('.mural__frase button')[1]
-    await b.trigger('focus'); await b.trigger('focusin')
-    await vi.advanceTimersByTimeAsync(3000); expect(atual(w)).toBe(1)
+    await b.trigger('focus')
+    await b.trigger('focusin')
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(atual(w)).toBe(1)
     await b.trigger('focusout')
-    await vi.advanceTimersByTimeAsync(1000); expect(atual(w)).toBe(2)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(atual(w)).toBe(2)
   })
 })
 

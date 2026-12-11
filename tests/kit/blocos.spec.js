@@ -40,7 +40,13 @@ describe('ConsentBanner (CI-09)', () => {
 })
 
 describe('ArticleCard', () => {
-  const artigo = { slug: 'agenda-cheia-tatuador', titulo: 'Agenda cheia', resumo: 'Resumo.', pilar: 'agenda', minutos: 6 }
+  const artigo = {
+    slug: 'agenda-cheia-tatuador',
+    titulo: 'Agenda cheia',
+    resumo: 'Resumo.',
+    pilar: 'agenda',
+    minutos: 6,
+  }
   it('linka para o artigo e mostra pilar e tempo de leitura', () => {
     const w = mount(ArticleCard, { props: { artigo }, global })
     expect(w.find('a').attributes('href')).toBe('/blog/agenda-cheia-tatuador')
@@ -56,9 +62,9 @@ describe('ArticleCard', () => {
 })
 
 describe('AuthorBox', () => {
-  it('identifica o Guto e leva ao Sobre', () => {
+  it('identifica o autor, sem link para a página Sobre (removida)', () => {
     const w = mount(AuthorBox, { global })
     expect(w.text()).toContain('Guto Oliveira')
-    expect(w.find('a').attributes('href')).toBe('/sobre')
+    expect(w.find('a').exists()).toBe(false)
   })
 })

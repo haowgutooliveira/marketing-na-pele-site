@@ -38,17 +38,23 @@ describe('BaseButton (CF-07)', () => {
 })
 
 describe('CtaButton (CF-07, um CTA por contexto)', () => {
-  beforeEach(() => { window.dataLayer = [] })
+  beforeEach(() => {
+    window.dataLayer = []
+  })
   it('texto padrão leva ao Raio-X', () => {
     const w = mount(CtaButton, { global })
     expect(w.text()).toBe('Pedir meu Raio-X gratuito')
     expect(w.attributes('href')).toBe('/raio-x')
   })
   it('texto contextual substitui o padrão', () => {
-    expect(mount(CtaButton, { props: { texto: 'Ver o que o meu perfil comunica' }, global }).text()).toBe('Ver o que o meu perfil comunica')
+    expect(mount(CtaButton, { props: { texto: 'Ver o que o meu perfil comunica' }, global }).text()).toBe(
+      'Ver o que o meu perfil comunica',
+    )
   })
   it('registra o artigo de origem no link', () => {
-    expect(mount(CtaButton, { props: { origem: 'agenda-cheia-tatuador' }, global }).attributes('href')).toBe('/raio-x?de=agenda-cheia-tatuador')
+    expect(mount(CtaButton, { props: { origem: 'agenda-cheia-tatuador' }, global }).attributes('href')).toBe(
+      '/raio-x?de=agenda-cheia-tatuador',
+    )
   })
   it('clique registra clique_cta com a posição', async () => {
     const w = mount(CtaButton, { props: { posicao: 'meio' }, global })
@@ -74,7 +80,8 @@ describe('BaseDetails (FAQ)', () => {
 })
 
 describe('BaseAlert', () => {
-  it('erro usa role=alert', () => expect(mount(BaseAlert, { props: { tipo: 'erro' }, slots: { default: 'x' } }).attributes('role')).toBe('alert'))
+  it('erro usa role=alert', () =>
+    expect(mount(BaseAlert, { props: { tipo: 'erro' }, slots: { default: 'x' } }).attributes('role')).toBe('alert'))
   it('sucesso e info usam role=status', () => {
     expect(mount(BaseAlert, { props: { tipo: 'sucesso' }, slots: { default: 'x' } }).attributes('role')).toBe('status')
     expect(mount(BaseAlert, { slots: { default: 'x' } }).attributes('role')).toBe('status')
@@ -97,7 +104,10 @@ describe('Breadcrumb', () => {
 })
 
 describe('TocSticky', () => {
-  const items = [{ id: 'a', texto: 'Seção A' }, { id: 'b', texto: 'Seção B' }]
+  const items = [
+    { id: 'a', texto: 'Seção A' },
+    { id: 'b', texto: 'Seção B' },
+  ]
   it('lista as seções com âncora', () => {
     const w = mount(TocSticky, { props: { items } })
     expect(w.find('nav').attributes('aria-label')).toBe('Neste artigo')

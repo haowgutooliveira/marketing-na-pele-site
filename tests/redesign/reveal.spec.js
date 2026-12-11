@@ -4,13 +4,32 @@ import { vReveal } from '../../src/lib/reveal.js'
 let observers
 beforeEach(() => {
   observers = []
-  window.IntersectionObserver = class { constructor(cb) { this.cb = cb; this.alvos = []; observers.push(this) } observe(e) { this.alvos.push(e) } unobserve() {} disconnect() {} }
+  window.IntersectionObserver = class {
+    constructor(cb) {
+      this.cb = cb
+      this.alvos = []
+      observers.push(this)
+    }
+    observe(e) {
+      this.alvos.push(e)
+    }
+    unobserve() {}
+    disconnect() {}
+  }
   Element.prototype.animate = vi.fn()
   window.matchMedia = (q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })
 })
-afterEach(() => { delete window.IntersectionObserver; vi.restoreAllMocks() })
+afterEach(() => {
+  delete window.IntersectionObserver
+  vi.restoreAllMocks()
+})
 
-const el = () => { const e = document.createElement('div'); document.body.append(e); e.getBoundingClientRect = () => ({ top: 5000 }); return e }
+const el = () => {
+  const e = document.createElement('div')
+  document.body.append(e)
+  e.getBoundingClientRect = () => ({ top: 5000 })
+  return e
+}
 
 describe('CF-21 v-reveal', () => {
   it('anima quando o elemento entra na tela', () => {

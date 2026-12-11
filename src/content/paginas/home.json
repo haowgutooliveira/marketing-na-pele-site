@@ -1,0 +1,136 @@
+{
+  "seo": {
+    "titulo": "Marketing na Pele | Marketing Para tatuadores, body piercers e estúdios de tatuagem",
+    "descricao": "Agenda cheia e previsível com os clientes certos. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
+    "caminho": "/",
+    "jsonld": ["organizacao"]
+  },
+  "components": [
+    {
+      "component": "ModuloStage",
+      "data": {
+        "titulo": "Sua agenda cheia e previsível, com os",
+        "destaque": "clientes certos.",
+        "nivel": 1,
+        "apoio": "A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.",
+        "imagem": {
+          "src": "/fotos/28.jpg",
+          "alt": "Tatuador trabalhando no estúdio"
+        },
+        "cta": {
+          "posicao": "hero"
+        },
+        "link": {
+          "texto": "Ver como funciona",
+          "para": "/metodo"
+        }
+      }
+    },
+    {
+      "component": "SecaoMural",
+      "data": {
+        "titulo": "Você já pensou",
+        "destaque": "isso?",
+        "lead": "Se alguma frase é sua, o problema provavelmente não é o seu trabalho.",
+        "frases": [
+          {
+            "frase": "\"Dependo só de indicação.\"",
+            "src": "/fotos/dor/taylen-hippoly.jpg",
+            "pos": "50% 20%"
+          },
+          {
+            "frase": "\"Minha agenda tá vazia essa semana.\"",
+            "src": "/fotos/dor/pavel-danilyuk.jpg",
+            "pos": "60% 50%"
+          },
+          {
+            "frase": "\"O Instagram não tá mostrando meu trabalho.\"",
+            "src": "/fotos/dor/chuck-2738466.jpg",
+            "pos": "50% 30%"
+          },
+          {
+            "frase": "\"Cliente me pediu desconto de novo.\"",
+            "src": "/fotos/dor/miguel-rodrigu.jpg",
+            "pos": "50% 35%"
+          },
+          {
+            "frase": "\"Posto todo dia e a agenda não enche.\"",
+            "src": "/fotos/dor/cottonbro-5319.jpg",
+            "pos": "50% 25%"
+          },
+          {
+            "frase": "\"Quero cobrar mais, mas tenho medo de perder cliente.\"",
+            "src": "/fotos/dor/ralph-rabago-3.jpg",
+            "pos": "50% 40%"
+          }
+        ]
+      }
+    },
+    {
+      "component": "ModuloTextoImagem",
+      "data": {
+        "titulo": "O método Agenda por Evidência, em 3 passos",
+        "texto": "1. **Auditamos o seu mercado.** Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.\n2. **Descobrimos o que já engajou.** O que esse público curtiu, comentou e salvou, comprovado com dados.\n3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.",
+        "imagem": {
+          "src": "/fotos/04.jpg",
+          "alt": "Tatuador com luvas pretas trabalhando"
+        },
+        "lado": "esquerda",
+        "link": {
+          "texto": "Entender o método",
+          "para": "/metodo"
+        }
+      }
+    },
+    {
+      "component": "SecaoArtigosDestaque",
+      "data": {
+        "titulo": "Para começar a entender",
+        "link": {
+          "texto": "Ver todos os artigos →",
+          "para": "/blog"
+        },
+        "quantidade": 3
+      }
+    },
+    {
+      "component": "SecaoFaq",
+      "data": {
+        "titulo": "Perguntas frequentes",
+        "perguntas": [
+          {
+            "pergunta": "É realmente grátis?",
+            "resposta": "Sim. O Raio-X não tem custo. Depois dele, se fizer sentido, apresentamos o Diagnóstico de Território, que é um serviço pago e aprofundado. Não há obrigação."
+          },
+          {
+            "pergunta": "Precisam da minha senha?",
+            "resposta": "Não. Analisamos só o que é público no seu perfil."
+          },
+          {
+            "pergunta": "Vocês vão me vender alguma coisa?",
+            "resposta": "Ao final da conversa sobre o Raio-X, explicamos como seria trabalhar juntos. Se não fizer sentido, você fica com o relatório."
+          },
+          {
+            "pergunta": "Vocês prometem agenda cheia?",
+            "resposta": "Não. Não prometemos resultado antes de analisar o seu caso. O Raio-X mostra onde está o problema, com dados, para você decidir com clareza."
+          },
+          {
+            "pergunta": "Funciona para body piercer e estúdio?",
+            "resposta": "Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área."
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoCtaFinal",
+      "data": {
+        "foto": "/fotos/35.jpg",
+        "titulo": "Comece pelo Raio-X do seu Instagram",
+        "texto": "Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.",
+        "cta": {
+          "posicao": "fim"
+        }
+      }
+    }
+  ]
+}

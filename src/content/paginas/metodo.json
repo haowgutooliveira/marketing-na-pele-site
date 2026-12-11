@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "titulo": "Agenda por Evidência: o método | Marketing na Pele",
+    "descricao": "Antes de criar um post, auditamos quem já atrai o seu cliente ideal e produzimos só o que o mercado já provou que engaja.",
+    "caminho": "/metodo"
+  },
+  "components": [
+    {
+      "component": "ModuloStage",
+      "data": {
+        "titulo": "Agenda por Evidência",
+        "nivel": 1,
+        "apoio": "A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.",
+        "imagem": {
+          "src": "/fotos/20.jpg",
+          "alt": "Tatuador preparando o equipamento"
+        },
+        "cta": {
+          "texto": "Ver isso aplicado no meu perfil",
+          "posicao": "topo"
+        }
+      }
+    },
+    {
+      "component": "ModuloTextoImagem",
+      "data": {
+        "titulo": "Como funciona",
+        "texto": "1. **Auditamos o mercado.** Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.\n2. **Identificamos o que engajou.** O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.\n3. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.\n4. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.",
+        "imagem": {
+          "src": "/fotos/04.jpg",
+          "alt": "Tatuador com luvas pretas trabalhando"
+        },
+        "lado": "direita"
+      }
+    },
+    {
+      "component": "SecaoJornada",
+      "data": {
+        "titulo": "A jornada do cliente",
+        "etapas": [
+          {
+            "nome": "Atrair",
+            "texto": "Os clientes certos encontram o seu trabalho."
+          },
+          {
+            "nome": "Ativar",
+            "texto": "O perfil ajuda a decidir antes do primeiro \"oi\"."
+          },
+          {
+            "nome": "Converter",
+            "texto": "Do orçamento ao sinal pago e à agenda marcada."
+          },
+          {
+            "nome": "Receita",
+            "texto": "Mais valor por cliente, com preço posicionado."
+          },
+          {
+            "nome": "Recorrência",
+            "texto": "O cliente volta para a próxima peça."
+          },
+          {
+            "nome": "Recomendação",
+            "texto": "Quem gostou indica, de forma estruturada."
+          }
+        ],
+        "cta": {
+          "texto": "Ver isso aplicado no meu perfil",
+          "posicao": "fim"
+        }
+      }
+    }
+  ]
+}

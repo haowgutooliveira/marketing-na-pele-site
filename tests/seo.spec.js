@@ -25,7 +25,13 @@ describe('SEO (CF-13)', () => {
   })
   it('FAQ vazio não gera schema', () => expect(schemaFaq([])).toBeNull())
   it('BreadcrumbList numera as posições', () => {
-    const j = schemaBreadcrumb([{ texto: 'Blog', caminho: '/blog' }, { texto: 'Artigo', caminho: '/blog/s' }], cfg)
+    const j = schemaBreadcrumb(
+      [
+        { texto: 'Blog', caminho: '/blog' },
+        { texto: 'Artigo', caminho: '/blog/s' },
+      ],
+      cfg,
+    )
     expect(j.itemListElement.map((i) => i.position)).toEqual([1, 2])
     expect(j.itemListElement[0].item).toBe('https://haowgutooliveira.github.io/marketing-na-pele-site/blog/')
   })

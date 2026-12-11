@@ -12,7 +12,9 @@ const foto = computed(() => FOTO_ARTIGO[props.artigo.slug])
   <article class="card-artigo">
     <FotoArtigo v-if="foto" :src="foto.src" alt="" proporcao="4/3" />
     <p class="card-artigo__pilar">{{ pilar }}</p>
-    <component :is="`h${nivel}`"><RouterLink :to="`/blog/${artigo.slug}`">{{ artigo.titulo }}</RouterLink></component>
+    <component :is="`h${nivel}`"
+      ><RouterLink :to="`/blog/${artigo.slug}`">{{ artigo.titulo }}</RouterLink></component
+    >
     <p>{{ artigo.resumo }}</p>
     <p class="meta">{{ artigo.minutos }} min de leitura</p>
   </article>

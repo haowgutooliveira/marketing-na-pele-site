@@ -16,7 +16,11 @@ const existe = computed(() => !!pilar.value && lista.value.length > 0)
 const todos = pilaresComArtigos(artigos)
 
 if (existe.value) {
-  useSeo({ titulo: `${pilar.value.nome} | Blog Marketing na Pele`, descricao: pilar.value.descricao, caminho: `/blog/pilar/${pilar.value.slug}` })
+  useSeo({
+    titulo: `${pilar.value.nome} | Blog Marketing na Pele`,
+    descricao: pilar.value.descricao,
+    caminho: `/blog/pilar/${pilar.value.slug}`,
+  })
 }
 </script>
 

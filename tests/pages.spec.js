@@ -3,7 +3,10 @@ import { abrir } from './helpers.js'
 import { artigos } from '../src/content/index.js'
 import { pilaresComArtigos } from '../src/data/pilares.js'
 
-beforeEach(() => { document.body.innerHTML = ''; window.dataLayer = [] })
+beforeEach(() => {
+  document.body.innerHTML = ''
+  window.dataLayer = []
+})
 
 const h1s = (w) => w.findAll('h1')
 const semLinkMorto = (w) => expect(w.findAll('a[href="#"]')).toHaveLength(0)
@@ -34,12 +37,12 @@ describe('Navegação consistente (WCAG 3.2.3)', () => {
   it('o menu principal tem a mesma ordem em todas as páginas', async () => {
     const ordem = async (p) => (await abrir(p)).findAll('nav[aria-label="Principal"] a').map((a) => a.text())
     const a = await ordem('/')
-    expect(a).toEqual(['Blog', 'Método', 'Diagnóstico', 'Sobre'])
+    expect(a).toEqual(['Blog', 'Método', 'Diagnóstico'])
     expect(await ordem('/blog')).toEqual(a)
-    expect(await ordem('/sobre')).toEqual(a)
+    expect(await ordem('/metodo')).toEqual(a)
   })
   it('todas as páginas têm link de pular para o conteúdo e #conteudo', async () => {
-    for (const p of ['/', '/raio-x', '/blog', '/sobre', '/diagnostico', '/metodo', '/privacidade']) {
+    for (const p of ['/', '/raio-x', '/blog', '/diagnostico', '/metodo', '/privacidade']) {
       const w = await abrir(p)
       expect(w.find('a.skip[href="#conteudo"]').exists()).toBe(true)
       expect(w.find('main#conteudo').exists()).toBe(true)
@@ -57,7 +60,10 @@ describe('Landing /raio-x', () => {
   })
   it('FAQ responde: é grátis, senha, prometem agenda cheia', async () => {
     const w = await abrir('/raio-x')
-    const t = w.findAll('summary').map((s) => s.text()).join(' | ')
+    const t = w
+      .findAll('summary')
+      .map((s) => s.text())
+      .join(' | ')
     expect(t).toMatch(/grátis/i)
     expect(t).toMatch(/senha/i)
     expect(t).toMatch(/agenda cheia/i)
@@ -81,12 +87,13 @@ describe('Páginas institucionais', () => {
     expect(w.text()).toContain('Agenda por Evidência')
     todosCtaVaoAoRaioX(w)
   })
-  it('Sobre não inventa trajetória: sem dados, sem bloco (CI-11)', async () => {
+  // A página Sobre foi removida (11/12/2026): o site não expõe que a agência é de uma pessoa só.
+  it('/sobre não existe mais: cai na página não encontrada e nenhum link leva até ela', async () => {
     const w = await abrir('/sobre')
-    expect(w.text()).toContain('Guto Oliveira')
-    expect(w.find('[data-teste="trajetoria"]').exists()).toBe(false)
-    expect(w.findAll('main img')).toHaveLength(1) // só a foto do Guto, com alt; nada de trajetória inventada
-    expect(w.find('main img').attributes('alt')).toMatch(/Guto Oliveira/)
+    expect(w.find('h1').text()).toBe('Página não encontrada')
+    for (const p of ['/', '/blog', '/metodo']) {
+      expect((await abrir(p)).find('a[href="/sobre"]').exists(), p).toBe(false)
+    }
   })
   it('Privacidade fala de dados, WhatsApp e exclusão', async () => {
     const w = await abrir('/privacidade')

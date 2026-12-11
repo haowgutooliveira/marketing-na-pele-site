@@ -1,0 +1,4 @@
+{
+  "*.{js,vue}": ["eslint", "prettier --check"],
+  "*.{vue,css}": ["stylelint"]
+}

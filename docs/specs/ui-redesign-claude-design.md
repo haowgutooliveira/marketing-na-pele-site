@@ -21,7 +21,7 @@ Muda o que ele vê (layout, cores, tipografia, fotos, animações), não o camin
   Guto confirmou a foto dele no repositório público ao aprovar a cópia.
 - Animações: **mantidas com acessibilidade**: revelar ao rolar, risco desenhado no título, carrossel de dores, selo girando.
   `prefers-reduced-motion` desliga todas. Conteúdo visível sem JavaScript. Carrossel pausa em hover e foco e tem botões de teclado.
-- Textos: **manter os atuais onde divergirem do design** (título "Agenda cheia e previsível, com o cliente certo", Diagnóstico como já está no ar). Do design vêm layout, rótulos de seção, FAQ novo da Home e do Raio-X só se o texto
+- Textos: **manter os atuais onde divergirem do design** (título "Sua agenda cheia e previsível, com os clientes certos", Diagnóstico como já está no ar). Do design vêm layout, rótulos de seção, FAQ novo da Home e do Raio-X só se o texto
   não prometer nada que o site atual não promete (revisar um a um).
 - Rotas reais do Vue Router continuam (o design usa hash). Nada de `#/`.
 - Entrega: **sem commit, sem PR e sem push até o Guto mandar.** Trabalho na branch local `feat/ui-redesign-claude-design`

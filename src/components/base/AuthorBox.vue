@@ -1,15 +1,17 @@
 <script setup>
-import { comBase } from '../../lib/base.js'
+import BaseImagem from './BaseImagem.vue'
 import { FOTO_GUTO } from '../../data/fotos.js'
 </script>
 
 <template>
   <aside class="autor" aria-label="Sobre o autor">
-    <img :src="comBase(FOTO_GUTO.src)" alt="" width="96" height="96" loading="lazy" decoding="async" />
+    <BaseImagem :src="FOTO_GUTO.src" decorativa :largura="96" :altura="96" sizes="96px" />
     <div>
       <p class="autor__nome">Guto Oliveira</p>
-      <p>Fundador da Marketing na Pele. Ajuda tatuadores, body piercers e estúdios a ter uma Agenda cheia e previsível com o cliente certo.</p>
-      <RouterLink to="/sobre">Conhecer o Guto</RouterLink>
+      <p
+        >Fundador da Marketing na Pele. Ajuda tatuadores, body piercers e estúdios a ter uma Agenda cheia e previsível
+        com os clientes certos.</p
+      >
     </div>
   </aside>
 </template>

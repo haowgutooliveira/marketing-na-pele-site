@@ -1,0 +1,457 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/",
+  "description": "Agenda cheia e previsível com os clientes certos. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
+  "jsonld": [
+    "{"@context":"https://schema.org","@type":"Organization","name":"Marketing na Pele","url":"https://haowgutooliveira.github.io/","sameAs":["https://instagram.com/mktnapele"],"description":"Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem."}",
+  ],
+  "robots": "index, follow",
+  "title": "Marketing na Pele | Marketing Para tatuadores, body piercers e estúdios de tatuagem",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
+      <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <h2>Você já pensou <span style="color: var(--azul);">isso?</span></h2>
+      <p class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
+      <div class="mural">
+        <div class="mural__pilha" aria-hidden="true">
+          <figure class="mural__polaroide mural__polaroide--topo" style="--r: -7deg; --x: -9%; --y: 4%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/taylen-hippoly-480.avif 480w, /_img/fotos/dor/taylen-hippoly-929.avif 929w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/taylen-hippoly-480.webp 480w, /_img/fotos/dor/taylen-hippoly-929.webp 929w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 20%;" src="/fotos/dor/taylen-hippoly.jpg" alt="" width="600" height="750" loading="eager" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 5deg; --x: 8%; --y: -5%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/pavel-danilyuk-480.avif 480w, /_img/fotos/dor/pavel-danilyuk-960.avif 960w, /_img/fotos/dor/pavel-danilyuk-1400.avif 1400w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/pavel-danilyuk-480.webp 480w, /_img/fotos/dor/pavel-danilyuk-960.webp 960w, /_img/fotos/dor/pavel-danilyuk-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 60% 50%;" src="/fotos/dor/pavel-danilyuk.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: -3deg; --x: -4%; --y: 7%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/chuck-2738466-480.avif 480w, /_img/fotos/dor/chuck-2738466-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/chuck-2738466-480.webp 480w, /_img/fotos/dor/chuck-2738466-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 30%;" src="/fotos/dor/chuck-2738466.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 8deg; --x: 10%; --y: 3%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/miguel-rodrigu-480.avif 480w, /_img/fotos/dor/miguel-rodrigu-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/miguel-rodrigu-480.webp 480w, /_img/fotos/dor/miguel-rodrigu-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 35%;" src="/fotos/dor/miguel-rodrigu.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: -9deg; --x: -8%; --y: -4%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/cottonbro-5319-480.avif 480w, /_img/fotos/dor/cottonbro-5319-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/cottonbro-5319-480.webp 480w, /_img/fotos/dor/cottonbro-5319-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 25%;" src="/fotos/dor/cottonbro-5319.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="mural__polaroide" style="--r: 3deg; --x: 3%; --y: 6%;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/dor/ralph-rabago-3-480.avif 480w, /_img/fotos/dor/ralph-rabago-3-788.avif 788w" sizes="(min-width: 900px) 30vw, 70vw">
+              <source type="image/webp" srcset="/_img/fotos/dor/ralph-rabago-3-480.webp 480w, /_img/fotos/dor/ralph-rabago-3-788.webp 788w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 40%;" src="/fotos/dor/ralph-rabago-3.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <ul class="mural__frases">
+          <li class="mural__frase mural__frase--esq mural__frase--1" aria-current="true"><button type="button">"Dependo só de indicação."</button></li>
+          <li class="mural__frase mural__frase--esq mural__frase--2"><button type="button">"Minha agenda tá vazia essa semana."</button></li>
+          <li class="mural__frase mural__frase--esq mural__frase--3"><button type="button">"O Instagram não tá mostrando meu trabalho."</button></li>
+          <li class="mural__frase mural__frase--dir mural__frase--4"><button type="button">"Cliente me pediu desconto de novo."</button></li>
+          <li class="mural__frase mural__frase--dir mural__frase--5"><button type="button">"Posto todo dia e a agenda não enche."</button></li>
+          <li class="mural__frase mural__frase--dir mural__frase--6"><button type="button">"Quero cobrar mais, mas tenho medo de perder cliente."</button></li>
+        </ul><button type="button" class="mural__pausa" data-teste="pausar" aria-pressed="false">Pausar troca automática</button>
+      </div>
+    </div>
+  </section>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">O método Agenda por Evidência, em 3 passos</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <ol>
+            <li><strong>Auditamos o seu mercado.</strong> Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.</li>
+            <li><strong>Descobrimos o que já engajou.</strong> O que esse público curtiu, comentou e salvou, comprovado com dados.</li>
+            <li><strong>Desenhamos a jornada.</strong> Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.</li>
+          </ol>
+        </div>
+        <p class="modulo-texto-imagem__link"><a href="/metodo" class="btn btn--secundario">Entender o método</a></p>
+      </div>
+      <div class="modulo-texto-imagem__foto">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="cab-secao">
+        <h2 style="margin: 0px;">Para começar a entender</h2><a href="/blog" class="">Ver todos os artigos →</a>
+      </div>
+      <div class="grid-cards">
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/17-480.avif 480w, /_img/fotos/17-960.avif 960w, /_img/fotos/17-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/17-480.webp 480w, /_img/fotos/17-960.webp 960w, /_img/fotos/17-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/como-nao-depender-de-indicacao-tatuador" class="">Como não depender de indicação: o que um mês silencioso faz ao seu faturamento</a></h3>
+          <p>Como não depender de indicação como tatuador começa por entender o que acontece ao seu faturamento quando um mês de boca a boca some. Leia o diagnóstico completo.</p>
+          <p class="meta">14 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/01-480.avif 480w, /_img/fotos/01-960.avif 960w, /_img/fotos/01-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/01-480.webp 480w, /_img/fotos/01-960.webp 960w, /_img/fotos/01-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Cliente certo e preço</p>
+          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem — e por que a conta não é o seu problema</a></h3>
+          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula — é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
+          <p class="meta">15 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/39-480.avif 480w, /_img/fotos/39-960.avif 960w, /_img/fotos/39-1440.avif 1440w, /_img/fotos/39-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/39-480.webp 480w, /_img/fotos/39-960.webp 960w, /_img/fotos/39-1440.webp 1440w, /_img/fotos/39-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
+          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos — e o que fazer com cada um.</p>
+          <p class="meta">14 min de leitura</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container faq-grid">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details class="faq">
+          <summary>É realmente grátis?</summary>
+          <div class="faq__corpo">
+            <p>Sim. O Raio-X não tem custo. Depois dele, se fizer sentido, apresentamos o Diagnóstico de Território, que é um serviço pago e aprofundado. Não há obrigação.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Precisam da minha senha?</summary>
+          <div class="faq__corpo">
+            <p>Não. Analisamos só o que é público no seu perfil.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Vocês vão me vender alguma coisa?</summary>
+          <div class="faq__corpo">
+            <p>Ao final da conversa sobre o Raio-X, explicamos como seria trabalhar juntos. Se não fizer sentido, você fica com o relatório.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Vocês prometem agenda cheia?</summary>
+          <div class="faq__corpo">
+            <p>Não. Não prometemos resultado antes de analisar o seu caso. O Raio-X mostra onde está o problema, com dados, para você decidir com clareza.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Funciona para body piercer e estúdio?</summary>
+          <div class="faq__corpo">
+            <p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-final">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/35-480.avif 480w, /_img/fotos/35-960.avif 960w, /_img/fotos/35-1440.avif 1440w, /_img/fotos/35-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/35-480.webp 480w, /_img/fotos/35-960.webp 960w, /_img/fotos/35-1440.webp 1440w, /_img/fotos/35-1600.webp 1600w" sizes="100vw"><img src="/fotos/35.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
+    <div class="container">
+      <h2>Comece pelo Raio-X do seu Instagram
+        <!--v-if-->
+      </h2>
+      <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a>
+    </div>
+  </section>
+</main>"
+`;
+
+exports[`Golden das telas > HTML e metadados de /404 não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/404/",
+  "description": "A página que você procura não existe.",
+  "jsonld": [],
+  "robots": "noindex, nofollow",
+  "title": "Página não encontrada | Marketing na Pele",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de /404 não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="pagina leitura">
+    <h1>Página não encontrada</h1>
+    <p class="lead">O endereço pode ter mudado ou nunca existiu. Estes caminhos ajudam:</p>
+    <ul class="lista-simples">
+      <li><a href="/" class="">Voltar para a página inicial</a></li>
+      <li><a href="/blog" class="">Ler os artigos do blog</a></li>
+      <li><a href="/raio-x" class="">Pedir o Raio-X gratuito do seu Instagram</a></li>
+    </ul>
+  </section>
+</main>"
+`;
+
+exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/diagnostico/",
+  "description": "Auditoria dos perfis que já atraem o seu cliente ideal e um plano de posicionamento e conteúdo feito a partir dos dados.",
+  "jsonld": [],
+  "robots": "index, follow",
+  "title": "Diagnóstico de Território | Marketing na Pele",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Diagnóstico de Território
+        <!--v-if-->
+      </h1>
+      <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
+        <!--v-if-->
+      </div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</span></p>
+      <div class="comparar">
+        <div><span class="mono-dim">Raio-X · gratuito</span><strong>Mostra onde está o problema.</strong>
+          <ul>
+            <li><span>—</span>3 achados sobre o seu perfil</li>
+            <li><span>—</span>Comparação com referências</li>
+            <li><span>—</span>Resposta em até 3 dias úteis</li>
+          </ul>
+        </div>
+        <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
+          <ul>
+            <li><span>→</span>Auditoria de 5 a 8 perfis de referência do seu estilo</li>
+            <li><span>→</span>Mapa do que o seu público-alvo já engajou</li>
+            <li><span>→</span>Plano de posicionamento e de conteúdo, por escrito</li>
+            <li><span>→</span>Conversa de devolutiva para explicar cada ponto</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">O que você recebe</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <p>Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
+          <ul>
+            <li>Auditoria de 5 a 8 perfis de referência do seu estilo.</li>
+            <li>Mapa do que o seu público-alvo já engajou.</li>
+            <li>Plano de posicionamento e de conteúdo, por escrito.</li>
+            <li>Conversa de devolutiva para explicar cada ponto.</li>
+          </ul>
+        </div>
+        <!--v-if-->
+      </div>
+      <div class="modulo-texto-imagem__foto">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--escura">
+    <div class="container">
+      <h2>Prazo e valor</h2>
+      <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na devolutiva do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container faq-grid">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details class="faq">
+          <summary>Preciso fazer o Raio-X antes?</summary>
+          <div class="faq__corpo">
+            <p>Sim. É por ele que entendemos o seu caso e conversamos sobre o próximo passo.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Quanto custa?</summary>
+          <div class="faq__corpo">
+            <p>O valor é informado na devolutiva do Raio-X.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>E se eu não fechar o projeto depois?</summary>
+          <div class="faq__corpo">
+            <p>O plano é seu. Você decide como e com quem executar.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-final">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/18-480.avif 480w, /_img/fotos/18-960.avif 960w, /_img/fotos/18-1068.avif 1068w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/18-480.webp 480w, /_img/fotos/18-960.webp 960w, /_img/fotos/18-1068.webp 1068w" sizes="100vw"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
+    <div class="container">
+      <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X gratuito.</span></h2>
+      <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
+    </div>
+  </section>
+</main>"
+`;
+
+exports[`Golden das telas > HTML e metadados de /metodo não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/metodo/",
+  "description": "Antes de criar um post, auditamos quem já atrai o seu cliente ideal e produzimos só o que o mercado já provou que engaja.",
+  "jsonld": [],
+  "robots": "index, follow",
+  "title": "Agenda por Evidência: o método | Marketing na Pele",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/20-480.avif 480w, /_img/fotos/20-960.avif 960w, /_img/fotos/20-1440.avif 1440w, /_img/fotos/20-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="1067" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Agenda por Evidência
+        <!--v-if-->
+      </h1>
+      <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
+        <!--v-if-->
+      </div>
+    </div>
+  </section>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <ol>
+            <li><strong>Auditamos o mercado.</strong> Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.</li>
+            <li><strong>Identificamos o que engajou.</strong> O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.</li>
+            <li><strong>Definimos a comunicação.</strong> Estilo, cliente-alvo e linguagem do seu perfil.</li>
+            <li><strong>Desenhamos e implantamos a jornada.</strong> Seis etapas, do primeiro olhar à recomendação.</li>
+          </ol>
+        </div>
+        <!--v-if-->
+      </div>
+      <div class="modulo-texto-imagem__foto">
+        <picture>
+          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--escura">
+    <div class="container">
+      <h2>A jornada do cliente</h2>
+      <ol class="jornada">
+        <li><span class="jornada__n">01 →</span><strong>Atrair</strong><span>Os clientes certos encontram o seu trabalho.</span></li>
+        <li><span class="jornada__n">02 →</span><strong>Ativar</strong><span>O perfil ajuda a decidir antes do primeiro "oi".</span></li>
+        <li><span class="jornada__n">03 →</span><strong>Converter</strong><span>Do orçamento ao sinal pago e à agenda marcada.</span></li>
+        <li><span class="jornada__n">04 →</span><strong>Receita</strong><span>Mais valor por cliente, com preço posicionado.</span></li>
+        <li><span class="jornada__n">05 →</span><strong>Recorrência</strong><span>O cliente volta para a próxima peça.</span></li>
+        <li><span class="jornada__n">06 →</span><strong>Recomendação</strong><span>Quem gostou indica, de forma estruturada.</span></li>
+      </ol>
+      <p style="margin-top: 40px;"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a></p>
+    </div>
+  </section>
+</main>"
+`;
+
+exports[`Golden das telas > HTML e metadados de /obrigado não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/obrigado/",
+  "description": "Próximos passos do seu Raio-X.",
+  "jsonld": [],
+  "robots": "noindex, nofollow",
+  "title": "Recebemos a sua aplicação | Marketing na Pele",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de /obrigado não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="pagina leitura">
+    <h1>Recebemos a sua aplicação</h1>
+    <p class="lead">Veja o que acontece agora:</p>
+    <ol class="lista-simples">
+      <li>Confirmamos o recebimento pelo WhatsApp.</li>
+      <li>Analisamos o seu perfil público em até 3 dias úteis.</li>
+      <li>Você recebe o Raio-X e uma conversa curta para explicar os achados.</li>
+    </ol>
+    <p><a href="/blog" class="btn btn--secundario">Ler os artigos enquanto isso</a></p>
+  </section>
+</main>"
+`;
+
+exports[`Golden das telas > HTML e metadados de /privacidade não mudam > head 1`] = `
+{
+  "canonical": "https://haowgutooliveira.github.io/privacidade/",
+  "description": "Como a Marketing na Pele trata os dados enviados no formulário do Raio-X.",
+  "jsonld": [],
+  "robots": "index, follow",
+  "title": "Privacidade | Marketing na Pele",
+}
+`;
+
+exports[`Golden das telas > HTML e metadados de /privacidade não mudam > main 1`] = `
+"<main id="conteudo" tabindex="-1">
+  <section class="pagina leitura">
+    <h1>Privacidade</h1>
+    <h2>Quais dados coletamos</h2>
+    <p>No formulário do Raio-X: nome, @ do Instagram, tipo de atuação, estilo, cidade, perfis de referência, faixa de faturamento mensal, principal incômodo e telefone de WhatsApp.</p>
+    <h2>Como usamos</h2>
+    <p>Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. O site não guarda esses dados: a mensagem é montada no seu aparelho e enviada por você pelo WhatsApp (@mktnapele no Instagram, se preferir).</p>
+    <h2>Medição do site</h2>
+    <p>Usamos ferramentas de medição só se você aceitar no aviso do site. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site.</p>
+    <h2>Fontes de letra</h2>
+    <p>As fontes do site são carregadas do Google Fonts. Ao abrir uma página, o seu navegador se conecta aos servidores do Google e eles recebem o seu endereço IP, como em qualquer pedido de arquivo na internet. Não usamos essa conexão para identificar você.</p>
+    <h2>Exclusão</h2>
+    <p>Você pode pedir a exclusão dos seus dados a qualquer momento, pelo mesmo WhatsApp em que enviou a aplicação.</p>
+  </section>
+</main>"
+`;

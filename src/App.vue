@@ -11,7 +11,12 @@ const route = useRoute()
 const reduzido = computed(() => !!route.meta?.semMenu)
 
 function terceiros(consentimento) {
-  carregarTerceiros({ ga4Id: import.meta.env.VITE_GA4_ID, pixelId: import.meta.env.VITE_META_PIXEL_ID, consentimento, doc: document })
+  carregarTerceiros({
+    ga4Id: import.meta.env.VITE_GA4_ID,
+    pixelId: import.meta.env.VITE_META_PIXEL_ID,
+    consentimento,
+    doc: document,
+  })
 }
 onMounted(() => terceiros(lerConsentimento(window.localStorage)))
 </script>
