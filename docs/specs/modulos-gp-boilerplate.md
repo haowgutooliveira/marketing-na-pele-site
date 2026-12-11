@@ -184,4 +184,4 @@ qualquer mudança de layout visível.
   `SobreView`, `sobre.json`, o item "Sobre" do menu, `/sobre` do sitemap e o link "Conhecer o Guto" do `AuthorBox`. `/sobre`
   cai na 404 (`noindex`). Testes atualizados por essa decisão (menu com 3 itens, sem rota, sem link para `/sobre`); golden
   e a11y passam a cobrir 6 telas. Seguem citando o Guto: assinatura e `AuthorBox` dos artigos, JSON-LD `author` dos
-  artigos e o passo "Envie a mensagem abaixo para o Guto" do Raio-X (decisão pendente com o usuário).
+  artigos e o passo "Envie a mensagem abaixo para o Guto" do Raio-X: o usuário decidiu mantê-las como estão.
