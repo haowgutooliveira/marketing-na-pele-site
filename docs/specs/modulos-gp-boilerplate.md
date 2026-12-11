@@ -69,7 +69,7 @@ Conventional Commits é recusada.
 
 ### Fase 3 — Páginas por JSON
 - [x] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
-- [ ] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
+- [x] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
 - [ ] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
 - [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
 - [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
@@ -109,3 +109,7 @@ qualquer mudança de layout visível.
 - **CF-10:** `lib/paginas.js` é JS puro (só schemas, sem importar `.vue`) para o plugin do Vite rodar no Node;
   o mapa nome → componente fica no `PaginaModular.vue`. JSON no formato `{ seo, components: [{ component, data }] }`.
   `HeroEscuro` usa slots, então entra no registro pelos módulos de seção (CF-14 a CF-18), não como wrapper direto.
+- **CF-11:** o mapa nome → componente ficou em `src/components/paginaModularComponentes.js` (imports estáticos, para o
+  vite-ssg pré-renderizar o HTML completo), e um teste garante que ele e o registro de `lib/paginas.js` têm os mesmos nomes.
+  `PaginaModular` renderiza sem wrapper. O `seo` do JSON aceita `titulo`, `descricao`, `caminho`, `noindex` e `tipo`;
+  o JSON-LD (Home) fica para a CF-18, por nome de schema permitido, já que o JSON não executa funções.
