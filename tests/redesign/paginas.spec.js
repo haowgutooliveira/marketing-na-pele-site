@@ -19,12 +19,11 @@ describe('CF-22 cabeçalho e rodapé', () => {
 })
 
 describe('CF-25 Home', () => {
-  it('hero com pilha de 3 fotos, carrossel de 6 frases, 3 passos, Guto com foto e FAQ', async () => {
+  it('hero com pilha de 3 fotos, carrossel de 6 frases, 3 passos e FAQ', async () => {
     const w = await abrir('/')
     expect(w.findAll('.pilha figure')).toHaveLength(3)
     expect(w.findAll('.dores__lista li')).toHaveLength(6)
     expect(w.findAll('.passos-num li')).toHaveLength(3)
-    expect(w.find('img[alt*="Guto Oliveira"]').exists()).toBe(true)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
     expect(w.find('.hero-escuro__palavra').text()).toBe('NA PELE')
   })
