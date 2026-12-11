@@ -108,6 +108,10 @@ main:focus { outline: none; }
 .modulo-stage .btn--primario:hover { color: var(--tinta); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--azul); }
 .modulo-stage :focus-visible { outline-color: var(--amarelo); }
 
+/* módulo texto + imagem: no DOM o texto vem primeiro; o lado da foto muda só com order */
+.modulo-texto-imagem__in { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; }
+.modulo-texto-imagem__foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
 /* hero com lateral: texto largo e imagem ao fundo, à direita (desktop) */
 @media (min-width: 900px) {
   .hero-escuro__in { position: relative; grid-template-columns: minmax(0, 70%); }
@@ -350,3 +354,6 @@ main:focus { outline: none; }
 @keyframes traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .desce::after { content: '↓' !important; }
 @media (prefers-reduced-motion: reduce) { .traco path { animation: none; } }
+
+/* módulo texto + imagem: foto à esquerda só no desktop (fica no fim: testes do hero leem o 1º bloco de media) */
+@media (min-width: 900px) { .modulo-texto-imagem--esquerda .modulo-texto-imagem__foto { order: -1; } }
