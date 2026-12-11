@@ -19,3 +19,4 @@ export default {
 export const ImagemADireita = {}
 export const ImagemAEsquerda = { args: { lado: 'esquerda' } }
 export const ImagemDecorativa = { args: { imagem: { src: '/fotos/06.jpg', decorativa: true } } }
+export const ComLink = { args: { link: { texto: 'Entender o método', para: '/metodo' } } }

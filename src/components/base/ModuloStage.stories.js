@@ -19,3 +19,6 @@ export const ComApoio = { args: { apoio: 'Auditamos quem já atrai o seu cliente
 export const ComCta = { args: { apoio: 'Sem palpite.', cta: { texto: 'Pedir meu Raio-X gratuito', posicao: 'stage' } } }
 export const TituloH1 = { args: { nivel: 1, cta: { posicao: 'stage' } } }
 export const ImagemDecorativa = { args: { imagem: { src: '/fotos/06.jpg', decorativa: true } } }
+export const ComLinkSecundario = {
+  args: { nivel: 1, cta: { posicao: 'hero' }, link: { texto: 'Ver como funciona', para: '/metodo' } },
+}

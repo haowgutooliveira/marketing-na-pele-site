@@ -3,6 +3,7 @@
 // Estrutura adaptada do TextImage do gp-vue-boilerplate (Grabarz & Partner, MIT). Ver THIRD_PARTY_NOTICES.md.
 import { computed, useId } from 'vue'
 import BaseImagem from './BaseImagem.vue'
+import BaseButton from './BaseButton.vue'
 import { markdownSeguro } from '../../lib/markdown.js'
 import { vReveal } from '../../lib/reveal.js'
 import { imagemValida, textoPreenchido } from '../../lib/modulos.js'
@@ -13,6 +14,8 @@ const props = defineProps({
   // { src, alt } ou { src, decorativa: true }
   imagem: { type: Object, required: true, validator: imagemValida },
   lado: { type: String, default: 'direita', validator: (v) => ['esquerda', 'direita'].includes(v) },
+  // { texto, para } — link interno abaixo do texto, como o link do TextImage do template
+  link: { type: Object, default: null },
 })
 const idTitulo = useId()
 const temTitulo = computed(() => textoPreenchido(props.titulo))
@@ -30,6 +33,9 @@ const html = computed(() => markdownSeguro(props.texto))
         <h2 v-if="temTitulo" :id="idTitulo" v-reveal>{{ titulo }}</h2>
         <!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
         <div v-reveal class="corpo" v-html="html" />
+        <p v-if="link" v-reveal class="modulo-texto-imagem__link"
+          ><BaseButton :to="link.para" variante="secundario">{{ link.texto }}</BaseButton></p
+        >
       </div>
       <div v-reveal class="modulo-texto-imagem__foto">
         <BaseImagem

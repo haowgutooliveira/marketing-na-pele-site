@@ -14,39 +14,15 @@ exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 
 exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="hero-escuro">
-    <p class="hero-escuro__palavra" aria-hidden="true">NA PELE</p>
-    <div class="hero-escuro__in container-larga">
-      <div class="hero-escuro__texto"><span class="rotulo rotulo--amarelo rotulo--escuro">Para tatuadores, body piercers e estúdios de tatuagem</span>
-        <h1>Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-        <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
-        <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
-      </div>
-      <div class="hero-escuro__lateral">
-        <div class="pilha">
-          <figure class="pilha__foto pilha__foto--1">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/06-480.avif 480w, /_img/fotos/06-960.avif 960w, /_img/fotos/06-1440.avif 1440w, /_img/fotos/06-1600.avif 1600w" sizes="(min-width: 900px) 22vw, 45vw">
-              <source type="image/webp" srcset="/_img/fotos/06-480.webp 480w, /_img/fotos/06-960.webp 960w, /_img/fotos/06-1440.webp 1440w, /_img/fotos/06-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/06.jpg" alt="Braço com tatuagem oriental colorida" width="600" height="750" loading="eager" decoding="async" fetchpriority="high">
-            </picture>
-            <figcaption>Estilo</figcaption>
-          </figure>
-          <figure class="pilha__foto pilha__foto--2">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 22vw, 45vw">
-              <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Seu trabalho</figcaption>
-          </figure>
-          <figure class="pilha__foto pilha__foto--3">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/36-480.avif 480w, /_img/fotos/36-960.avif 960w, /_img/fotos/36-1440.avif 1440w, /_img/fotos/36-1600.avif 1600w" sizes="(min-width: 900px) 22vw, 45vw">
-              <source type="image/webp" srcset="/_img/fotos/36-480.webp 480w, /_img/fotos/36-960.webp 960w, /_img/fotos/36-1440.webp 1440w, /_img/fotos/36-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 45vw"><img src="/fotos/36.jpg" alt="Mãos com dedos tatuados" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Cliente certo</figcaption>
-          </figure>
-        </div>
-      </div>
+  <section class="modulo-stage" aria-labelledby="v-0">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="modulo-stage__in container-larga">
+      <h1 id="v-0">Sua agenda cheia e previsível, com os clientes certos.</h1>
+      <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
     </div>
   </section>
   <section class="secao">
@@ -103,28 +79,24 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       </div>
     </div>
   </section>
-  <section class="secao secao--claro">
-    <div class="container grid-2">
-      <div class="foto" style="aspect-ratio: 4/5;">
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
+    <div class="modulo-texto-imagem__in container-larga">
+      <div class="modulo-texto-imagem__texto">
+        <h2 id="v-1">O método Agenda por Evidência, em 3 passos</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <div class="corpo">
+          <ol>
+            <li><strong>Auditamos o seu mercado.</strong> Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.</li>
+            <li><strong>Descobrimos o que já engajou.</strong> O que esse público curtiu, comentou e salvou, comprovado com dados.</li>
+            <li><strong>Desenhamos a jornada.</strong> Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.</li>
+          </ol>
+        </div>
+        <p class="modulo-texto-imagem__link"><a href="/metodo" class="btn btn--secundario">Entender o método</a></p>
+      </div>
+      <div class="modulo-texto-imagem__foto">
         <picture>
           <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="800" height="1000" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
         </picture>
-      </div>
-      <div>
-        <h2>O método Agenda por Evidência, em 3 passos</h2>
-        <ol class="passos-num">
-          <li><span class="passo__n" aria-hidden="true">01</span>
-            <div><strong>Auditamos o seu mercado</strong><span>Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.</span></div>
-          </li>
-          <li><span class="passo__n" aria-hidden="true">02</span>
-            <div><strong>Descobrimos o que já engajou</strong><span>O que esse público curtiu, comentou e salvou, comprovado com dados.</span></div>
-          </li>
-          <li><span class="passo__n" aria-hidden="true">03</span>
-            <div><strong>Desenhamos a jornada</strong><span>Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.</span></div>
-          </li>
-        </ol>
-        <p style="margin-top: 36px;"><a href="/metodo" class="btn btn--secundario">Entender o método</a></p>
       </div>
     </div>
   </section>
@@ -216,7 +188,9 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <source type="image/webp" srcset="/_img/fotos/35-480.webp 480w, /_img/fotos/35-960.webp 960w, /_img/fotos/35-1440.webp 1440w, /_img/fotos/35-1600.webp 1600w" sizes="100vw"><img src="/fotos/35.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
     </picture>
     <div class="container">
-      <h2>Comece pelo Raio-X do seu Instagram</h2>
+      <h2>Comece pelo Raio-X do seu Instagram
+        <!--v-if-->
+      </h2>
       <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a>
     </div>
   </section>
@@ -267,7 +241,9 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
     <div class="modulo-stage__in container-larga">
       <h1 id="v-0">Diagnóstico de Território</h1>
       <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a></div>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
+        <!--v-if-->
+      </div>
     </div>
   </section>
   <section class="secao">
@@ -305,6 +281,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
             <li>Conversa de devolutiva para explicar cada ponto.</li>
           </ul>
         </div>
+        <!--v-if-->
       </div>
       <div class="modulo-texto-imagem__foto">
         <picture>
@@ -378,7 +355,9 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
     <div class="modulo-stage__in container-larga">
       <h1 id="v-0">Agenda por Evidência</h1>
       <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a></div>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
+        <!--v-if-->
+      </div>
     </div>
   </section>
   <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-1">
@@ -393,6 +372,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
             <li><strong>Desenhamos e implantamos a jornada.</strong> Seis etapas, do primeiro olhar à recomendação.</li>
           </ol>
         </div>
+        <!--v-if-->
       </div>
       <div class="modulo-texto-imagem__foto">
         <picture>
@@ -492,7 +472,9 @@ exports[`Golden das telas > HTML e metadados de /sobre não mudam > main 1`] = `
     <div class="modulo-stage__in container-larga">
       <h1 id="v-0">Guto Oliveira</h1>
       <p class="lead">Fundador da Marketing na Pele e a pessoa que atende cada cliente, do primeiro Raio-X ao acompanhamento do projeto.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a></div>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a>
+        <!--v-if-->
+      </div>
     </div>
   </section>
   <section class="secao modulo-texto" aria-labelledby="v-1">

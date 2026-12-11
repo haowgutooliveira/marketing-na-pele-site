@@ -48,7 +48,6 @@ de propósito a cada tela que muda de layout, e só o snapshot do `<main>` pode 
   `section.modulo-stage` com o único H1; composição de módulos esperada em `paginasReais`; Método mantém 4 passos e 6 etapas.
   Perdas visuais aceitas: rótulo acima do H1 e a palavra em amarelo do H1 do Diagnóstico (o Stage não tem esses campos).
   `SecaoSobre`, `SecaoMetodoTopo`, `SecaoDiagnosticoTopo` e `SecaoListaSimples` ficaram sem uso (remover na CF-20).
-- [ ] [CF-18] Home também passa a abrir com o layout do template (decidir com o usuário o que fazer com o mural de polaroides).
 
 ## Componentes da plataforma
 - **Reutilizados do kit:** HeroEscuro, MuralDores, PassosNumerados, BannerCta, CtaButton, BaseButton, BaseDetails, AuthorBox, Breadcrumb, TracoMarca, SkipLink.
@@ -94,7 +93,10 @@ de propósito a cada tela que muda de layout, e só o snapshot do `<main>` pode 
 - [x] [CF-21] Marcador permitido renderiza o valor atual de `negocio.js` — Testes: resolvido em qualquer nível do `data`, sem alterar o JSON original
 - [x] [CF-16] Migrar Diagnóstico — idem
 - [x] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
-- [ ] [CF-18] Migrar Home (hero, mural de polaroides, passos, CTAs) — idem; print antes/depois no celular e desktop
+- [x] [CF-18] Migrar Home para JSON com o layout do template — Testes: abre com `ModuloStage` (H1, CTA `hero`, link secundário
+  "Ver como funciona"); `SecaoMural` (6 frases), `ModuloTextoImagem` (3 passos + link "Entender o método"), `SecaoArtigosDestaque`
+  (3 artigos), `SecaoFaq` (5), `SecaoCtaFinal`; `seo.jsonld: ["organizacao"]` (nome desconhecido = erro); `<head>` igual ao golden.
+  Conferido no desktop e no celular (375 px, sem rolagem horizontal)
 - [ ] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
 
 ### Fase 4 — Documentação e entrega
@@ -163,3 +165,8 @@ qualquer mudança de layout visível.
   escrito com função de render, não template: `v-if` falso deixa `<!--v-if-->` no HTML (golden e pré-render), e na função
   de render a parte ausente só não entra nos filhos. O `seo.noindex` do JSON mantém Obrigado e 404 com `noindex, nofollow`;
   sitemap e robots continuam excluindo essas rotas pela lista `fora` do `vite.config.js`. Conferido no `npm run build`.
+- **CF-18:** a pilha de polaroides e a palavra "NA PELE" saíram (o Stage ocupa o hero; `PilhaPolaroid` e `TracoMarca` seguem no kit).
+  `ModuloStage` e `ModuloTextoImagem` ganharam `link: { texto, para }` (botão secundário interno, o `link` do TextImage do template),
+  com teste, story e `ComoUsar.mdx`. Sobre fundo escuro o secundário precisava de `.modulo-stage .btn--secundario` claro (achado no
+  navegador; testado lendo o CSS). JSON-LD por nome em `seo.jsonld`, lista em `SCHEMAS_JSONLD`, montado no `PaginaModular`.
+  Os artigos em destaque vêm de `content/index.js`; o JSON só diz título, link e quantidade.

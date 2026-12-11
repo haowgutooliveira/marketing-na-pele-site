@@ -6,6 +6,12 @@ import PaginaModular from '../src/components/PaginaModular.vue'
 import { abrir } from './helpers.js'
 
 const MIGRADAS = [
+  {
+    arquivo: 'home.json',
+    rota: '/',
+    stage: true,
+    modulos: ['ModuloStage', 'SecaoMural', 'ModuloTextoImagem', 'SecaoArtigosDestaque', 'SecaoFaq', 'SecaoCtaFinal'],
+  },
   { arquivo: 'sobre.json', rota: '/sobre', modulos: ['ModuloStage', 'ModuloTextoCompleto'], stage: true },
   {
     arquivo: 'metodo.json',

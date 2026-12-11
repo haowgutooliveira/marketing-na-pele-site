@@ -35,13 +35,14 @@ describe('CF-22 cabeçalho e rodapé', () => {
 })
 
 describe('CF-25 Home', () => {
-  it('hero com pilha de 3 fotos, mural de 6 frases, 3 passos e FAQ', async () => {
+  // Layout do template (decisão de 11/12/2026): o Stage substitui o hero com pilha de polaroides e a palavra "NA PELE".
+  it('Stage do template, mural de 6 frases, 3 passos e FAQ', async () => {
     const w = await abrir('/')
-    expect(w.findAll('.pilha figure')).toHaveLength(3)
+    expect(w.find('main .modulo-stage h1').text()).toBe('Sua agenda cheia e previsível, com os clientes certos.')
+    expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
     expect(w.findAll('.mural__frase')).toHaveLength(6)
-    expect(w.findAll('.passos-num li')).toHaveLength(3)
+    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
-    expect(w.find('.hero-escuro__palavra').text()).toBe('NA PELE')
   })
 })
 

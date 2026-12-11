@@ -17,6 +17,8 @@ import SecaoTextoEscuro from './secoes/SecaoTextoEscuro.vue'
 import SecaoFaq from './secoes/SecaoFaq.vue'
 import SecaoCtaFinal from './secoes/SecaoCtaFinal.vue'
 import SecaoLeitura from './secoes/SecaoLeitura.vue'
+import SecaoMural from './secoes/SecaoMural.vue'
+import SecaoArtigosDestaque from './secoes/SecaoArtigosDestaque.vue'
 
 export const COMPONENTES = {
   ModuloStage,
@@ -36,4 +38,6 @@ export const COMPONENTES = {
   SecaoFaq,
   SecaoCtaFinal,
   SecaoLeitura,
+  SecaoMural,
+  SecaoArtigosDestaque,
 }

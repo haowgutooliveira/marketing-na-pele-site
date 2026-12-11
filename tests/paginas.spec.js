@@ -257,3 +257,15 @@ describe('lib/paginas — marcadores {{negocio.campo}} (CF-21, CI-09)', () => {
     expect(modulos[1].props.texto).toBe('Use {{ outra.coisa }} e {chave}')
   })
 })
+
+describe('lib/paginas — JSON-LD por nome permitido (CF-18)', () => {
+  it('seo.jsonld aceita nomes de schema permitidos', () => {
+    const json = { ...paginaValida(), seo: { ...paginaValida().seo, jsonld: ['organizacao'] } }
+    expect(validarPagina(json, 'home.json').seo.jsonld).toEqual(['organizacao'])
+  })
+  it('schema desconhecido ou jsonld que não é lista é recusado', () => {
+    const com = (jsonld) => ({ ...paginaValida(), seo: { ...paginaValida().seo, jsonld } })
+    expect(() => validarPagina(com(['pessoa']), 'home.json')).toThrow('home.json › seo › jsonld "pessoa" não existe')
+    expect(() => validarPagina(com('organizacao'), 'home.json')).toThrow('home.json › seo › jsonld deve ser lista')
+  })
+})

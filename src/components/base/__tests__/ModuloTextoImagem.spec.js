@@ -72,4 +72,17 @@ describe('ModuloTextoImagem — props inválidas (CI-04)', () => {
     expect(w.find('h2').exists()).toBe(false)
     expect(w.attributes('aria-labelledby')).toBeUndefined()
   })
+  it('link opcional (como no TextImage do template) vira botão secundário interno abaixo do texto (CF-18)', () => {
+    const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
+    const w = mount(ModuloTextoImagem, {
+      props: { titulo: 'Passos', texto: 'Texto.', imagem, link: { texto: 'Entender o método', para: '/metodo' } },
+      global: { stubs: { RouterLink } },
+    })
+    const a = w.find('.modulo-texto-imagem__texto a.btn--secundario')
+    expect(a.attributes('href')).toBe('/metodo')
+    expect(a.text()).toBe('Entender o método')
+  })
+  it('sem link não há botão', () => {
+    expect(montar().find('.btn').exists()).toBe(false)
+  })
 })

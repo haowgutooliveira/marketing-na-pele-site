@@ -20,6 +20,7 @@ export const MODULOS = {
       apoio: campo('texto'),
       imagem: campo('imagem', true),
       cta: campo('objeto'),
+      link: campo('objeto'),
     },
   },
   ModuloTextoCompleto: {
@@ -31,6 +32,7 @@ export const MODULOS = {
       texto: campo('markdown', true),
       imagem: campo('imagem', true),
       lado: campo('texto'),
+      link: campo('objeto'),
     },
   },
   ModuloImagem: { campos: { imagem: campo('imagem', true), legenda: campo('texto') } },
@@ -91,6 +93,17 @@ export const MODULOS = {
   },
   SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true) } },
   SecaoFaq: { campos: { titulo: campo('texto', true), perguntas: campo('lista', true) } },
+  SecaoMural: {
+    campos: {
+      titulo: campo('texto', true),
+      destaque: campo('texto', true),
+      lead: campo('texto', true),
+      frases: campo('lista', true),
+    },
+  },
+  SecaoArtigosDestaque: {
+    campos: { titulo: campo('texto', true), link: campo('objeto', true), quantidade: campo('numero', true) },
+  },
   SecaoLeitura: {
     campos: {
       titulo: campo('texto', true),
@@ -176,6 +189,15 @@ function validarModulo(item, i, arquivo) {
   return resolverMarcadores(data, erro)
 }
 
+// JSON-LD por nome: o JSON não executa função, então cita o schema por nome (montado em PaginaModular.vue).
+export const SCHEMAS_JSONLD = ['organizacao']
+
+function validarJsonld(jsonld, erro) {
+  if (jsonld === undefined) return
+  if (!Array.isArray(jsonld)) erro('jsonld deve ser lista')
+  for (const nome of jsonld) if (!SCHEMAS_JSONLD.includes(nome)) erro(`jsonld "${nome}" não existe`)
+}
+
 // Valida a página e devolve { arquivo, seo, modulos: [{ chave, componente, props }] }, na ordem do JSON.
 export function validarPagina(json, arquivo) {
   const erro = (msg) => {
@@ -184,6 +206,7 @@ export function validarPagina(json, arquivo) {
   if (!ehObjeto(json)) erro('a página deve ser um objeto')
   if (json.seo === undefined || json.seo === null) erro('seo ausente')
   if (!ehObjeto(json.seo)) erro('seo deve ser objeto')
+  validarJsonld(json.seo.jsonld, (msg) => erro(`seo › ${msg}`))
   if (json.components === undefined || json.components === null) erro('components ausente')
   if (!Array.isArray(json.components)) erro('components deve ser lista')
   if (json.components.length === 0) erro('components vazio')

@@ -107,9 +107,12 @@ main:focus { outline: none; }
 .modulo-stage .btn--primario { background: var(--amarelo); color: var(--tinta); }
 .modulo-stage .btn--primario:hover { color: var(--tinta); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--azul); }
 .modulo-stage :focus-visible { outline-color: var(--amarelo); }
+.modulo-stage .btn--secundario { color: var(--papel); border-color: var(--apagado); }
+.modulo-stage .btn--secundario:hover { background: transparent; border-color: var(--amarelo); color: var(--amarelo); }
 
 /* módulo texto + imagem: no DOM o texto vem primeiro; o lado da foto muda só com order */
 .modulo-texto-imagem__in { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; }
+.modulo-texto-imagem__link { margin: 36px 0 0; }
 .modulo-texto-imagem__foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
 
 /* módulo de imagem única: figura na largura do container, legenda opcional */

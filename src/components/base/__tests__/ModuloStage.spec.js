@@ -95,4 +95,28 @@ describe('ModuloStage — props inválidas (CI-04)', () => {
     expect(w.find('h1, h2').exists()).toBe(false)
     expect(w.attributes('aria-labelledby')).toBeUndefined()
   })
+  it('link secundário opcional (como o link do template) vira botão secundário ao lado do CTA (CF-18)', () => {
+    const w = montar({ cta: { posicao: 'hero' }, link: { texto: 'Ver como funciona', para: '/metodo' } })
+    const sec = w.find('.acoes a.btn--secundario')
+    expect(sec.attributes('href')).toBe('/metodo')
+    expect(sec.text()).toBe('Ver como funciona')
+  })
+  it('sem link não há botão secundário', () => {
+    expect(
+      montar({ cta: { posicao: 'hero' } })
+        .find('.btn--secundario')
+        .exists(),
+    ).toBe(false)
+  })
+})
+
+describe('ModuloStage — contraste do link secundário (CF-18)', () => {
+  it('o botão secundário fica claro sobre o fundo escuro do Stage, como no hero antigo', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).toMatch(
+      /\.modulo-stage \.btn--secundario \{[^}]*color: var\(--papel\)[^}]*border-color: var\(--apagado\)/,
+    )
+    expect(css).toMatch(/\.modulo-stage \.btn--secundario:hover \{[^}]*color: var\(--amarelo\)/)
+  })
 })
