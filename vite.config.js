@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { gerarImagens } from './scripts/imagens.js'
 
 const base = process.env.VITE_BASE || '/marketing-na-pele-site/'
 const site = (process.env.VITE_SITE_URL || 'https://haowgutooliveira.github.io').replace(/\/$/, '')
@@ -22,10 +23,19 @@ const pilares = [
 ]
 const fora = ['/obrigado', '/guia-de-componentes', '/404']
 
+// Gera manifesto e variações AVIF/WebP antes do dev/build (fora dos testes, que só leem o manifesto)
+const imagens = () => ({
+  name: 'mnp-imagens',
+  apply: () => !process.env.VITEST,
+  async buildStart() {
+    await gerarImagens({ log: (m) => this.info(m) })
+  },
+})
+
 export default defineConfig(({ command }) => ({
   // no dev local o site abre na raiz; o prefixo do GitHub Pages vale só no build
   base: command === 'serve' ? '/' : base,
-  plugins: [vue()],
+  plugins: [vue(), imagens()],
   ssgOptions: {
     dirStyle: 'nested',
     script: 'async',
