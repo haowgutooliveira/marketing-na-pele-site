@@ -1,0 +1,253 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { mount } from '@vue/test-utils'
+import RaioXForm from '../../src/components/RaioXForm.vue'
+import { TIPOS, DORES, FATURAMENTOS } from '../../src/lib/raioxForm.js'
+
+const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
+const montar = (props = {}) => mount(RaioXForm, { props: { numero: '5511999999999', ...props }, global: { stubs: { RouterLink } }, attachTo: document.body })
+
+async function addRef(w, valor, tecla = 'Enter') {
+  const i = w.find('#rx-referencias')
+  await i.setValue(valor)
+  await i.trigger('keydown', { key: tecla })
+}
+
+async function preencher(w, extra = {}) {
+  const { refs = ['ref.um', 'ref.dois', 'ref.tres'], ...resto } = extra
+  for (const r of refs) await addRef(w, r)
+  extra = resto
+  const v = { nome: 'Ana Souza', insta: 'ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], faturamento: FATURAMENTOS[1], telefone: '(11) 99999-8888', ...extra }
+  for (const [k, val] of Object.entries(v)) await w.find(`#rx-${k}`).setValue(val)
+  await w.find('#rx-consentimento').setValue(extra.consentimento ?? true)
+}
+
+beforeEach(() => { window.dataLayer = []; document.body.innerHTML = '' })
+
+describe('RaioXForm: caminho feliz (CF-08)', () => {
+  it('todo campo tem rótulo associado', () => {
+    const w = montar()
+    for (const c of ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'faturamento', 'dor', 'telefone']) {
+      expect(w.find(`label[for="rx-${c}"]`).exists()).toBe(true)
+      expect(w.find(`#rx-${c}`).exists()).toBe(true)
+    }
+  })
+  it('envio válido mostra os 3 passos, o prazo e o botão do WhatsApp', async () => {
+    const w = montar()
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(true)
+    expect(w.findAll('[data-teste="sucesso"] ol li')).toHaveLength(3)
+    expect(w.text()).toContain('3 dias úteis')
+    const link = w.find('a[href^="https://wa.me/5511999999999?text="]')
+    expect(link.exists()).toBe(true)
+    expect(decodeURIComponent(link.attributes('href'))).toContain('@ana.tattoo')
+  })
+  it('registra enviar_raio_x no dataLayer', async () => {
+    const w = montar({ origem: 'agenda-cheia-tatuador' })
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'agenda-cheia-tatuador', faturamento: FATURAMENTOS[1] })
+  })
+  it('iniciar_raio_x dispara uma vez, no primeiro campo editado', async () => {
+    const w = montar()
+    await w.find('#rx-nome').setValue('A')
+    await w.find('#rx-nome').setValue('An')
+    expect(window.dataLayer.filter((e) => e.event === 'iniciar_raio_x')).toHaveLength(1)
+  })
+  it('a origem do artigo vai na mensagem', async () => {
+    const w = montar({ origem: 'agenda-cheia-tatuador' })
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('agenda-cheia-tatuador')
+  })
+})
+
+describe('RaioXForm: caminhos infelizes (CI-01 a CI-06, CI-12)', () => {
+  it('CI-01: vazio mostra erro por campo, marca aria-invalid e foca o primeiro', async () => {
+    const w = montar()
+    await w.find('form').trigger('submit')
+    await w.vm.$nextTick()
+    expect(w.find('#erro-nome').text()).toMatch(/nome/i)
+    expect(w.find('#rx-nome').attributes('aria-invalid')).toBe('true')
+    expect(w.find('#rx-nome').attributes('aria-describedby')).toContain('erro-nome')
+    expect(document.activeElement.id).toBe('rx-nome')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+  })
+  it('CI-02: link do Instagram vira @usuario e é aceito', async () => {
+    const w = montar()
+    await preencher(w, { insta: 'https://www.instagram.com/ana.tattoo/' })
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('@ana.tattoo')
+  })
+  it('CI-03: telefone sem DDD bloqueia e explica', async () => {
+    const w = montar()
+    await preencher(w, { telefone: '99999-8888' })
+    await w.find('form').trigger('submit')
+    expect(w.find('#erro-telefone').text()).toMatch(/DDD/)
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+  })
+  it('CI-04: sem consentimento bloqueia e explica', async () => {
+    const w = montar()
+    await preencher(w, { consentimento: false })
+    await w.find('form').trigger('submit')
+    expect(w.find('#erro-consentimento').exists()).toBe(true)
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+  })
+  it('CI-05: sem número oferece copiar a mensagem e o direct do Instagram', async () => {
+    const w = montar({ numero: '' })
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    expect(w.find('a[href^="https://wa.me"]').exists()).toBe(false)
+    expect(w.find('a[href="https://ig.me/m/mktnapele"]').exists()).toBe(true)
+    expect(w.text()).toContain('Copiar mensagem')
+    expect(w.find('[data-teste="mensagem"]').text()).toContain('Ana Souza')
+  })
+  it('CI-06: clipboard indisponível pede para copiar manualmente', async () => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn().mockRejectedValue(new Error('x')) }, configurable: true })
+    const w = montar({ numero: '' })
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    await w.find('[data-teste="copiar"]').trigger('click')
+    await new Promise((r) => setTimeout(r))
+    expect(w.text()).toMatch(/copie manualmente/i)
+  })
+  it('copiar com sucesso confirma', async () => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn().mockResolvedValue() }, configurable: true })
+    const w = montar({ numero: '' })
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    await w.find('[data-teste="copiar"]').trigger('click')
+    await new Promise((r) => setTimeout(r))
+    expect(w.text()).toContain('Mensagem copiada')
+  })
+  it('CI-12: envio duplo gera um só resultado e um só evento', async () => {
+    const w = montar()
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    await w.find('form').trigger('submit')
+    expect(w.findAll('[data-teste="sucesso"]')).toHaveLength(1)
+    expect(window.dataLayer.filter((e) => e.event === 'enviar_raio_x')).toHaveLength(1)
+  })
+})
+
+describe('RaioXForm: perfis de referência', () => {
+  it('tem rótulo, dica de 3 a 8 e contador', () => {
+    const w = montar()
+    expect(w.find('label[for="rx-referencias"]').exists()).toBe(true)
+    expect(w.text()).toMatch(/3 a 8/)
+    expect(w.find('[data-teste="contador"]').text()).toContain('0 de 8')
+  })
+  it('Enter vira uma <div> com o @ e limpa o campo', async () => {
+    const w = montar()
+    await addRef(w, 'ref.um')
+    const chips = w.findAll('div[data-teste="chip"]')
+    expect(chips).toHaveLength(1)
+    expect(chips[0].text()).toContain('@ref.um')
+    expect(w.find('#rx-referencias').element.value).toBe('')
+    expect(w.find('[data-teste="contador"]').text()).toContain('1 de 8')
+  })
+  it('vírgula e o botão Adicionar também adicionam', async () => {
+    const w = montar()
+    await addRef(w, 'a', ',')
+    await w.find('#rx-referencias').setValue('b')
+    await w.find('[data-teste="adicionar-ref"]').trigger('click')
+    expect(w.findAll('div[data-teste="chip"]')).toHaveLength(2)
+  })
+  it('colar vários @ separados por espaço ou vírgula adiciona todos', async () => {
+    const w = montar()
+    await w.find('#rx-referencias').setValue('@a, @b @c')
+    await w.find('#rx-referencias').trigger('paste')
+    await w.find('#rx-referencias').trigger('keydown', { key: 'Enter' })
+    expect(w.findAll('div[data-teste="chip"]')).toHaveLength(3)
+  })
+  it('cada chip tem botão remover com nome acessível, e remove só aquele', async () => {
+    const w = montar()
+    await addRef(w, 'a'); await addRef(w, 'b')
+    const btn = w.findAll('div[data-teste="chip"] button')[0]
+    expect(btn.attributes('aria-label')).toBe('Remover @a')
+    await btn.trigger('click')
+    const sobra = w.findAll('div[data-teste="chip"]')
+    expect(sobra).toHaveLength(1)
+    expect(sobra[0].text()).toContain('@b')
+  })
+  it('no máximo 8: o 9º é recusado com aviso e o campo é bloqueado ao chegar em 8', async () => {
+    const w = montar()
+    for (let i = 0; i < 8; i++) await addRef(w, `p${i}`)
+    expect(w.findAll('div[data-teste="chip"]')).toHaveLength(8)
+    expect(w.find('#rx-referencias').attributes('disabled')).toBeDefined()
+    expect(w.find('[data-teste="status-ref"]').text()).toMatch(/limite de 8/i)
+    await w.findAll('div[data-teste="chip"] button')[0].trigger('click')
+    expect(w.find('#rx-referencias').attributes('disabled')).toBeUndefined()
+  })
+  it('repetido ou inválido mostra erro anunciado e não cria chip', async () => {
+    const w = montar()
+    await addRef(w, 'a'); await addRef(w, 'a')
+    expect(w.findAll('div[data-teste="chip"]')).toHaveLength(1)
+    expect(w.find('#erro-referencias').text()).toMatch(/já/i)
+    await addRef(w, 'inválido!!')
+    expect(w.find('#erro-referencias').text()).toMatch(/válido/i)
+    expect(w.find('#erro-referencias').attributes('role')).toBe('alert')
+  })
+  it('Backspace com o campo vazio remove o último chip', async () => {
+    const w = montar()
+    await addRef(w, 'a'); await addRef(w, 'b')
+    await w.find('#rx-referencias').trigger('keydown', { key: 'Backspace' })
+    expect(w.findAll('div[data-teste="chip"]')).toHaveLength(1)
+  })
+  it('enviar com menos de 3 mostra erro, foca o campo e não envia', async () => {
+    const w = montar()
+    await preencher(w, { refs: ['a', 'b'] })
+    await w.find('form').trigger('submit')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+    expect(w.find('#erro-referencias').text()).toMatch(/3/)
+    expect(w.find('#rx-referencias').attributes('aria-invalid')).toBe('true')
+  })
+  it('texto digitado e não confirmado conta ao enviar', async () => {
+    const w = montar()
+    await preencher(w, { refs: ['a', 'b'] })
+    await w.find('#rx-referencias').setValue('c')
+    await w.find('form').trigger('submit')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(true)
+  })
+  it('a mensagem enviada leva os perfis', async () => {
+    const w = montar()
+    await preencher(w)
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('Perfis para analisar: @ref.um, @ref.dois, @ref.tres')
+  })
+  it('Enter no campo não envia o formulário', async () => {
+    const w = montar()
+    await addRef(w, 'a')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+  })
+})
+
+describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
+  it('select com as 5 faixas e a opção inicial vazia', () => {
+    const w = montar()
+    const op = w.findAll('#rx-faturamento option').map((o) => o.text())
+    expect(op).toEqual(['Selecione', ...FATURAMENTOS])
+    expect(w.find('label[for="rx-faturamento"]').text()).toMatch(/faturamento/i)
+  })
+  it('sem escolher, bloqueia o envio, marca aria-invalid e explica', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: '' })
+    await w.find('form').trigger('submit')
+    expect(w.find('[data-teste="sucesso"]').exists()).toBe(false)
+    expect(w.find('#erro-faturamento').text()).toMatch(/faturamento/i)
+    expect(w.find('#rx-faturamento').attributes('aria-invalid')).toBe('true')
+    expect(w.find('#rx-faturamento').attributes('aria-describedby')).toBe('erro-faturamento')
+  })
+  it('a faixa vai na mensagem do WhatsApp', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: FATURAMENTOS[4] })
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('Faturamento mensal: Acima de R$ 15.000')
+  })
+  it('o evento de medição leva a faixa escolhida', async () => {
+    const w = montar()
+    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await w.find('form').trigger('submit')
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[0] })
+  })
+})

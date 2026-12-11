@@ -1,0 +1,116 @@
+import { describe, it, expect } from 'vitest'
+import { normalizarInsta, normalizarTelefone, validar, adicionarReferencia, MIN_REFERENCIAS, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../src/lib/raioxForm.js'
+
+const ok = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], telefone: '(11) 99999-8888', referencias: ['@ref.um', '@ref.dois', '@ref.tres'], faturamento: 'De R$ 3.001 a R$ 6.000', consentimento: true }
+
+describe('normalizarInsta (CF-03, CI-02)', () => {
+  it('acrescenta a arroba quando falta', () => expect(normalizarInsta('seu.perfil')).toBe('@seu.perfil'))
+  it('mantém quem já tem arroba e tira espaços das pontas', () => expect(normalizarInsta('  @ana_tattoo ')).toBe('@ana_tattoo'))
+  it('extrai o usuário de um link do Instagram', () => {
+    expect(normalizarInsta('https://www.instagram.com/ana.tattoo/')).toBe('@ana.tattoo')
+    expect(normalizarInsta('instagram.com/ana.tattoo?igsh=abc')).toBe('@ana.tattoo')
+  })
+  it('vazio continua vazio', () => expect(normalizarInsta('   ')).toBe(''))
+})
+
+describe('normalizarTelefone (CI-03)', () => {
+  it('aceita celular e fixo com DDD, com ou sem máscara', () => {
+    expect(normalizarTelefone('(11) 99999-8888')).toBe('11999998888')
+    expect(normalizarTelefone('1133334444')).toBe('1133334444')
+  })
+  it('remove o DDI 55 quando vem junto', () => expect(normalizarTelefone('+55 11 99999-8888')).toBe('11999998888'))
+  it('devolve vazio para número sem DDD, curto ou com letras', () => {
+    expect(normalizarTelefone('99999-8888')).toBe('')
+    expect(normalizarTelefone('abc')).toBe('')
+  })
+})
+
+describe('validar (CI-01 a CI-04)', () => {
+  it('dados completos passam e voltam normalizados', () => {
+    const r = validar(ok)
+    expect(r.ok).toBe(true)
+    expect(r.dados.telefone).toBe('11999998888')
+    expect(r.dados.insta).toBe('@ana.tattoo')
+  })
+  it('campo vazio gera erro identificando o campo', () => {
+    const r = validar({ ...ok, nome: '', cidade: '' })
+    expect(r.ok).toBe(false)
+    expect(Object.keys(r.erros)).toEqual(['nome', 'cidade'])
+    expect(r.erros.nome).toMatch(/nome/i)
+  })
+  it('@ inválido explica como corrigir', () => {
+    const r = validar({ ...ok, insta: 'ana tattoo!!' })
+    expect(r.erros.insta).toMatch(/@seuperfil/)
+  })
+  it('telefone sem DDD explica o que falta', () => {
+    const r = validar({ ...ok, telefone: '99999-8888' })
+    expect(r.erros.telefone).toMatch(/DDD/)
+  })
+  it('sem consentimento bloqueia (CI-04)', () => {
+    const r = validar({ ...ok, consentimento: false })
+    expect(r.ok).toBe(false)
+    expect(r.erros.consentimento).toBeTruthy()
+  })
+  it('tipo e incômodo fora da lista são rejeitados', () => {
+    const r = validar({ ...ok, tipo: 'qualquer', dor: 'x' })
+    expect(Object.keys(r.erros)).toEqual(['tipo', 'dor'])
+  })
+})
+
+describe('perfis de referência (3 a 8)', () => {
+  it('limites: mínimo 3, máximo 8', () => {
+    expect(MIN_REFERENCIAS).toBe(3)
+    expect(MAX_REFERENCIAS).toBe(8)
+  })
+  it('adiciona normalizando (arroba, link, espaços)', () => {
+    expect(adicionarReferencia([], 'ref.um').lista).toEqual(['@ref.um'])
+    expect(adicionarReferencia(['@a'], ' https://instagram.com/ref.dois/ ').lista).toEqual(['@a', '@ref.dois'])
+  })
+  it('vazio não adiciona e não acusa erro', () => {
+    const r = adicionarReferencia(['@a'], '  ')
+    expect(r).toEqual({ lista: ['@a'], erro: '' })
+  })
+  it('rejeita @ inválido com mensagem', () => {
+    const r = adicionarReferencia([], 'perfil inválido!!')
+    expect(r.lista).toEqual([])
+    expect(r.erro).toMatch(/válido/i)
+  })
+  it('rejeita repetido, sem diferenciar maiúsculas', () => {
+    const r = adicionarReferencia(['@ref.um'], '@REF.UM')
+    expect(r.lista).toEqual(['@ref.um'])
+    expect(r.erro).toMatch(/já/i)
+  })
+  it('rejeita o 9º perfil', () => {
+    const oito = Array.from({ length: 8 }, (_, i) => `@p${i}`)
+    const r = adicionarReferencia(oito, '@p9')
+    expect(r.lista).toHaveLength(8)
+    expect(r.erro).toMatch(/8/)
+  })
+  it('validar exige ao menos 3 referências', () => {
+    const r = validar({ ...ok, referencias: ['@a', '@b'] })
+    expect(r.ok).toBe(false)
+    expect(r.erros.referencias).toMatch(/3/)
+  })
+  it('validar rejeita mais de 8 e devolve as referências normalizadas', () => {
+    expect(validar({ ...ok, referencias: Array.from({ length: 9 }, (_, i) => `@p${i}`) }).erros.referencias).toMatch(/8/)
+    expect(validar({ ...ok, referencias: ['a', 'b', 'c'] }).dados.referencias).toEqual(['@a', '@b', '@c'])
+  })
+})
+
+describe('faixa de faturamento mensal (CF-16, CI-13)', () => {
+  it('são 5 faixas contínuas, na ordem', () => {
+    expect(FATURAMENTOS).toEqual(['Até R$ 3.000', 'De R$ 3.001 a R$ 6.000', 'De R$ 6.001 a R$ 10.000', 'De R$ 10.001 a R$ 15.000', 'Acima de R$ 15.000'])
+  })
+  it('cada faixa da lista é aceita', () => {
+    for (const f of FATURAMENTOS) expect(validar({ ...ok, faturamento: f }).ok).toBe(true)
+  })
+  it('vazio gera erro no campo', () => {
+    const r = validar({ ...ok, faturamento: '' })
+    expect(r.ok).toBe(false)
+    expect(r.erros.faturamento).toMatch(/faturamento/i)
+  })
+  it('valor fora da lista é recusado', () => {
+    expect(validar({ ...ok, faturamento: 'R$ 1 milhão' }).erros.faturamento).toBeTruthy()
+  })
+  it('devolve a faixa nos dados', () => expect(validar(ok).dados.faturamento).toBe('De R$ 3.001 a R$ 6.000'))
+})
