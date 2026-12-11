@@ -70,7 +70,7 @@ Conventional Commits é recusada.
 ### Fase 3 — Páginas por JSON
 - [x] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
 - [x] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
-- [ ] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
+- [x] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
 - [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
 - [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
 - [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
@@ -113,3 +113,5 @@ qualquer mudança de layout visível.
   vite-ssg pré-renderizar o HTML completo), e um teste garante que ele e o registro de `lib/paginas.js` têm os mesmos nomes.
   `PaginaModular` renderiza sem wrapper. O `seo` do JSON aceita `titulo`, `descricao`, `caminho`, `noindex` e `tipo`;
   o JSON-LD (Home) fica para a CF-18, por nome de schema permitido, já que o JSON não executa funções.
+- **CI-05:** erros de conteúdo são `ErroPagina` (mensagem `arquivo › components[i] › …`). Sem `component` a mensagem é
+  `component ausente`; nomes herdados de `Object` (ex.: `toString`) não contam como módulo (`Object.hasOwn`).

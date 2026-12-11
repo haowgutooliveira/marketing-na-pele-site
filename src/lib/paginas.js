@@ -46,8 +46,25 @@ export const MODULOS = {
   },
 }
 
+// Erro de conteúdo: a mensagem aponta `arquivo › components[i] › campo` para quem edita o JSON.
+export class ErroPagina extends Error {
+  constructor(...caminho) {
+    super(caminho.join(' › '))
+    this.name = 'ErroPagina'
+  }
+}
+
+const existe = (nome) => typeof nome === 'string' && Object.hasOwn(MODULOS, nome)
+
+function validarModulo(item, i, arquivo) {
+  const onde = `components[${i}]`
+  if (item.component === undefined) throw new ErroPagina(arquivo, onde, 'component ausente')
+  if (!existe(item.component)) throw new ErroPagina(arquivo, onde, `"${item.component}" não existe`)
+}
+
 // Valida a página e devolve { arquivo, seo, modulos: [{ chave, componente, props }] }, na ordem do JSON.
 export function validarPagina(json, arquivo) {
+  json.components.forEach((item, i) => validarModulo(item, i, arquivo))
   const modulos = json.components.map((item, i) => ({
     chave: `${i}-${item.component}`,
     componente: item.component,

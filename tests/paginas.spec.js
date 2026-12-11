@@ -89,3 +89,27 @@ describe('lib/paginas — validarPagina com JSON válido (CF-10)', () => {
     expect(json).toEqual(copia)
   })
 })
+
+describe('lib/paginas — módulo desconhecido (CI-05)', () => {
+  it('acusa arquivo, índice e nome do módulo que não existe', () => {
+    const json = paginaValida()
+    json.components[2] = { component: 'ModuloX', data: {} }
+    expect(() => validarPagina(json, 'home.json')).toThrow('home.json › components[2] › "ModuloX" não existe')
+  })
+  it('component ausente acusa o campo que falta', () => {
+    const json = paginaValida()
+    json.components[0] = { data: { titulo: 'x' } }
+    expect(() => validarPagina(json, 'home.json')).toThrow('home.json › components[0] › component ausente')
+  })
+  it('nome herdado de Object (ex.: "toString") não passa como módulo', () => {
+    const json = paginaValida()
+    json.components[1] = { component: 'toString', data: {} }
+    expect(() => validarPagina(json, 'home.json')).toThrow('home.json › components[1] › "toString" não existe')
+  })
+  it('o erro é do tipo ErroPagina, para o plugin e os testes distinguirem', async () => {
+    const { ErroPagina } = await import('../src/lib/paginas.js')
+    const json = paginaValida()
+    json.components[0] = { component: 'ModuloX' }
+    expect(() => validarPagina(json, 'home.json')).toThrow(ErroPagina)
+  })
+})
