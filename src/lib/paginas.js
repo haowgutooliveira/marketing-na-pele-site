@@ -6,6 +6,8 @@
 // Este arquivo é JavaScript puro (sem importar .vue) para rodar também no Node, no plugin do Vite que valida
 // os JSON no início do dev/build. O mapeamento nome → componente fica no PaginaModular.vue.
 
+import { imagemValida, textoPreenchido } from './modulos.js'
+
 const campo = (tipo, obrigatorio = false) => ({ tipo, obrigatorio })
 
 export const MODULOS = {
@@ -56,10 +58,40 @@ export class ErroPagina extends Error {
 
 const existe = (nome) => typeof nome === 'string' && Object.hasOwn(MODULOS, nome)
 
+const ehObjeto = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
+
+const TIPOS = {
+  texto: (v) => typeof v === 'string',
+  markdown: (v) => typeof v === 'string',
+  numero: (v) => typeof v === 'number' && Number.isFinite(v),
+  booleano: (v) => typeof v === 'boolean',
+  imagem: ehObjeto,
+  lista: Array.isArray,
+  objeto: ehObjeto,
+}
+
+function validarCampo(nome, def, valor, erro) {
+  if (valor === undefined || valor === null) {
+    if (def.obrigatorio) erro(`${nome} ausente`)
+    return
+  }
+  if (!TIPOS[def.tipo](valor)) erro(`${nome} deve ser ${def.tipo}`)
+  if (def.obrigatorio && typeof valor === 'string' && !textoPreenchido(valor)) erro(`${nome} vazio`)
+  if (def.tipo === 'imagem' && !imagemValida(valor)) erro(`${nome} precisa de src e alt (ou decorativa: true)`)
+}
+
 function validarModulo(item, i, arquivo) {
   const onde = `components[${i}]`
-  if (item.component === undefined) throw new ErroPagina(arquivo, onde, 'component ausente')
-  if (!existe(item.component)) throw new ErroPagina(arquivo, onde, `"${item.component}" não existe`)
+  const erro = (msg) => {
+    throw new ErroPagina(arquivo, onde, msg)
+  }
+  if (item.component === undefined) erro('component ausente')
+  if (!existe(item.component)) erro(`"${item.component}" não existe`)
+  const data = item.data === undefined ? {} : item.data
+  if (!ehObjeto(data)) erro('data deve ser objeto')
+  for (const [nome, def] of Object.entries(MODULOS[item.component].campos)) {
+    validarCampo(nome, def, data[nome], erro)
+  }
 }
 
 // Valida a página e devolve { arquivo, seo, modulos: [{ chave, componente, props }] }, na ordem do JSON.

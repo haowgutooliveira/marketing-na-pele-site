@@ -113,3 +113,72 @@ describe('lib/paginas — módulo desconhecido (CI-05)', () => {
     expect(() => validarPagina(json, 'home.json')).toThrow(ErroPagina)
   })
 })
+
+describe('lib/paginas — campo obrigatório ausente ou tipo errado (CI-06)', () => {
+  const comData = (i, data) => {
+    const json = paginaValida()
+    json.components[i] = { ...json.components[i], data }
+    return json
+  }
+
+  it('campo obrigatório ausente acusa arquivo, índice e campo', () => {
+    const json = comData(1, { texto: 'Só o texto.' })
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[1] › titulo ausente')
+  })
+  it('data ausente com campo obrigatório acusa o primeiro campo que falta', () => {
+    const json = paginaValida()
+    json.components[2] = { component: 'PassosNumerados' }
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[2] › itens ausente')
+  })
+  it('texto obrigatório vazio ou só com espaços conta como ausente', () => {
+    const json = comData(1, { titulo: '   ', texto: 'Ok.' })
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[1] › titulo vazio')
+  })
+  it('data que não é objeto acusa o campo data', () => {
+    expect(() => validarPagina(comData(3, ['x']), 'sobre.json')).toThrow(
+      'sobre.json › components[3] › data deve ser objeto',
+    )
+    expect(() => validarPagina(comData(3, null), 'sobre.json')).toThrow(
+      'sobre.json › components[3] › data deve ser objeto',
+    )
+  })
+  it.each([
+    [1, { titulo: 42, texto: 'x' }, 'titulo deve ser texto'],
+    [1, { titulo: 'x', texto: ['a'] }, 'texto deve ser markdown'],
+    [0, { titulo: 'x', nivel: '1', imagem: { src: '/fotos/06.jpg', alt: 'a' } }, 'nivel deve ser numero'],
+    [0, { titulo: 'x', imagem: { src: '/fotos/06.jpg', alt: 'a' }, cta: 'Fale' }, 'cta deve ser objeto'],
+    [0, { titulo: 'x', imagem: { src: '/fotos/06.jpg', alt: 'a' }, cta: [] }, 'cta deve ser objeto'],
+    [2, { itens: { titulo: 'x' } }, 'itens deve ser lista'],
+    [0, { titulo: 'x', imagem: '/fotos/06.jpg' }, 'imagem deve ser imagem'],
+  ])('components[%i] com tipo errado acusa o campo (%j)', (i, data, msg) => {
+    expect(() => validarPagina(comData(i, data), 'sobre.json')).toThrow(`sobre.json › components[${i}] › ${msg}`)
+  })
+  it('imagem sem alt (e sem decorativa) é recusada; decorativa passa', () => {
+    const semAlt = comData(0, { titulo: 'x', imagem: { src: '/fotos/06.jpg' } })
+    expect(() => validarPagina(semAlt, 'sobre.json')).toThrow(
+      'sobre.json › components[0] › imagem precisa de src e alt (ou decorativa: true)',
+    )
+    const decorativa = comData(0, { titulo: 'x', imagem: { src: '/fotos/06.jpg', decorativa: true } })
+    expect(() => validarPagina(decorativa, 'sobre.json')).not.toThrow()
+  })
+  it('numero aceita só número finito', () => {
+    const json = comData(0, { titulo: 'x', nivel: Number.NaN, imagem: { src: '/fotos/06.jpg', alt: 'a' } })
+    expect(() => validarPagina(json, 'sobre.json')).toThrow('sobre.json › components[0] › nivel deve ser numero')
+  })
+  it('campo opcional ausente ou null não acusa erro', () => {
+    const json = comData(0, { titulo: 'x', apoio: null, imagem: { src: '/fotos/06.jpg', alt: 'a' } })
+    expect(() => validarPagina(json, 'sobre.json')).not.toThrow()
+  })
+  it('booleano aceita só true/false', () => {
+    MODULOS.__Teste = { campos: { ativo: { tipo: 'booleano', obrigatorio: true } } }
+    try {
+      const base = paginaValida()
+      const ok = { ...base, components: [{ component: '__Teste', data: { ativo: false } }] }
+      expect(() => validarPagina(ok, 'x.json')).not.toThrow()
+      const errado = { ...base, components: [{ component: '__Teste', data: { ativo: 'sim' } }] }
+      expect(() => validarPagina(errado, 'x.json')).toThrow('x.json › components[0] › ativo deve ser booleano')
+    } finally {
+      delete MODULOS.__Teste
+    }
+  })
+})

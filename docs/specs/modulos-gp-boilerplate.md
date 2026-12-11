@@ -71,7 +71,7 @@ Conventional Commits é recusada.
 - [x] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
 - [x] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
 - [x] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
-- [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
+- [x] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
 - [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
 - [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
 - [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
@@ -115,3 +115,6 @@ qualquer mudança de layout visível.
   o JSON-LD (Home) fica para a CF-18, por nome de schema permitido, já que o JSON não executa funções.
 - **CI-05:** erros de conteúdo são `ErroPagina` (mensagem `arquivo › components[i] › …`). Sem `component` a mensagem é
   `component ausente`; nomes herdados de `Object` (ex.: `toString`) não contam como módulo (`Object.hasOwn`).
+- **CI-06:** cada campo é checado pelo tipo declarado (`numero` só finito, `objeto`/`imagem` não aceitam lista nem null).
+  `null` conta como ausente. Texto obrigatório só com espaços dá `campo vazio`; imagem reusa `imagemValida` (`src` + `alt` ou
+  `decorativa: true`). `data` ausente vira `{}` e acusa o primeiro obrigatório. Campos extras no `data` não são acusados (ainda).
