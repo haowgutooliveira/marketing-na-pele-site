@@ -95,7 +95,12 @@ qualquer mudança de layout visível.
 - **Golden:** atualizado uma única vez, de propósito, no CF-05 (`<img>` → `<picture>` com `<source>` AVIF/WebP). A partir daqui a migração para JSON não pode mudar o snapshot.
 - **Achado pré-existente, fora do escopo:** o JSON-LD da Home diz "estúdios de tatuagem de tatuagem" (`src/lib/seo.js`).
 
-## Decisão pendente (antes da Fase 2)
-As telas têm markup próprio (estilo inline no lead do Sobre, classes `lead`/`lista-simples`, `v-reveal` em cada bloco,
-valores de `negocio.js` no meio do texto, `RouterLink`). Markdown puro não reproduz esse HTML, então
-"texto rico em markdown" e "HTML idêntico" não cabem juntos nas telas atuais. Ver resposta do Guto na sessão seguinte.
+## Decisão da Fase 2 (11/12/2026): módulos de seção
+- Cada seção atual das 7 telas vira um **módulo de seção** registrado em `lib/paginas.js`, com campos de texto
+  no JSON (título, lead, itens, CTA, foto) e HTML **idêntico ao golden** (incluindo `v-reveal`, classes e estilos inline atuais).
+- Valores de `src/data/negocio.js` entram por marcadores `{{negocio.campo}}`, resolvidos de uma lista permitida
+  (marcador desconhecido = erro de validação). Links internos continuam `RouterLink`.
+- **Markdown** (`markdown-it`, `html: false`) fica só nos módulos genéricos vindos do template
+  (`ModuloStage`, `ModuloTextoCompleto`, `ModuloTextoImagem`, `ModuloImagem`), para páginas novas.
+- Testes novos desta decisão: marcador `{{negocio.x}}` inexistente quebra a validação (CI-09); marcador válido
+  renderiza o valor atual de `negocio.js` (CF-21).
