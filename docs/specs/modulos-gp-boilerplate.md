@@ -64,7 +64,7 @@ Conventional Commits é recusada.
 - [x] [CF-06] `ModuloStage` (imagem cheia + título + linha de apoio + CTA opcional, H1 só se `nivel=1`) — Testes: heading no nível certo, imagem com prioridade, CTA usa `CtaButton` com `posicao`
 - [x] [CF-07] `ModuloTextoCompleto` (título + markdown) — Testes: markdown vira HTML; `<script>`/HTML cru é escapado; links externos ganham `rel="noopener"`
 - [x] [CF-08] `ModuloTextoImagem` (texto + imagem, lado `esquerda|direita`) — Testes: ordem visual muda, ordem do DOM (texto primeiro) não muda
-- [ ] [CF-09] `ModuloImagem` (figura única + legenda opcional) — Testes: `figcaption` só com legenda
+- [x] [CF-09] `ModuloImagem` (figura única + legenda opcional) — Testes: `figcaption` só com legenda
 - [ ] [CI-04] Props inválidas nos módulos (`lado` fora do enum, título vazio) — Testes: validator da prop recusa e o módulo não renderiza heading vazio
 
 ### Fase 3 — Páginas por JSON

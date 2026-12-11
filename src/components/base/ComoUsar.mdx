@@ -15,6 +15,7 @@ Se faltar uma variação, estenda o componente (nova prop ou slot, com teste e s
 | `ModuloStage`         | Abertura de página: imagem cheia ao fundo, título, linha de apoio e CTA opcional ao Raio-X                         | `titulo`, `nivel` (1 só no topo da página; padrão 2), `imagem` (`{ src, alt }` ou `{ src, decorativa }`), `apoio`, `cta` (`{ texto?, posicao? }`) |
 | `ModuloTextoCompleto` | Texto corrido com título; o texto é markdown (HTML cru é escapado, link externo ganha `rel="noopener noreferrer"`) | `titulo`, `texto` (markdown), `fundo` (`papel` ou `claro`)                                                                                        |
 | `ModuloTextoImagem`   | Texto (markdown) e foto lado a lado; a foto troca de lado só no CSS, o leitor de tela sempre lê o texto primeiro   | `titulo`, `texto` (markdown), `imagem` (`{ src, alt }` ou `{ src, decorativa }`), `lado` (`direita` ou `esquerda`)                                |
+| `ModuloImagem`        | Uma foto na largura do container, com legenda opcional (o `figcaption` só aparece se houver legenda)               | `imagem` (`{ src, alt }` ou `{ src, decorativa }`), `legenda`                                                                                     |
 
 ## Regras
 

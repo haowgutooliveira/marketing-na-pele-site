@@ -112,6 +112,11 @@ main:focus { outline: none; }
 .modulo-texto-imagem__in { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; }
 .modulo-texto-imagem__foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
 
+/* módulo de imagem única: figura na largura do container, legenda opcional */
+.modulo-imagem__fig { margin-block: 0; }
+.modulo-imagem__fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.modulo-imagem figcaption { margin-top: 12px; font-size: .9rem; color: var(--suave); }
+
 /* hero com lateral: texto largo e imagem ao fundo, à direita (desktop) */
 @media (min-width: 900px) {
   .hero-escuro__in { position: relative; grid-template-columns: minmax(0, 70%); }
