@@ -73,6 +73,33 @@ export const MODULOS = {
   SecaoJornada: {
     campos: { titulo: campo('texto', true), etapas: campo('lista', true), cta: campo('objeto', true) },
   },
+  SecaoDiagnosticoTopo: {
+    campos: {
+      rotulo: campo('texto', true),
+      titulo: campo('texto', true),
+      destaque: campo('texto', true),
+      lead: campo('texto', true),
+      cta: campo('objeto', true),
+      foto: campo('imagem', true),
+    },
+  },
+  SecaoComparar: {
+    campos: { frase: campo('texto', true), fraseDestaque: campo('texto', true), colunas: campo('lista', true) },
+  },
+  SecaoListaSimples: {
+    campos: { titulo: campo('texto', true), lead: campo('texto', true), itens: campo('lista', true) },
+  },
+  SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true) } },
+  SecaoFaq: { campos: { titulo: campo('texto', true), perguntas: campo('lista', true) } },
+  SecaoCtaFinal: {
+    campos: {
+      foto: campo('texto', true),
+      titulo: campo('texto', true),
+      destaque: campo('texto'),
+      texto: campo('texto', true),
+      cta: campo('objeto', true),
+    },
+  },
 }
 
 // Erro de conteúdo: a mensagem aponta `arquivo › components[i] › campo` para quem edita o JSON.

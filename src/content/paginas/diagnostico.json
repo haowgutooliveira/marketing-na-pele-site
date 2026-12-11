@@ -1,0 +1,98 @@
+{
+  "seo": {
+    "titulo": "Diagnóstico de Território | Marketing na Pele",
+    "descricao": "Auditoria dos perfis que já atraem o seu cliente ideal e um plano de posicionamento e conteúdo feito a partir dos dados.",
+    "caminho": "/diagnostico"
+  },
+  "components": [
+    {
+      "component": "SecaoDiagnosticoTopo",
+      "data": {
+        "rotulo": "Próximo passo depois do Raio-X",
+        "titulo": "Diagnóstico de",
+        "destaque": "Território",
+        "lead": "O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.",
+        "cta": { "texto": "Começar pelo Raio-X gratuito", "posicao": "topo" },
+        "foto": { "src": "/fotos/03.jpg", "alt": "Máquina de tatuagem em uso" }
+      }
+    },
+    {
+      "component": "SecaoComparar",
+      "data": {
+        "frase": "A maioria do marketing para tatuador começa por postar mais.",
+        "fraseDestaque": "O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.",
+        "colunas": [
+          {
+            "rotulo": "Raio-X · gratuito",
+            "titulo": "Mostra onde está o problema.",
+            "simbolo": "—",
+            "itens": [
+              "3 achados sobre o seu perfil",
+              "Comparação com referências",
+              "Resposta em até {{negocio.prazoRaioX}}"
+            ]
+          },
+          {
+            "rotulo": "Diagnóstico de Território",
+            "titulo": "Mostra o caminho.",
+            "simbolo": "→",
+            "destaque": true,
+            "itens": [
+              "Auditoria de 5 a 8 perfis de referência do seu estilo",
+              "Mapa do que o seu público-alvo já engajou",
+              "Plano de posicionamento e de conteúdo, por escrito",
+              "Conversa de devolutiva para explicar cada ponto"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoListaSimples",
+      "data": {
+        "titulo": "O que você recebe",
+        "lead": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.",
+        "itens": [
+          "Auditoria de 5 a 8 perfis de referência do seu estilo.",
+          "Mapa do que o seu público-alvo já engajou.",
+          "Plano de posicionamento e de conteúdo, por escrito.",
+          "Conversa de devolutiva para explicar cada ponto."
+        ]
+      }
+    },
+    {
+      "component": "SecaoTextoEscuro",
+      "data": {
+        "titulo": "Prazo e valor",
+        "texto": "Entregamos em {{negocio.prazoDiagnostico}} depois da confirmação. O valor é informado na devolutiva do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele."
+      }
+    },
+    {
+      "component": "SecaoFaq",
+      "data": {
+        "titulo": "Perguntas frequentes",
+        "perguntas": [
+          {
+            "pergunta": "Preciso fazer o Raio-X antes?",
+            "resposta": "Sim. É por ele que entendemos o seu caso e conversamos sobre o próximo passo."
+          },
+          { "pergunta": "Quanto custa?", "resposta": "O valor é informado na devolutiva do Raio-X." },
+          {
+            "pergunta": "E se eu não fechar o projeto depois?",
+            "resposta": "O plano é seu. Você decide como e com quem executar."
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoCtaFinal",
+      "data": {
+        "foto": "/fotos/18.jpg",
+        "titulo": "O primeiro passo é o",
+        "destaque": "Raio-X gratuito.",
+        "texto": "Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.",
+        "cta": { "texto": "Começar pelo Raio-X gratuito", "posicao": "fim" }
+      }
+    }
+  ]
+}

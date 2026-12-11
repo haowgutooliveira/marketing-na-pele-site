@@ -10,6 +10,12 @@ import BannerCta from './base/BannerCta.vue'
 import SecaoSobre from './secoes/SecaoSobre.vue'
 import SecaoMetodoTopo from './secoes/SecaoMetodoTopo.vue'
 import SecaoJornada from './secoes/SecaoJornada.vue'
+import SecaoDiagnosticoTopo from './secoes/SecaoDiagnosticoTopo.vue'
+import SecaoComparar from './secoes/SecaoComparar.vue'
+import SecaoListaSimples from './secoes/SecaoListaSimples.vue'
+import SecaoTextoEscuro from './secoes/SecaoTextoEscuro.vue'
+import SecaoFaq from './secoes/SecaoFaq.vue'
+import SecaoCtaFinal from './secoes/SecaoCtaFinal.vue'
 
 export const COMPONENTES = {
   ModuloStage,
@@ -22,4 +28,10 @@ export const COMPONENTES = {
   SecaoSobre,
   SecaoMetodoTopo,
   SecaoJornada,
+  SecaoDiagnosticoTopo,
+  SecaoComparar,
+  SecaoListaSimples,
+  SecaoTextoEscuro,
+  SecaoFaq,
+  SecaoCtaFinal,
 }

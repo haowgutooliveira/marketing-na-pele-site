@@ -79,7 +79,7 @@ Conventional Commits é recusada.
 - [x] [CF-15] Migrar Método — idem
 - [x] [CI-09] Marcador `{{negocio.x}}` inexistente ou fora da lista permitida — Testes: erro `arquivo › components[i] › marcador {{negocio.x}} não existe`
 - [x] [CF-21] Marcador permitido renderiza o valor atual de `negocio.js` — Testes: resolvido em qualquer nível do `data`, sem alterar o JSON original
-- [ ] [CF-16] Migrar Diagnóstico — idem
+- [x] [CF-16] Migrar Diagnóstico — idem
 - [ ] [CF-17] Migrar Privacidade, Obrigado e 404 — idem (Obrigado e 404 continuam fora do sitemap/robots)
 - [ ] [CF-18] Migrar Home (hero, mural de polaroides, passos, CTAs) — idem; print antes/depois no celular e desktop
 - [ ] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
@@ -138,3 +138,10 @@ qualquer mudança de layout visível.
 - **CI-09/CF-21:** `validarPagina` resolve `{{negocio.campo}}` (espaços opcionais) em todo texto do `data`, inclusive dentro de
   listas e objetos; lista permitida em `MARCADORES_NEGOCIO` (`nome`, `instagramHandle`, `prazoRaioX`, `prazoDiagnostico`).
   Outras chaves `{{ ... }}` ficam como texto. O `seo` não passa pelos marcadores.
+- **CF-16:** Diagnóstico virou `SecaoDiagnosticoTopo` (HeroEscuro com H1 `titulo` + `destaque` amarelo, CTA, foto), `SecaoComparar`
+  (`frase` + `fraseDestaque`, `colunas: [{ rotulo, titulo, simbolo, itens, destaque? }]`), `SecaoListaSimples`, `SecaoTextoEscuro`,
+  `SecaoFaq` (`perguntas: [{ pergunta, resposta }]`) e `SecaoCtaFinal` (`destaque` e `cta.texto` opcionais). `SecaoFaq` e
+  `SecaoCtaFinal` já têm o HTML do FAQ e do CTA final da Home, para reúso na CF-18. Prazos vêm por `{{negocio.prazoRaioX}}` e
+  `{{negocio.prazoDiagnostico}}`. Armadilhas do golden: `:class` que resolve vazio grava `class=""` (usar `v-bind` de objeto);
+  comentário HTML no template aparece no HTML de dev/teste; espaço entre `<template v-if>` e `<span>` é descartado.
+  `FOTO_HERO.diagnostico`/`FOTO_FUNDO.diagnostico` em `src/data/fotos.js` ficaram sem uso (a limpar com o resto na CF-20).

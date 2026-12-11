@@ -8,6 +8,18 @@ import { abrir } from './helpers.js'
 const MIGRADAS = [
   { arquivo: 'sobre.json', rota: '/sobre', modulos: ['SecaoSobre'] },
   { arquivo: 'metodo.json', rota: '/metodo', modulos: ['SecaoMetodoTopo', 'SecaoJornada'] },
+  {
+    arquivo: 'diagnostico.json',
+    rota: '/diagnostico',
+    modulos: [
+      'SecaoDiagnosticoTopo',
+      'SecaoComparar',
+      'SecaoListaSimples',
+      'SecaoTextoEscuro',
+      'SecaoFaq',
+      'SecaoCtaFinal',
+    ],
+  },
 ]
 
 beforeEach(() => {
