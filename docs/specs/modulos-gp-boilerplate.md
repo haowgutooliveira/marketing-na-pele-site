@@ -33,7 +33,7 @@ Conventional Commits é recusada.
 | Visual dos módulos | Identidade Marketing na Pele (tokens de `main.css`, `v-reveal`). Só estrutura/comportamento vem do template |
 | Documentação | Criar Storybook (`.storybook/`, `storybook`, `build-storybook`, `ComoUsar.mdx`) **e** manter `/guia-de-componentes` |
 | Lint | Config + autofix em todo o código num **commit só de formatação** (`style:`), sem mudança de comportamento |
-| Imagens | Geradas no build (`vite-imagetools`/sharp): AVIF + WebP em 480/960/1440/1920 px, `srcset`/`sizes`, `loading="lazy"`, `width`/`height`. Hero/LCP com `loading="eager"` e `fetchpriority="high"`. Originais em `public/fotos` intactas |
+| Imagens | Geradas no build (sharp, `scripts/imagens.js` + plugin no `vite.config.js`; manifesto de dimensões versionado em `src/data/imagens.json`): AVIF + WebP em 480/960/1440/1920 px, `srcset`/`sizes`, `loading="lazy"`, `width`/`height`. Hero/LCP com `loading="eager"` e `fetchpriority="high"`. Originais em `public/fotos` intactas |
 | Licença | Código adaptado do template leva crédito MIT (`THIRD_PARTY_NOTICES.md` + comentário no topo do arquivo) |
 | Git | Nunca commitar na `main`. Pendências atuais (README, spec do redesign, H1 da Home) vão para `fix/home-h1-clientes-certos`; a feature sai dessa branch para que a Home migrada já tenha o H1 novo |
 
@@ -48,17 +48,17 @@ Conventional Commits é recusada.
 ## Tarefas (fatiadas em TDD)
 
 ### Fase 0 — Git e qualidade
-- [ ] [CH-00] Branch `fix/home-h1-clientes-certos` a partir da `main` com as 3 alterações pendentes commitadas; `feat/modulos-gp-boilerplate` sai dela — Testes: suíte atual verde nas duas branches
-- [ ] [CF-01] ESLint (flat config, plugin vue, security, no-secrets), Prettier, Stylelint, scripts `lint`, `lint:fix`, `format` — Testes: `npm run lint` sai 0 após o autofix; commit `style:` separado só com formatação; suíte atual verde sem alterar expectativas
-- [ ] [CF-02] husky + lint-staged + commitlint (Conventional Commits) — Testes: commit com mensagem `blah` é recusado; `feat: x` passa; arquivo com erro de lint bloqueia o commit
-- [ ] [CI-01] Lint não pode mudar comportamento — Testes: snapshots de HTML das 7 telas (gravados antes do autofix) continuam iguais
+- [x] [CH-00] Branch `fix/home-h1-clientes-certos` a partir da `main` com as 3 alterações pendentes commitadas; `feat/modulos-gp-boilerplate` sai dela — Testes: suíte atual verde nas duas branches
+- [x] [CF-01] ESLint (flat config, plugin vue, security, no-secrets), Prettier, Stylelint, scripts `lint`, `lint:fix`, `format` — Testes: `npm run lint` sai 0 após o autofix; commit `style:` separado só com formatação; suíte atual verde sem alterar expectativas
+- [x] [CF-02] husky + lint-staged + commitlint (Conventional Commits) — Testes: commit com mensagem `blah` é recusado; `feat: x` passa; arquivo com erro de lint bloqueia o commit
+- [x] [CI-01] Lint não pode mudar comportamento — Testes: snapshots de HTML das 7 telas (gravados antes do autofix) continuam iguais
 
 ### Fase 1 — Storybook e imagem
-- [ ] [CF-03] Bootstrap Storybook (Vue 3 + Vite) com tokens/fontes de `main.css` e `ComoUsar.mdx` — Testes: `npm run build-storybook` sai 0
-- [ ] [CF-04] Pipeline de imagem no build + `BaseImagem` — Testes: renderiza `<picture>` com `<source type="image/avif">` e `image/webp`, `srcset` com 4 larguras, `sizes` padrão, `width`/`height`, `loading="lazy"` e `decoding="async"`; prop `prioridade` gera `loading="eager"` + `fetchpriority="high"`; respeita `comBase()`
-- [ ] [CI-02] `BaseImagem` sem `alt` e sem `decorativa` — Testes: falha (erro em dev, teste vermelho); com `decorativa` sai `alt=""` e `aria-hidden` no figure quando aplicável
-- [ ] [CI-03] Foto inexistente em `public/fotos` referenciada em JSON/dados — Testes: validação acusa o caminho e o build falha
-- [ ] [CF-05] Migrar 1:1 os `<img>` atuais (hero, artigos, polaroides, Guto) para `BaseImagem` — Testes: a11y (axe) e SEO atuais verdes; nenhuma imagem sem `width`/`height`
+- [x] [CF-03] Bootstrap Storybook (Vue 3 + Vite) com tokens/fontes de `main.css` e `ComoUsar.mdx` — Testes: `npm run build-storybook` sai 0
+- [x] [CF-04] Pipeline de imagem no build + `BaseImagem` — Testes: renderiza `<picture>` com `<source type="image/avif">` e `image/webp`, `srcset` com 4 larguras, `sizes` padrão, `width`/`height`, `loading="lazy"` e `decoding="async"`; prop `prioridade` gera `loading="eager"` + `fetchpriority="high"`; respeita `comBase()`
+- [x] [CI-02] `BaseImagem` sem `alt` e sem `decorativa` — Testes: falha (erro em dev, teste vermelho); com `decorativa` sai `alt=""` e `aria-hidden` no figure quando aplicável
+- [x] [CI-03] Foto inexistente em `public/fotos` referenciada em JSON/dados — Testes: validação acusa o caminho e o build falha
+- [x] [CF-05] Migrar 1:1 os `<img>` atuais (hero, artigos, polaroides, Guto) para `BaseImagem` — Testes: a11y (axe) e SEO atuais verdes; nenhuma imagem sem `width`/`height`
 
 ### Fase 2 — Módulos do template, na identidade da marca
 - [ ] [CF-06] `ModuloStage` (imagem cheia + título + linha de apoio + CTA opcional, H1 só se `nivel=1`) — Testes: heading no nível certo, imagem com prioridade, CTA usa `CtaButton` com `posicao`
@@ -74,7 +74,7 @@ Conventional Commits é recusada.
 - [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
 - [ ] [CI-07] `components` vazio ou `seo` ausente — Testes: erro
 - [ ] [CF-12] Plugin Vite valida todos os `src/content/paginas/*.json` no início do dev/build — Testes: build falha com JSON inválido de fixture; passa com os reais
-- [ ] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
+- [x] [CF-13] Gravar snapshots de HTML das 7 telas **antes** de migrar (golden) — Testes: snapshots criados no estado atual
 - [ ] [CF-14] Migrar Sobre — Testes: snapshot igual; testes de páginas/a11y/SEO/tracking sem alterar expectativas
 - [ ] [CF-15] Migrar Método — idem
 - [ ] [CF-16] Migrar Diagnóstico — idem
@@ -89,3 +89,13 @@ Conventional Commits é recusada.
 ## Fora do escopo
 Migração para Nuxt, i18n, Pinia, nuxt-booster em si, módulos de vídeo, blog/artigos/pilares/Raio-X em JSON,
 qualquer mudança de layout visível.
+
+## Notas de implementação
+- **Prettier:** `htmlWhitespaceSensitivity: strict` (o modo padrão mudava espaço em branco do HTML renderizado) e `main.css` fora do Prettier (estilo compacto de uma regra por linha, testes leem o CSS). Stylelint sem as regras puramente estéticas.
+- **Golden:** atualizado uma única vez, de propósito, no CF-05 (`<img>` → `<picture>` com `<source>` AVIF/WebP). A partir daqui a migração para JSON não pode mudar o snapshot.
+- **Achado pré-existente, fora do escopo:** o JSON-LD da Home diz "estúdios de tatuagem de tatuagem" (`src/lib/seo.js`).
+
+## Decisão pendente (antes da Fase 2)
+As telas têm markup próprio (estilo inline no lead do Sobre, classes `lead`/`lista-simples`, `v-reveal` em cada bloco,
+valores de `negocio.js` no meio do texto, `RouterLink`). Markdown puro não reproduz esse HTML, então
+"texto rico em markdown" e "HTML idêntico" não cabem juntos nas telas atuais. Ver resposta do Guto na sessão seguinte.
