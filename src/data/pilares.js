@@ -17,3 +17,11 @@ export function relacionados(artigos, atual, n = 3) {
   const outros = artigos.filter((a) => a.slug !== atual.slug && a.pilar !== atual.pilar).sort(maisNovoPrimeiro)
   return [...mesmo, ...outros].slice(0, n)
 }
+
+// Texto do CTA do meio do artigo, por pilar (a promessa do botão é a do artigo).
+export const CTA_POR_PILAR = {
+  agenda: 'Ver o que o meu perfil comunica',
+  'cliente-certo-e-preco': 'Descobrir quem o meu perfil atrai',
+  'instagram-que-converte': 'Ver o meu Instagram com olhos de cliente',
+  'autoridade-e-posicionamento': 'Comparar o meu perfil com os de referência',
+}

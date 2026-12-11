@@ -25,6 +25,17 @@ function separar(raw) {
   return { meta, corpo: m[2] }
 }
 
+// No FAQ, cada h3 + parágrafos vira um <details> (resposta recolhível, legível sem JS).
+function faqComoDetails(html) {
+  const ini = html.search(/<h2[^>]*>[^<]*perguntas frequentes/i)
+  if (ini < 0) return html
+  const resto = html.slice(ini)
+  const fim = resto.slice(5).search(/<h2[ >]/)
+  const bloco = fim < 0 ? resto : resto.slice(0, fim + 5)
+  const novo = bloco.replace(/<h3[^>]*>(.*?)<\/h3>\s*((?:<p>[\s\S]*?<\/p>\s*)+)/g, '<details class="faq"><summary>$1</summary><div class="faq__corpo">$2</div></details>\n')
+  return html.slice(0, ini) + novo + resto.slice(bloco.length)
+}
+
 export function lerArtigo(raw) {
   const { meta, corpo } = separar(raw)
   const tokens = md.parse(corpo, {})
@@ -49,5 +60,5 @@ export function lerArtigo(raw) {
     }
   }
   const palavras = corpo.replace(/[#|>*`_-]/g, ' ').split(/\s+/).filter(Boolean).length
-  return { meta, html: md.render(corpo), toc, faq, minutos: Math.max(1, Math.ceil(palavras / 200)) }
+  return { meta, html: faqComoDetails(md.render(corpo)), toc, faq, minutos: Math.max(1, Math.ceil(palavras / 200)) }
 }

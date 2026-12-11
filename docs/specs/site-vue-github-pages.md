@@ -41,12 +41,12 @@ Kit base (cada um com teste)
 
 Telas
 - [x] [CF-08] `RaioXForm` (erro por campo, `aria-describedby`, sucesso com 3 passos, copiar mensagem) — Testes: fluxo completo gera a URL esperada; foco no primeiro campo com erro
-- [ ] [CF-09] Landing `/raio-x` — Testes: um só H1; link de pular conteúdo; cabeçalho reduzido
-- [ ] [CF-10] `/obrigado` com passos e "Copiar mensagem"
-- [ ] [CF-11] Home, Diagnóstico, Método, Sobre, Privacidade, guia de componentes
-- [ ] [CF-12] Blog: hub com filtro por pilar, página de pilar, artigo (breadcrumb, "Em 30 segundos", índice, CTA meio e fim, FAQ, autor, relacionados) e os 7 posts — Testes: 7 posts listados; CTA no meio e no fim; nenhum link `#` morto
-- [ ] [CF-13] SEO: head por rota, JSON-LD (Article, BreadcrumbList, FAQPage, Organization), sitemap, robots, canonical absoluto
-- [ ] [CF-14] Auditoria de acessibilidade (axe) e peso da landing
+- [x] [CF-09] Landing `/raio-x` — Testes: um só H1; link de pular conteúdo; cabeçalho reduzido
+- [x] [CF-10] `/obrigado` com passos e "Copiar mensagem"
+- [x] [CF-11] Home, Diagnóstico, Método, Sobre, Privacidade, guia de componentes
+- [x] [CF-12] Blog: hub com filtro por pilar, página de pilar, artigo (breadcrumb, "Em 30 segundos", índice, CTA meio e fim, FAQ, autor, relacionados) e os 7 posts — Testes: 7 posts listados; CTA no meio e no fim; nenhum link `#` morto
+- [x] [CF-13] SEO: head por rota, JSON-LD (Article, BreadcrumbList, FAQPage, Organization), sitemap, robots, canonical absoluto
+- [x] [CF-14] Auditoria de acessibilidade (axe) e peso da landing
 
 Caminhos infelizes
 - [x] [CI-01] Campo vazio ou inválido: erro na linha do campo, foco nele, mensagem diz como corrigir
@@ -55,11 +55,11 @@ Caminhos infelizes
 - [x] [CI-04] Sem consentimento LGPD marcado: bloqueia e explica
 - [x] [CI-05] Sem número de WhatsApp configurado: mostra "Copiar mensagem" e direct do @mktnapele
 - [x] [CI-06] Clipboard indisponível: seleciona o texto para copiar manualmente
-- [ ] [CI-07] Slug de blog inexistente: 404 com links úteis
-- [ ] [CI-08] Pilar sem artigo: sem rota, sem menu, sem sitemap
+- [x] [CI-07] Slug de blog inexistente: 404 com links úteis
+- [x] [CI-08] Pilar sem artigo: sem rota, sem menu, sem sitemap
 - [x] [CI-09] Consentimento recusado ou ausente: nenhum script de terceiros carrega
 - [x] [CI-10] Sem IDs de rastreio: eventos vão ao dataLayer e nada externo carrega
-- [ ] [CI-11] Sem cases, depoimentos ou foto do Guto: blocos não renderizam (sem espaço vazio)
+- [x] [CI-11] Sem cases, depoimentos ou foto do Guto: blocos não renderizam (sem espaço vazio)
 - [x] [CI-12] Envio duplo rápido do formulário: gera uma só mensagem
 
 ## Critérios de aceite

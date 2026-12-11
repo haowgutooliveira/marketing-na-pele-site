@@ -51,6 +51,11 @@ describe('lerArtigo (CF-05)', () => {
       { pergunta: 'Quanto tempo leva?', resposta: 'Depende do ponto de partida.' },
     ])
   })
+  it('o FAQ vira <details> com a pergunta no <summary>', () => {
+    expect(a.html).toContain('<details class="faq"><summary>O que é agenda por sistema?</summary>')
+    expect(a.html.match(/<details class="faq">/g)).toHaveLength(2)
+    expect(a.html).not.toContain('<h3 id="o-que-e-agenda-por-sistema">')
+  })
   it('calcula o tempo de leitura em minutos (mínimo 1)', () => {
     expect(a.minutos).toBeGreaterThanOrEqual(1)
   })
