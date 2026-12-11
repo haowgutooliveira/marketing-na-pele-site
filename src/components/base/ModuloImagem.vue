@@ -4,10 +4,11 @@
 import { computed } from 'vue'
 import BaseImagem from './BaseImagem.vue'
 import { vReveal } from '../../lib/reveal.js'
+import { imagemValida } from '../../lib/modulos.js'
 
 const props = defineProps({
   // { src, alt } ou { src, decorativa: true }
-  imagem: { type: Object, required: true },
+  imagem: { type: Object, required: true, validator: imagemValida },
   legenda: { type: String, default: '' },
 })
 const temLegenda = computed(() => props.legenda.trim().length > 0)

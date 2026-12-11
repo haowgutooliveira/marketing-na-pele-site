@@ -65,7 +65,7 @@ Conventional Commits é recusada.
 - [x] [CF-07] `ModuloTextoCompleto` (título + markdown) — Testes: markdown vira HTML; `<script>`/HTML cru é escapado; links externos ganham `rel="noopener"`
 - [x] [CF-08] `ModuloTextoImagem` (texto + imagem, lado `esquerda|direita`) — Testes: ordem visual muda, ordem do DOM (texto primeiro) não muda
 - [x] [CF-09] `ModuloImagem` (figura única + legenda opcional) — Testes: `figcaption` só com legenda
-- [ ] [CI-04] Props inválidas nos módulos (`lado` fora do enum, título vazio) — Testes: validator da prop recusa e o módulo não renderiza heading vazio
+- [x] [CI-04] Props inválidas nos módulos (`lado` fora do enum, título vazio) — Testes: validator da prop recusa e o módulo não renderiza heading vazio
 
 ### Fase 3 — Páginas por JSON
 - [ ] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
@@ -104,3 +104,5 @@ qualquer mudança de layout visível.
   (`ModuloStage`, `ModuloTextoCompleto`, `ModuloTextoImagem`, `ModuloImagem`), para páginas novas.
 - Testes novos desta decisão: marcador `{{negocio.x}}` inexistente quebra a validação (CI-09); marcador válido
   renderiza o valor atual de `negocio.js` (CF-21).
+- **CI-04:** validators compartilhados em `src/lib/modulos.js` (`textoPreenchido`, `imagemValida`). Título vazio
+  passando mesmo assim (produção não bloqueia por validator) omite o heading e o `aria-labelledby`, mas mantém o conteúdo.

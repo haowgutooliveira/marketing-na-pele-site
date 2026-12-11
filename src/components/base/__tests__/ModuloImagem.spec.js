@@ -35,3 +35,12 @@ describe('ModuloImagem (CF-09)', () => {
     expect(montar().find('source').attributes('sizes')).toBe('(min-width: 1240px) 1240px, 100vw')
   })
 })
+
+describe('ModuloImagem — props inválidas (CI-04)', () => {
+  it('imagem sem src, ou sem alt e sem decorativa, é recusada', () => {
+    const v = ModuloImagem.props.imagem.validator
+    expect(v({})).toBe(false)
+    expect(v({ src: '/fotos/06.jpg', alt: '' })).toBe(false)
+    expect(v({ src: '/fotos/06.jpg', alt: 'x' })).toBe(true)
+  })
+})

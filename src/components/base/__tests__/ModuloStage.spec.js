@@ -65,3 +65,34 @@ describe('ModuloStage (CF-06)', () => {
     expect(ModuloStage.props.nivel.validator(1)).toBe(true)
   })
 })
+
+// Monta com props inválidas sem poluir a saída com o aviso do Vue (o aviso é o comportamento esperado).
+const silenciar = (fn) => {
+  const original = console.warn
+  console.warn = () => {}
+  try {
+    return fn()
+  } finally {
+    console.warn = original
+  }
+}
+
+describe('ModuloStage — props inválidas (CI-04)', () => {
+  it('titulo vazio ou só espaços é recusado pelo validator', () => {
+    expect(ModuloStage.props.titulo.validator('')).toBe(false)
+    expect(ModuloStage.props.titulo.validator('   ')).toBe(false)
+    expect(ModuloStage.props.titulo.validator('Ok')).toBe(true)
+  })
+  it('imagem sem src, ou sem alt e sem decorativa, é recusada', () => {
+    const v = ModuloStage.props.imagem.validator
+    expect(v({ alt: 'x' })).toBe(false)
+    expect(v({ src: '/fotos/06.jpg' })).toBe(false)
+    expect(v({ src: '/fotos/06.jpg', alt: 'x' })).toBe(true)
+    expect(v({ src: '/fotos/06.jpg', decorativa: true })).toBe(true)
+  })
+  it('com titulo vazio não renderiza heading vazio nem aria-labelledby órfão', () => {
+    const w = silenciar(() => montar({ titulo: '  ' }))
+    expect(w.find('h1, h2').exists()).toBe(false)
+    expect(w.attributes('aria-labelledby')).toBeUndefined()
+  })
+})

@@ -58,3 +58,27 @@ describe('ModuloTextoCompleto (CF-07)', () => {
     expect(montar({ fundo: 'claro' }).classes()).toContain('secao--claro')
   })
 })
+
+// Monta com props inválidas sem poluir a saída com o aviso do Vue (o aviso é o comportamento esperado).
+const silenciar = (fn) => {
+  const original = console.warn
+  console.warn = () => {}
+  try {
+    return fn()
+  } finally {
+    console.warn = original
+  }
+}
+
+describe('ModuloTextoCompleto — props inválidas (CI-04)', () => {
+  it('titulo vazio é recusado e fundo fora do enum também', () => {
+    expect(ModuloTextoCompleto.props.titulo.validator(' ')).toBe(false)
+    expect(ModuloTextoCompleto.props.fundo.validator('escuro')).toBe(false)
+    expect(ModuloTextoCompleto.props.fundo.validator('claro')).toBe(true)
+  })
+  it('com titulo vazio não renderiza heading vazio nem aria-labelledby órfão', () => {
+    const w = silenciar(() => montar({ titulo: '' }))
+    expect(w.find('h2').exists()).toBe(false)
+    expect(w.attributes('aria-labelledby')).toBeUndefined()
+  })
+})

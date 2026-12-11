@@ -46,3 +46,30 @@ describe('ModuloTextoImagem (CF-08)', () => {
     expect(css).toMatch(/\.modulo-texto-imagem--esquerda \.modulo-texto-imagem__foto \{[^}]*order: -1/)
   })
 })
+
+// Monta com props inválidas sem poluir a saída com o aviso do Vue (o aviso é o comportamento esperado).
+const silenciar = (fn) => {
+  const original = console.warn
+  console.warn = () => {}
+  try {
+    return fn()
+  } finally {
+    console.warn = original
+  }
+}
+
+describe('ModuloTextoImagem — props inválidas (CI-04)', () => {
+  it('lado fora do enum é recusado', () => {
+    expect(ModuloTextoImagem.props.lado.validator('centro')).toBe(false)
+    expect(ModuloTextoImagem.props.lado.validator('esquerda')).toBe(true)
+  })
+  it('titulo vazio e imagem sem alt/decorativa são recusados', () => {
+    expect(ModuloTextoImagem.props.titulo.validator('')).toBe(false)
+    expect(ModuloTextoImagem.props.imagem.validator({ src: '/fotos/06.jpg' })).toBe(false)
+  })
+  it('com titulo vazio não renderiza heading vazio nem aria-labelledby órfão', () => {
+    const w = silenciar(() => montar({ titulo: ' ' }))
+    expect(w.find('h2').exists()).toBe(false)
+    expect(w.attributes('aria-labelledby')).toBeUndefined()
+  })
+})
