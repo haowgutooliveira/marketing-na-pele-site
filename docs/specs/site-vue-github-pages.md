@@ -29,12 +29,12 @@ Infra
 - [x] [IN-02] Workflow de deploy no GitHub Pages — Testes: build de CI verde
 
 Lógica pura
-- [ ] [CF-01] `negocio.js`: WhatsApp, @, prazo do Raio-X, pilares — Testes: valores oficiais e fallback sem número
-- [ ] [CF-02] `whatsapp.js`: monta a mensagem do Raio-X e a URL `wa.me` — Testes: todos os campos, acentos e `?` codificados, origem do artigo (`?de=`)
-- [ ] [CF-03] `raioxForm.js`: validação por campo, normaliza @, telefone com DDD — Testes: `seu.perfil` vira `@seu.perfil`; telefone de 10 ou 11 dígitos; erro identifica o campo
-- [ ] [CF-04] `tracking.js`: dataLayer + consentimento + carga de GA4/Pixel — Testes: evento entra no dataLayer; scripts só com ID e consentimento
-- [ ] [CF-05] Parser de blog (frontmatter + markdown) — Testes: metadados, tabela, ids de seção, tempo de leitura, FAQ extraído para JSON-LD
-- [ ] [CF-06] `pilares.js` e relacionados — Testes: 3 relacionados do mesmo pilar, sem repetir o próprio; pilar vazio não aparece
+- [x] [CF-01] `negocio.js`: WhatsApp, @, prazo do Raio-X, pilares — Testes: valores oficiais e fallback sem número
+- [x] [CF-02] `whatsapp.js`: monta a mensagem do Raio-X e a URL `wa.me` — Testes: todos os campos, acentos e `?` codificados, origem do artigo (`?de=`)
+- [x] [CF-03] `raioxForm.js`: validação por campo, normaliza @, telefone com DDD — Testes: `seu.perfil` vira `@seu.perfil`; telefone de 10 ou 11 dígitos; erro identifica o campo
+- [x] [CF-04] `tracking.js`: dataLayer + consentimento + carga de GA4/Pixel — Testes: evento entra no dataLayer; scripts só com ID e consentimento
+- [x] [CF-05] Parser de blog (frontmatter + markdown) — Testes: metadados, tabela, ids de seção, tempo de leitura, FAQ extraído para JSON-LD
+- [x] [CF-06] `pilares.js` e relacionados — Testes: 3 relacionados do mesmo pilar, sem repetir o próprio; pilar vazio não aparece
 
 Kit base (cada um com teste)
 - [ ] [CF-07] `BaseButton`, `CtaButton` (texto por contexto), `SkipLink`, `BaseDetails` (FAQ), `BaseAlert` (`role=status`), `ConsentBanner`, `ArticleCard`, `AuthorBox`, `Breadcrumb`, `TocSticky` (seção ativa)
