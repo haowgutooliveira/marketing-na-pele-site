@@ -17,14 +17,18 @@ const pilares = pilaresComArtigos(artigos)
       <nav aria-label="Temas do blog">
         <h2>Blog</h2>
         <ul>
-          <li v-for="p in pilares" :key="p.slug"><RouterLink :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink></li>
+          <li v-for="p in pilares" :key="p.slug"
+            ><RouterLink :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink></li
+          >
         </ul>
       </nav>
       <nav aria-label="Rodapé">
         <h2>Site</h2>
         <ul>
           <li><RouterLink to="/raio-x">Raio-X gratuito</RouterLink></li>
-          <li><a :href="negocio.instagram" rel="noopener">{{ negocio.instagramHandle }} no Instagram</a></li>
+          <li
+            ><a :href="negocio.instagram" rel="noopener">{{ negocio.instagramHandle }} no Instagram</a></li
+          >
           <li><RouterLink to="/privacidade">Privacidade</RouterLink></li>
         </ul>
       </nav>

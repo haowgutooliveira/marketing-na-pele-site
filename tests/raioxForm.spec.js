@@ -1,11 +1,33 @@
 import { describe, it, expect } from 'vitest'
-import { normalizarInsta, normalizarTelefone, validar, adicionarReferencia, MIN_REFERENCIAS, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../src/lib/raioxForm.js'
+import {
+  normalizarInsta,
+  normalizarTelefone,
+  validar,
+  adicionarReferencia,
+  MIN_REFERENCIAS,
+  MAX_REFERENCIAS,
+  TIPOS,
+  DORES,
+  FATURAMENTOS,
+} from '../src/lib/raioxForm.js'
 
-const ok = { nome: 'Ana Souza', insta: '@ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], telefone: '(11) 99999-8888', referencias: ['@ref.um', '@ref.dois', '@ref.tres'], faturamento: 'De R$ 3.001 a R$ 6.000', consentimento: true }
+const ok = {
+  nome: 'Ana Souza',
+  insta: '@ana.tattoo',
+  tipo: TIPOS[0],
+  estilo: 'fineline',
+  cidade: 'São Paulo/SP',
+  dor: DORES[0],
+  telefone: '(11) 99999-8888',
+  referencias: ['@ref.um', '@ref.dois', '@ref.tres'],
+  faturamento: 'De R$ 3.001 a R$ 6.000',
+  consentimento: true,
+}
 
 describe('normalizarInsta (CF-03, CI-02)', () => {
   it('acrescenta a arroba quando falta', () => expect(normalizarInsta('seu.perfil')).toBe('@seu.perfil'))
-  it('mantém quem já tem arroba e tira espaços das pontas', () => expect(normalizarInsta('  @ana_tattoo ')).toBe('@ana_tattoo'))
+  it('mantém quem já tem arroba e tira espaços das pontas', () =>
+    expect(normalizarInsta('  @ana_tattoo ')).toBe('@ana_tattoo'))
   it('extrai o usuário de um link do Instagram', () => {
     expect(normalizarInsta('https://www.instagram.com/ana.tattoo/')).toBe('@ana.tattoo')
     expect(normalizarInsta('instagram.com/ana.tattoo?igsh=abc')).toBe('@ana.tattoo')
@@ -92,14 +114,22 @@ describe('perfis de referência (3 a 8)', () => {
     expect(r.erros.referencias).toMatch(/3/)
   })
   it('validar rejeita mais de 8 e devolve as referências normalizadas', () => {
-    expect(validar({ ...ok, referencias: Array.from({ length: 9 }, (_, i) => `@p${i}`) }).erros.referencias).toMatch(/8/)
+    expect(validar({ ...ok, referencias: Array.from({ length: 9 }, (_, i) => `@p${i}`) }).erros.referencias).toMatch(
+      /8/,
+    )
     expect(validar({ ...ok, referencias: ['a', 'b', 'c'] }).dados.referencias).toEqual(['@a', '@b', '@c'])
   })
 })
 
 describe('faixa de faturamento mensal (CF-16, CI-13)', () => {
   it('são 5 faixas contínuas, na ordem', () => {
-    expect(FATURAMENTOS).toEqual(['Até R$ 3.000', 'De R$ 3.001 a R$ 6.000', 'De R$ 6.001 a R$ 10.000', 'De R$ 10.001 a R$ 15.000', 'Acima de R$ 15.000'])
+    expect(FATURAMENTOS).toEqual([
+      'Até R$ 3.000',
+      'De R$ 3.001 a R$ 6.000',
+      'De R$ 6.001 a R$ 10.000',
+      'De R$ 10.001 a R$ 15.000',
+      'Acima de R$ 15.000',
+    ])
   })
   it('cada faixa da lista é aceita', () => {
     for (const f of FATURAMENTOS) expect(validar({ ...ok, faturamento: f }).ok).toBe(true)

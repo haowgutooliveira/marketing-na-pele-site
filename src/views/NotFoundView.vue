@@ -1,6 +1,11 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
-useSeo({ titulo: 'Página não encontrada | Marketing na Pele', descricao: 'A página que você procura não existe.', caminho: '/404', noindex: true })
+useSeo({
+  titulo: 'Página não encontrada | Marketing na Pele',
+  descricao: 'A página que você procura não existe.',
+  caminho: '/404',
+  noindex: true,
+})
 </script>
 
 <template>

@@ -10,7 +10,11 @@ export const routes = [
   { path: '/blog/pilar/:pilar', component: () => import('../views/PilarView.vue') },
   { path: '/blog/:slug', component: () => import('../views/ArtigoView.vue') },
   { path: '/privacidade', component: () => import('../views/PrivacidadeView.vue') },
-  { path: '/guia-de-componentes', component: () => import('../views/GuiaComponentesView.vue'), meta: { noindex: true } },
+  {
+    path: '/guia-de-componentes',
+    component: () => import('../views/GuiaComponentesView.vue'),
+    meta: { noindex: true },
+  },
   { path: '/404', component: () => import('../views/NotFoundView.vue'), meta: { noindex: true } },
   { path: '/:pathMatch(.*)*', component: () => import('../views/NotFoundView.vue'), meta: { noindex: true } },
 ]

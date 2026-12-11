@@ -2,7 +2,10 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { track, lerConsentimento, salvarConsentimento, carregarTerceiros } from '../src/lib/tracking.js'
 
 let win, doc
-beforeEach(() => { win = {}; doc = document.implementation.createHTMLDocument('t') })
+beforeEach(() => {
+  win = {}
+  doc = document.implementation.createHTMLDocument('t')
+})
 
 describe('tracking (CF-04, CI-09, CI-10)', () => {
   it('track coloca o evento no dataLayer', () => {

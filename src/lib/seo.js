@@ -30,12 +30,21 @@ export const schemaFaq = (faq = []) =>
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.pergunta,
+          acceptedAnswer: { '@type': 'Answer', text: f.resposta },
+        })),
       }
     : null
 
 export const schemaBreadcrumb = (itens, cfg) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: itens.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.texto, item: montarUrl(cfg, it.caminho) })),
+  itemListElement: itens.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.texto,
+    item: montarUrl(cfg, it.caminho),
+  })),
 })

@@ -15,8 +15,13 @@ const regra = (sel, fonte = css) => {
 const bloco = (cabecalho) => {
   const ini = css.indexOf(cabecalho)
   if (ini < 0) return ''
-  let i = css.indexOf('{', ini); let n = 1; const de = i + 1
-  while (n && ++i < css.length) { if (css[i] === '{') n++; else if (css[i] === '}') n--; }
+  let i = css.indexOf('{', ini)
+  let n = 1
+  const de = i + 1
+  while (n && ++i < css.length) {
+    if (css[i] === '{') n++
+    else if (css[i] === '}') n--
+  }
   return css.slice(de, i)
 }
 const tamanho = (corpo) => {
@@ -106,7 +111,9 @@ describe('CI-02 hero sem lateral', () => {
     expect(w.find('.hero-escuro__lateral img').exists()).toBe(true)
   })
   it('o hero de artigo continua em 1 coluna no mobile', () => {
-    expect(regra('.artigo-hero .hero-escuro__in', bloco('@media (max-width: 899px)')) ?? '').toMatch(/grid-template-columns:\s*1fr/)
+    expect(regra('.artigo-hero .hero-escuro__in', bloco('@media (max-width: 899px)')) ?? '').toMatch(
+      /grid-template-columns:\s*1fr/,
+    )
   })
 })
 

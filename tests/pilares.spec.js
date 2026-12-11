@@ -12,7 +12,8 @@ const arts = [
 describe('pilares (CF-06, CI-08)', () => {
   it('são 6, cada um com slug, nome e descrição', () => {
     expect(PILARES).toHaveLength(6)
-    for (const p of PILARES) expect(p).toMatchObject({ slug: expect.any(String), nome: expect.any(String), descricao: expect.any(String) })
+    for (const p of PILARES)
+      expect(p).toMatchObject({ slug: expect.any(String), nome: expect.any(String), descricao: expect.any(String) })
   })
   it('só mostra pilares que têm artigo', () => {
     expect(pilaresComArtigos(arts).map((p) => p.slug)).toEqual(['agenda', 'cliente-certo-e-preco'])

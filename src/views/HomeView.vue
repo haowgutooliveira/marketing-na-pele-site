@@ -18,24 +18,41 @@ import { schemaOrganizacao } from '../lib/seo.js'
 
 useSeo({
   titulo: 'Marketing na Pele | Marketing Para tatuadores, body piercers e estúdios de tatuagem',
-  descricao: 'Agenda cheia e previsível com o cliente certo. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.',
+  descricao:
+    'Agenda cheia e previsível com o cliente certo. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.',
   caminho: '/',
   jsonld: [schemaOrganizacao(cfgSeo)],
 })
 const destaques = artigos.slice(0, 3)
 const fotos = [FOTO_HERO.estilo, FOTO_HERO.trabalho, FOTO_HERO.cliente]
 const passos = [
-  { titulo: 'Auditamos o seu mercado', texto: 'Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.' },
-  { titulo: 'Descobrimos o que já engajou', texto: 'O que esse público curtiu, comentou e salvou, comprovado com dados.' },
-  { titulo: 'Desenhamos a jornada', texto: 'Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.' },
+  {
+    titulo: 'Auditamos o seu mercado',
+    texto: 'Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.',
+  },
+  {
+    titulo: 'Descobrimos o que já engajou',
+    texto: 'O que esse público curtiu, comentou e salvou, comprovado com dados.',
+  },
+  {
+    titulo: 'Desenhamos a jornada',
+    texto: 'Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.',
+  },
 ]
 </script>
 
 <template>
   <HeroEscuro palavra="NA PELE">
-    <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro">Para tatuadores, body piercers e estúdios de tatuagem</span>
-    <h1 v-reveal>Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<TracoMarca /></span></h1>
-    <p v-reveal class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
+    <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro"
+      >Para tatuadores, body piercers e estúdios de tatuagem</span
+    >
+    <h1 v-reveal
+      >Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<TracoMarca /></span
+    ></h1>
+    <p v-reveal class="lead"
+      >A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse
+      público já provou que engaja. Sem palpite.</p
+    >
     <div v-reveal class="acoes">
       <CtaButton posicao="hero" />
       <BaseButton to="/metodo" variante="secundario">Ver como funciona</BaseButton>
@@ -55,11 +72,20 @@ const passos = [
 
   <section class="secao secao--claro">
     <div class="container grid-2">
-      <FotoArtigo v-reveal :src="FOTO_HERO.passos.src" :alt="FOTO_HERO.passos.alt" proporcao="4/5" :largura="800" :altura="1000" />
+      <FotoArtigo
+        v-reveal
+        :src="FOTO_HERO.passos.src"
+        :alt="FOTO_HERO.passos.alt"
+        proporcao="4/5"
+        :largura="800"
+        :altura="1000"
+      />
       <div>
         <h2 v-reveal>O método Agenda por Evidência, em 3 passos</h2>
         <PassosNumerados v-reveal :itens="passos" />
-        <p v-reveal style="margin-top: 36px"><BaseButton to="/metodo" variante="secundario">Entender o método</BaseButton></p>
+        <p v-reveal style="margin-top: 36px"
+          ><BaseButton to="/metodo" variante="secundario">Entender o método</BaseButton></p
+        >
       </div>
     </div>
   </section>
@@ -78,11 +104,30 @@ const passos = [
     <div class="container faq-grid">
       <h2 v-reveal>Perguntas frequentes</h2>
       <div v-reveal>
-        <BaseDetails titulo="É realmente grátis?"><p>Sim. O Raio-X não tem custo. Depois dele, se fizer sentido, apresentamos o Diagnóstico de Território, que é um serviço pago e aprofundado. Não há obrigação.</p></BaseDetails>
-        <BaseDetails titulo="Precisam da minha senha?"><p>Não. Analisamos só o que é público no seu perfil.</p></BaseDetails>
-        <BaseDetails titulo="Vocês vão me vender alguma coisa?"><p>Ao final da conversa sobre o Raio-X, explicamos como seria trabalhar juntos. Se não fizer sentido, você fica com o relatório.</p></BaseDetails>
-        <BaseDetails titulo="Vocês prometem agenda cheia?"><p>Não. Não prometemos resultado antes de analisar o seu caso. O Raio-X mostra onde está o problema, com dados, para você decidir com clareza.</p></BaseDetails>
-        <BaseDetails titulo="Funciona para body piercer e estúdio?"><p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p></BaseDetails>
+        <BaseDetails titulo="É realmente grátis?"
+          ><p
+            >Sim. O Raio-X não tem custo. Depois dele, se fizer sentido, apresentamos o Diagnóstico de Território, que é
+            um serviço pago e aprofundado. Não há obrigação.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Precisam da minha senha?"
+          ><p>Não. Analisamos só o que é público no seu perfil.</p></BaseDetails
+        >
+        <BaseDetails titulo="Vocês vão me vender alguma coisa?"
+          ><p
+            >Ao final da conversa sobre o Raio-X, explicamos como seria trabalhar juntos. Se não fizer sentido, você
+            fica com o relatório.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Vocês prometem agenda cheia?"
+          ><p
+            >Não. Não prometemos resultado antes de analisar o seu caso. O Raio-X mostra onde está o problema, com
+            dados, para você decidir com clareza.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Funciona para body piercer e estúdio?"
+          ><p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p></BaseDetails
+        >
       </div>
     </div>
   </section>

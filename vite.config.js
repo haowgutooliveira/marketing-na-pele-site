@@ -9,7 +9,17 @@ const dirBlog = resolve('src/content/blog')
 const arquivos = readdirSync(dirBlog).filter((f) => f.endsWith('.md'))
 const slugs = arquivos.map((f) => f.replace(/\.md$/, ''))
 // só pilares com artigo publicado viram rota (e entram no sitemap)
-const pilares = [...new Set(arquivos.map((f) => readFileSync(resolve(dirBlog, f), 'utf-8').match(/^pilar:\s*(.+)$/m)?.[1].trim()).filter(Boolean))]
+const pilares = [
+  ...new Set(
+    arquivos
+      .map((f) =>
+        readFileSync(resolve(dirBlog, f), 'utf-8')
+          .match(/^pilar:\s*(.+)$/m)?.[1]
+          .trim(),
+      )
+      .filter(Boolean),
+  ),
+]
 const fora = ['/obrigado', '/guia-de-componentes', '/404']
 
 export default defineConfig(({ command }) => ({
@@ -22,17 +32,35 @@ export default defineConfig(({ command }) => ({
     formatting: 'minify',
     includedRoutes(paths) {
       const fixas = paths.filter((p) => !p.includes(':') && !p.includes('*'))
-      return [...new Set([...fixas, '/404', ...slugs.map((x) => `/blog/${x}`), ...pilares.map((x) => `/blog/pilar/${x}`)])]
+      return [
+        ...new Set([...fixas, '/404', ...slugs.map((x) => `/blog/${x}`), ...pilares.map((x) => `/blog/pilar/${x}`)]),
+      ]
     },
     onFinished() {
       // GitHub Pages serve /404.html para qualquer rota desconhecida
       const from = resolve('dist/404/index.html')
       if (existsSync(from)) copyFileSync(from, resolve('dist/404.html'))
       const b = base.replace(/\/$/, '')
-      const rotas = ['/', '/raio-x', '/diagnostico', '/metodo', '/sobre', '/blog', '/privacidade', ...pilares.map((x) => `/blog/pilar/${x}`), ...slugs.map((x) => `/blog/${x}`)]
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rotas.filter((r) => !fora.includes(r)).map((r) => `  <url><loc>${site}${b}${r === '/' ? '/' : `${r}/`}</loc></url>`).join('\n')}\n</urlset>\n`
+      const rotas = [
+        '/',
+        '/raio-x',
+        '/diagnostico',
+        '/metodo',
+        '/sobre',
+        '/blog',
+        '/privacidade',
+        ...pilares.map((x) => `/blog/pilar/${x}`),
+        ...slugs.map((x) => `/blog/${x}`),
+      ]
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rotas
+        .filter((r) => !fora.includes(r))
+        .map((r) => `  <url><loc>${site}${b}${r === '/' ? '/' : `${r}/`}</loc></url>`)
+        .join('\n')}\n</urlset>\n`
       writeFileSync(resolve('dist/sitemap.xml'), xml)
-      writeFileSync(resolve('dist/robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${b}/obrigado\nDisallow: ${b}/guia-de-componentes\n\nSitemap: ${site}${b}/sitemap.xml\n`)
+      writeFileSync(
+        resolve('dist/robots.txt'),
+        `User-agent: *\nAllow: /\nDisallow: ${b}/obrigado\nDisallow: ${b}/guia-de-componentes\n\nSitemap: ${site}${b}/sitemap.xml\n`,
+      )
     },
   },
   test: {

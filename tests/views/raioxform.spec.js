@@ -4,7 +4,12 @@ import RaioXForm from '../../src/components/RaioXForm.vue'
 import { TIPOS, DORES, FATURAMENTOS } from '../../src/lib/raioxForm.js'
 
 const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
-const montar = (props = {}) => mount(RaioXForm, { props: { numero: '5511999999999', ...props }, global: { stubs: { RouterLink } }, attachTo: document.body })
+const montar = (props = {}) =>
+  mount(RaioXForm, {
+    props: { numero: '5511999999999', ...props },
+    global: { stubs: { RouterLink } },
+    attachTo: document.body,
+  })
 
 async function addRef(w, valor, tecla = 'Enter') {
   const i = w.find('#rx-referencias')
@@ -16,12 +21,25 @@ async function preencher(w, extra = {}) {
   const { refs = ['ref.um', 'ref.dois', 'ref.tres'], ...resto } = extra
   for (const r of refs) await addRef(w, r)
   extra = resto
-  const v = { nome: 'Ana Souza', insta: 'ana.tattoo', tipo: TIPOS[0], estilo: 'fineline', cidade: 'São Paulo/SP', dor: DORES[0], faturamento: FATURAMENTOS[1], telefone: '(11) 99999-8888', ...extra }
+  const v = {
+    nome: 'Ana Souza',
+    insta: 'ana.tattoo',
+    tipo: TIPOS[0],
+    estilo: 'fineline',
+    cidade: 'São Paulo/SP',
+    dor: DORES[0],
+    faturamento: FATURAMENTOS[1],
+    telefone: '(11) 99999-8888',
+    ...extra,
+  }
   for (const [k, val] of Object.entries(v)) await w.find(`#rx-${k}`).setValue(val)
   await w.find('#rx-consentimento').setValue(extra.consentimento ?? true)
 }
 
-beforeEach(() => { window.dataLayer = []; document.body.innerHTML = '' })
+beforeEach(() => {
+  window.dataLayer = []
+  document.body.innerHTML = ''
+})
 
 describe('RaioXForm: caminho feliz (CF-08)', () => {
   it('todo campo tem rótulo associado', () => {
@@ -46,7 +64,11 @@ describe('RaioXForm: caminho feliz (CF-08)', () => {
     const w = montar({ origem: 'agenda-cheia-tatuador' })
     await preencher(w)
     await w.find('form').trigger('submit')
-    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'agenda-cheia-tatuador', faturamento: FATURAMENTOS[1] })
+    expect(window.dataLayer).toContainEqual({
+      event: 'enviar_raio_x',
+      origem: 'agenda-cheia-tatuador',
+      faturamento: FATURAMENTOS[1],
+    })
   })
   it('iniciar_raio_x dispara uma vez, no primeiro campo editado', async () => {
     const w = montar()
@@ -103,7 +125,10 @@ describe('RaioXForm: caminhos infelizes (CI-01 a CI-06, CI-12)', () => {
     expect(w.find('[data-teste="mensagem"]').text()).toContain('Ana Souza')
   })
   it('CI-06: clipboard indisponível pede para copiar manualmente', async () => {
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn().mockRejectedValue(new Error('x')) }, configurable: true })
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: vi.fn().mockRejectedValue(new Error('x')) },
+      configurable: true,
+    })
     const w = montar({ numero: '' })
     await preencher(w)
     await w.find('form').trigger('submit')
@@ -112,7 +137,10 @@ describe('RaioXForm: caminhos infelizes (CI-01 a CI-06, CI-12)', () => {
     expect(w.text()).toMatch(/copie manualmente/i)
   })
   it('copiar com sucesso confirma', async () => {
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn().mockResolvedValue() }, configurable: true })
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: vi.fn().mockResolvedValue() },
+      configurable: true,
+    })
     const w = montar({ numero: '' })
     await preencher(w)
     await w.find('form').trigger('submit')
@@ -162,7 +190,8 @@ describe('RaioXForm: perfis de referência', () => {
   })
   it('cada chip tem botão remover com nome acessível, e remove só aquele', async () => {
     const w = montar()
-    await addRef(w, 'a'); await addRef(w, 'b')
+    await addRef(w, 'a')
+    await addRef(w, 'b')
     const btn = w.findAll('div[data-teste="chip"] button')[0]
     expect(btn.attributes('aria-label')).toBe('Remover @a')
     await btn.trigger('click')
@@ -181,7 +210,8 @@ describe('RaioXForm: perfis de referência', () => {
   })
   it('repetido ou inválido mostra erro anunciado e não cria chip', async () => {
     const w = montar()
-    await addRef(w, 'a'); await addRef(w, 'a')
+    await addRef(w, 'a')
+    await addRef(w, 'a')
     expect(w.findAll('div[data-teste="chip"]')).toHaveLength(1)
     expect(w.find('#erro-referencias').text()).toMatch(/já/i)
     await addRef(w, 'inválido!!')
@@ -190,7 +220,8 @@ describe('RaioXForm: perfis de referência', () => {
   })
   it('Backspace com o campo vazio remove o último chip', async () => {
     const w = montar()
-    await addRef(w, 'a'); await addRef(w, 'b')
+    await addRef(w, 'a')
+    await addRef(w, 'b')
     await w.find('#rx-referencias').trigger('keydown', { key: 'Backspace' })
     expect(w.findAll('div[data-teste="chip"]')).toHaveLength(1)
   })
@@ -213,7 +244,9 @@ describe('RaioXForm: perfis de referência', () => {
     const w = montar()
     await preencher(w)
     await w.find('form').trigger('submit')
-    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('Perfis para analisar: @ref.um, @ref.dois, @ref.tres')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain(
+      'Perfis para analisar: @ref.um, @ref.dois, @ref.tres',
+    )
   })
   it('Enter no campo não envia o formulário', async () => {
     const w = montar()
@@ -242,7 +275,9 @@ describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
     const w = montar()
     await preencher(w, { faturamento: FATURAMENTOS[4] })
     await w.find('form').trigger('submit')
-    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('Faturamento mensal: Acima de R$ 15.000')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain(
+      'Faturamento mensal: Acima de R$ 15.000',
+    )
   })
   it('o evento de medição leva a faixa escolhida', async () => {
     const w = montar()

@@ -2,8 +2,24 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { abrir } from '../helpers.js'
 import { artigos } from '../../src/content/index.js'
 
-beforeEach(() => { document.body.innerHTML = ''; window.dataLayer = [] })
-const ROTAS = ['/', '/raio-x', '/blog', '/metodo', '/diagnostico', '/sobre', '/privacidade', '/obrigado', '/guia-de-componentes', '/nao-existe', `/blog/${artigos[0].slug}`, '/blog/pilar/agenda']
+beforeEach(() => {
+  document.body.innerHTML = ''
+  window.dataLayer = []
+})
+const ROTAS = [
+  '/',
+  '/raio-x',
+  '/blog',
+  '/metodo',
+  '/diagnostico',
+  '/sobre',
+  '/privacidade',
+  '/obrigado',
+  '/guia-de-componentes',
+  '/nao-existe',
+  `/blog/${artigos[0].slug}`,
+  '/blog/pilar/agenda',
+]
 
 describe('CF-22 cabeçalho e rodapé', () => {
   it('rodapé mantém os navs nomeados e a palavra grande é decorativa', async () => {

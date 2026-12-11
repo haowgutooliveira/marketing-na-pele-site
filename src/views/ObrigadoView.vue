@@ -2,7 +2,12 @@
 import BaseButton from '../components/base/BaseButton.vue'
 import { negocio } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
-useSeo({ titulo: 'Recebemos a sua aplicação | Marketing na Pele', descricao: 'Próximos passos do seu Raio-X.', caminho: '/obrigado', noindex: true })
+useSeo({
+  titulo: 'Recebemos a sua aplicação | Marketing na Pele',
+  descricao: 'Próximos passos do seu Raio-X.',
+  caminho: '/obrigado',
+  noindex: true,
+})
 </script>
 
 <template>

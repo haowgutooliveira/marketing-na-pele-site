@@ -7,7 +7,12 @@ import { pilaresComArtigos, PILARES } from '../data/pilares.js'
 import { FOTO_ARTIGO, FOTO_FUNDO } from '../data/fotos.js'
 import { vReveal } from '../lib/reveal.js'
 import { useSeo } from '../composables/useSeo.js'
-useSeo({ titulo: 'Blog | Marketing na Pele', descricao: 'Artigos Para tatuadores, body piercers e estúdios de tatuagem sobre agenda, cliente certo, preço, Instagram e posicionamento.', caminho: '/blog' })
+useSeo({
+  titulo: 'Blog | Marketing na Pele',
+  descricao:
+    'Artigos Para tatuadores, body piercers e estúdios de tatuagem sobre agenda, cliente certo, preço, Instagram e posicionamento.',
+  caminho: '/blog',
+})
 const pilares = pilaresComArtigos(artigos)
 const [destaque, ...resto] = artigos
 const pilarNome = (s) => PILARES.find((p) => p.slug === s)?.nome || ''
@@ -26,7 +31,9 @@ const pilarNome = (s) => PILARES.find((p) => p.slug === s)?.nome || ''
       <FotoArtigo :src="FOTO_ARTIGO[destaque.slug].src" alt="" proporcao="16/11" />
       <div class="destaque__texto">
         <p class="card-artigo__pilar">{{ pilarNome(destaque.pilar) }}</p>
-        <h2><RouterLink :to="`/blog/${destaque.slug}`">{{ destaque.titulo }}</RouterLink></h2>
+        <h2
+          ><RouterLink :to="`/blog/${destaque.slug}`">{{ destaque.titulo }}</RouterLink></h2
+        >
         <p>{{ destaque.resumo }}</p>
         <p class="meta">{{ destaque.minutos }} min de leitura</p>
       </div>

@@ -13,16 +13,34 @@ export const FOTO_HERO = {
 }
 
 // fundos decorativos de CTA (alt vazio)
-export const FOTO_FUNDO = { home: '/fotos/35.jpg', diagnostico: '/fotos/18.jpg', blog: '/fotos/dor/anderson-perei.jpg', meio: '/fotos/dor/pascal-kuffer-.jpg', fim: '/fotos/dor/batupicture-13.jpg' }
+export const FOTO_FUNDO = {
+  home: '/fotos/35.jpg',
+  diagnostico: '/fotos/18.jpg',
+  blog: '/fotos/dor/anderson-perei.jpg',
+  meio: '/fotos/dor/pascal-kuffer-.jpg',
+  fim: '/fotos/dor/batupicture-13.jpg',
+}
 
 export const FOTO_ARTIGO = {
   'como-nao-depender-de-indicacao-tatuador': { src: '/fotos/17.jpg', alt: 'Mãos tatuadas com anéis em fundo escuro' },
-  'como-cobrar-mais-tatuagem': { src: '/fotos/01.jpg', alt: 'Mão com tatuagem colorida ajustando a gravata de um terno' },
+  'como-cobrar-mais-tatuagem': {
+    src: '/fotos/01.jpg',
+    alt: 'Mão com tatuagem colorida ajustando a gravata de um terno',
+  },
   'tatuador-nichado': { src: '/fotos/22.jpg', alt: 'Antebraços com fechamento de tatuagem oriental colorida' },
-  'agenda-cheia-tatuador': { src: '/fotos/39.jpg', alt: 'Tatuador de luvas pretas fazendo o traço de uma tatuagem no antebraço' },
-  'cliente-certo-tatuagem': { src: '/fotos/32.jpg', alt: 'Mão com rosa tatuada em estilo tradicional, em frente a uma janela' },
+  'agenda-cheia-tatuador': {
+    src: '/fotos/39.jpg',
+    alt: 'Tatuador de luvas pretas fazendo o traço de uma tatuagem no antebraço',
+  },
+  'cliente-certo-tatuagem': {
+    src: '/fotos/32.jpg',
+    alt: 'Mão com rosa tatuada em estilo tradicional, em frente a uma janela',
+  },
   'agenda-vazia-tatuador': { src: '/fotos/40.jpg', alt: 'Mão com tatuagem realista de um rosto e um relógio' },
-  'como-atrair-clientes-tatuagem': { src: '/fotos/41.jpg', alt: 'Costas e braços muito tatuados diante de uma parede azul' },
+  'como-atrair-clientes-tatuagem': {
+    src: '/fotos/41.jpg',
+    alt: 'Costas e braços muito tatuados diante de uma parede azul',
+  },
 }
 
 // frases do carrossel "Você já pensou isso?" (fotos decorativas)
@@ -32,5 +50,9 @@ export const FOTOS_DOR = [
   { frase: '"O Instagram não tá mostrando meu trabalho."', src: '/fotos/dor/chuck-2738466.jpg', pos: '50% 30%' },
   { frase: '"Cliente me pediu desconto de novo."', src: '/fotos/dor/miguel-rodrigu.jpg', pos: '50% 35%' },
   { frase: '"Posto todo dia e a agenda não enche."', src: '/fotos/dor/cottonbro-5319.jpg', pos: '50% 25%' },
-  { frase: '"Quero cobrar mais, mas tenho medo de perder cliente."', src: '/fotos/dor/ralph-rabago-3.jpg', pos: '50% 40%' },
+  {
+    frase: '"Quero cobrar mais, mas tenho medo de perder cliente."',
+    src: '/fotos/dor/ralph-rabago-3.jpg',
+    pos: '50% 40%',
+  },
 ]

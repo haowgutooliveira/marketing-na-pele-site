@@ -15,6 +15,15 @@ const falhou = ref(false)
 
 <template>
   <div class="foto" :class="{ 'foto--falhou': falhou }" :style="`aspect-ratio: ${proporcao}`">
-    <img :src="comBase(src)" :alt="alt" :width="largura" :height="altura" :loading="carregamento" decoding="async" :style="{ objectPosition: posicao }" @error="falhou = true" />
+    <img
+      :src="comBase(src)"
+      :alt="alt"
+      :width="largura"
+      :height="altura"
+      :loading="carregamento"
+      decoding="async"
+      :style="{ objectPosition: posicao }"
+      @error="falhou = true"
+    />
   </div>
 </template>

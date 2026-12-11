@@ -53,7 +53,13 @@ if (a.value) {
     jsonld: [
       schemaArtigo(a.value, cfgSeo),
       schemaFaq(a.value.faq),
-      schemaBreadcrumb([{ texto: 'Blog', caminho: '/blog' }, { texto: a.value.titulo, caminho: `/blog/${a.value.slug}` }], cfgSeo),
+      schemaBreadcrumb(
+        [
+          { texto: 'Blog', caminho: '/blog' },
+          { texto: a.value.titulo, caminho: `/blog/${a.value.slug}` },
+        ],
+        cfgSeo,
+      ),
     ],
   })
 }
@@ -63,7 +69,9 @@ let obs
 onMounted(() => {
   if (a.value) track('ver_artigo', { slug: a.value.slug })
   if (typeof IntersectionObserver === 'undefined') return
-  obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (ativo.value = e.target.id)), { rootMargin: '-80px 0px -70% 0px' })
+  obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (ativo.value = e.target.id)), {
+    rootMargin: '-80px 0px -70% 0px',
+  })
   document.querySelectorAll('.corpo h2[id]').forEach((h) => obs.observe(h))
 })
 onBeforeUnmount(() => obs?.disconnect())
@@ -77,17 +85,29 @@ onBeforeUnmount(() => obs?.disconnect())
       <h1>{{ a.titulo }}</h1>
       <p class="artigo-meta">
         <img :src="comBase(FOTO_GUTO.src)" alt="" width="40" height="40" />
-        <span>Por Guto Oliveira · <time :datetime="a.data">{{ dataFmt }}</time> · {{ a.minutos }} min de leitura</span>
+        <span
+          >Por Guto Oliveira · <time :datetime="a.data">{{ dataFmt }}</time> · {{ a.minutos }} min de leitura</span
+        >
       </p>
     </HeroEscuro>
     <div v-if="foto" class="artigo-capa">
-      <div class="container"><FotoArtigo :src="foto.src" :alt="foto.alt" proporcao="21/9" :largura="1600" :altura="686" carregamento="eager" /></div>
+      <div class="container"
+        ><FotoArtigo
+          :src="foto.src"
+          :alt="foto.alt"
+          proporcao="21/9"
+          :largura="1600"
+          :altura="686"
+          carregamento="eager"
+      /></div>
     </div>
 
     <div class="leitura">
       <aside class="resumo" data-teste="resumo" aria-label="Resumo">
         <p class="resumo__t">Em 30 segundos</p>
-        <ul v-if="a.emTrintaSegundos?.length"><li v-for="l in a.emTrintaSegundos" :key="l">{{ l }}</li></ul>
+        <ul v-if="a.emTrintaSegundos?.length"
+          ><li v-for="l in a.emTrintaSegundos" :key="l">{{ l }}</li></ul
+        >
         <p v-else>{{ a.resumo }}</p>
       </aside>
     </div>
@@ -96,9 +116,24 @@ onBeforeUnmount(() => obs?.disconnect())
       <TocSticky :items="a.toc" :ativo="ativo" />
       <article class="corpo">
         <div v-html="partes[0]" />
-        <BannerCta v-if="partes[1]" data-teste="cta-meio" aria-label="Convite" titulo="Quer ver isso no seu perfil?" :foto="FOTO_FUNDO.meio" :texto="ctaTexto" posicao="meio" :origem="a.slug" />
+        <BannerCta
+          v-if="partes[1]"
+          data-teste="cta-meio"
+          aria-label="Convite"
+          titulo="Quer ver isso no seu perfil?"
+          :foto="FOTO_FUNDO.meio"
+          :texto="ctaTexto"
+          posicao="meio"
+          :origem="a.slug"
+        />
         <div v-html="partes[1]" />
-        <BannerCta titulo="O próximo passo é ver o seu caso com dados." :foto="FOTO_FUNDO.fim" :texto="ctaTexto" posicao="fim" :origem="a.slug" />
+        <BannerCta
+          titulo="O próximo passo é ver o seu caso com dados."
+          :foto="FOTO_FUNDO.fim"
+          :texto="ctaTexto"
+          posicao="fim"
+          :origem="a.slug"
+        />
         <AuthorBox />
       </article>
     </div>

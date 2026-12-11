@@ -3,7 +3,10 @@ import { abrir } from './helpers.js'
 import { artigos } from '../src/content/index.js'
 import { pilaresComArtigos } from '../src/data/pilares.js'
 
-beforeEach(() => { document.body.innerHTML = ''; window.dataLayer = [] })
+beforeEach(() => {
+  document.body.innerHTML = ''
+  window.dataLayer = []
+})
 
 const h1s = (w) => w.findAll('h1')
 const semLinkMorto = (w) => expect(w.findAll('a[href="#"]')).toHaveLength(0)
@@ -57,7 +60,10 @@ describe('Landing /raio-x', () => {
   })
   it('FAQ responde: é grátis, senha, prometem agenda cheia', async () => {
     const w = await abrir('/raio-x')
-    const t = w.findAll('summary').map((s) => s.text()).join(' | ')
+    const t = w
+      .findAll('summary')
+      .map((s) => s.text())
+      .join(' | ')
     expect(t).toMatch(/grátis/i)
     expect(t).toMatch(/senha/i)
     expect(t).toMatch(/agenda cheia/i)

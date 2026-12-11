@@ -4,10 +4,20 @@ import { routes } from '../src/router/routes.js'
 const caminhos = routes.map((r) => r.path)
 
 describe('rotas do site', () => {
-  it.each(['/', '/raio-x', '/obrigado', '/diagnostico', '/metodo', '/sobre', '/blog', '/blog/pilar/:pilar', '/blog/:slug', '/privacidade', '/guia-de-componentes', '/404'])(
-    'tem a rota %s',
-    (p) => expect(caminhos).toContain(p),
-  )
+  it.each([
+    '/',
+    '/raio-x',
+    '/obrigado',
+    '/diagnostico',
+    '/metodo',
+    '/sobre',
+    '/blog',
+    '/blog/pilar/:pilar',
+    '/blog/:slug',
+    '/privacidade',
+    '/guia-de-componentes',
+    '/404',
+  ])('tem a rota %s', (p) => expect(caminhos).toContain(p))
 
   it('a rota coringa vem por último (404 para o que não existe)', () => {
     expect(caminhos[caminhos.length - 1]).toBe('/:pathMatch(.*)*')

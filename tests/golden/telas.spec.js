@@ -3,7 +3,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { abrir } from '../helpers.js'
 
-beforeEach(() => { document.body.innerHTML = ''; document.head.innerHTML = ''; window.dataLayer = [] })
+beforeEach(() => {
+  document.body.innerHTML = ''
+  document.head.innerHTML = ''
+  window.dataLayer = []
+})
 
 export const TELAS = ['/', '/sobre', '/metodo', '/diagnostico', '/privacidade', '/obrigado', '/404']
 
