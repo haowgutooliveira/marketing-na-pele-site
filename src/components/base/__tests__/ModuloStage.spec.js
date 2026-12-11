@@ -1,0 +1,67 @@
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+
+vi.mock('../../../lib/tracking.js', () => ({ track: vi.fn() }))
+import { track } from '../../../lib/tracking.js'
+import ModuloStage from '../ModuloStage.vue'
+
+const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
+const global = { stubs: { RouterLink } }
+const imagem = { src: '/fotos/06.jpg', alt: 'Braço com tatuagem oriental' }
+const montar = (props) => mount(ModuloStage, { props: { titulo: 'Agenda cheia', imagem, ...props }, global })
+
+afterEach(() => vi.clearAllMocks())
+
+describe('ModuloStage (CF-06)', () => {
+  it('é uma <section> com título em H2 por padrão', () => {
+    const w = montar()
+    expect(w.element.tagName).toBe('SECTION')
+    expect(w.find('h2').text()).toBe('Agenda cheia')
+    expect(w.find('h1').exists()).toBe(false)
+  })
+  it('vira H1 só com nivel=1', () => {
+    const w = montar({ nivel: 1 })
+    expect(w.find('h1').text()).toBe('Agenda cheia')
+    expect(w.find('h2').exists()).toBe(false)
+  })
+  it('a section é nomeada pelo título (aria-labelledby)', () => {
+    const w = montar()
+    const id = w.attributes('aria-labelledby')
+    expect(id).toBeTruthy()
+    expect(w.find('h2').attributes('id')).toBe(id)
+  })
+  it('a imagem cheia é BaseImagem com prioridade (LCP) e o alt informado', () => {
+    const img = montar().find('picture img')
+    expect(img.attributes('alt')).toBe(imagem.alt)
+    expect(img.attributes('loading')).toBe('eager')
+    expect(img.attributes('fetchpriority')).toBe('high')
+  })
+  it('imagem decorativa sai com alt vazio', () => {
+    const img = montar({ imagem: { src: imagem.src, decorativa: true } }).find('img')
+    expect(img.attributes('alt')).toBe('')
+  })
+  it('linha de apoio aparece só quando informada', () => {
+    expect(montar().find('.lead').exists()).toBe(false)
+    expect(montar({ apoio: 'Sem palpite.' }).find('.lead').text()).toBe('Sem palpite.')
+  })
+  it('sem cta não renderiza botão', () => {
+    expect(montar().find('.btn').exists()).toBe(false)
+  })
+  it('CTA usa CtaButton: leva ao Raio-X e rastreia a posição informada', async () => {
+    const w = montar({ cta: { texto: 'Quero meu Raio-X', posicao: 'stage-sobre' } })
+    const btn = w.find('a.btn')
+    expect(btn.text()).toBe('Quero meu Raio-X')
+    expect(btn.attributes('href')).toBe('/raio-x')
+    await btn.trigger('click')
+    expect(track).toHaveBeenCalledWith('clique_cta', { posicao: 'stage-sobre', origem: '' })
+  })
+  it('CTA sem posição usa "stage"', async () => {
+    const w = montar({ cta: {} })
+    await w.find('a.btn').trigger('click')
+    expect(track).toHaveBeenCalledWith('clique_cta', expect.objectContaining({ posicao: 'stage' }))
+  })
+  it('nivel só aceita 1 ou 2', () => {
+    expect(ModuloStage.props.nivel.validator(3)).toBe(false)
+    expect(ModuloStage.props.nivel.validator(1)).toBe(true)
+  })
+})

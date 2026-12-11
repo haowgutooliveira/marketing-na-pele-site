@@ -61,7 +61,7 @@ Conventional Commits é recusada.
 - [x] [CF-05] Migrar 1:1 os `<img>` atuais (hero, artigos, polaroides, Guto) para `BaseImagem` — Testes: a11y (axe) e SEO atuais verdes; nenhuma imagem sem `width`/`height`
 
 ### Fase 2 — Módulos do template, na identidade da marca
-- [ ] [CF-06] `ModuloStage` (imagem cheia + título + linha de apoio + CTA opcional, H1 só se `nivel=1`) — Testes: heading no nível certo, imagem com prioridade, CTA usa `CtaButton` com `posicao`
+- [x] [CF-06] `ModuloStage` (imagem cheia + título + linha de apoio + CTA opcional, H1 só se `nivel=1`) — Testes: heading no nível certo, imagem com prioridade, CTA usa `CtaButton` com `posicao`
 - [ ] [CF-07] `ModuloTextoCompleto` (título + markdown) — Testes: markdown vira HTML; `<script>`/HTML cru é escapado; links externos ganham `rel="noopener"`
 - [ ] [CF-08] `ModuloTextoImagem` (texto + imagem, lado `esquerda|direita`) — Testes: ordem visual muda, ordem do DOM (texto primeiro) não muda
 - [ ] [CF-09] `ModuloImagem` (figura única + legenda opcional) — Testes: `figcaption` só com legenda

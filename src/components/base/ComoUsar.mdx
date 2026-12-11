@@ -9,9 +9,10 @@ Se faltar uma variação, estenda o componente (nova prop ou slot, com teste e s
 
 ## Componentes
 
-| Componente   | Para quê                                                                                              | Props principais                                                                                                      |
-| ------------ | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `BaseImagem` | Toda foto do site: `<picture>` com AVIF/WebP em 480–1920 px, `width`/`height` do manifesto, lazy load | `src`, `alt` ou `decorativa`, `sizes`, `prioridade` (só a imagem do topo/LCP), `largura`/`altura` (fora do manifesto) |
+| Componente    | Para quê                                                                                              | Props principais                                                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BaseImagem`  | Toda foto do site: `<picture>` com AVIF/WebP em 480–1920 px, `width`/`height` do manifesto, lazy load | `src`, `alt` ou `decorativa`, `sizes`, `prioridade` (só a imagem do topo/LCP), `largura`/`altura` (fora do manifesto)                             |
+| `ModuloStage` | Abertura de página: imagem cheia ao fundo, título, linha de apoio e CTA opcional ao Raio-X            | `titulo`, `nivel` (1 só no topo da página; padrão 2), `imagem` (`{ src, alt }` ou `{ src, decorativa }`), `apoio`, `cta` (`{ texto?, posicao? }`) |
 
 ## Regras
 
