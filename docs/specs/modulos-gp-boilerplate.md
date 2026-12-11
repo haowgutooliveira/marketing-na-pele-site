@@ -97,11 +97,11 @@ de propósito a cada tela que muda de layout, e só o snapshot do `<main>` pode 
   "Ver como funciona"); `SecaoMural` (6 frases), `ModuloTextoImagem` (3 passos + link "Entender o método"), `SecaoArtigosDestaque`
   (3 artigos), `SecaoFaq` (5), `SecaoCtaFinal`; `seo.jsonld: ["organizacao"]` (nome desconhecido = erro); `<head>` igual ao golden.
   Conferido no desktop e no celular (375 px, sem rolagem horizontal)
-- [ ] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
+- [x] [CI-08] Rotas e SSG — Testes: `npm run build` gera as mesmas rotas, `sitemap.xml` e `robots.txt` iguais aos atuais
 
 ### Fase 4 — Documentação e entrega
-- [ ] [CF-19] Stories (uma por variação) + `ComoUsar.mdx` + seção no `/guia-de-componentes` para os 5 componentes novos; README com "como criar uma página por JSON" e `THIRD_PARTY_NOTICES.md` — Testes: `build-storybook` OK; teste do guia lista os módulos novos
-- [ ] [CF-20] Gate final — `npm run lint`, `npm run test:unit`, `npm run test:unit:coverage` (cobertura antes/depois), `npm run build`, `npm run build-storybook`
+- [x] [CF-19] Stories (uma por variação) + `ComoUsar.mdx` + seção no `/guia-de-componentes` para os 5 componentes novos; README com "como criar uma página por JSON" e `THIRD_PARTY_NOTICES.md` — Testes: `build-storybook` OK; teste do guia lista os módulos novos
+- [x] [CF-20] Gate final — `npm run lint`, `npm run test:unit`, `npm run test:unit:coverage` (cobertura antes/depois), `npm run build`, `npm run build-storybook`
 
 ## Fora do escopo
 Migração para Nuxt, i18n, Pinia, nuxt-booster em si, módulos de vídeo, blog/artigos/pilares/Raio-X em JSON,
@@ -173,3 +173,10 @@ qualquer mudança de layout visível.
 - **Ajuste da Home (pedido do usuário):** headline em duas linhas no desktop alargando a coluna (`.modulo-stage h1/h2` de 20ch para
   30ch, sem reduzir a fonte) e "clientes certos." destacado como no hero antigo: `ModuloStage` ganhou `destaque` (span `.traco`
   amarelo + `TracoMarca`). Conferido: 2 linhas a 1024, 1280 e 1440 px; no celular (375 px) são 3 linhas, sem rolagem horizontal.
+- **CI-08:** `main` construída num worktree e comparada com a branch: as 21 rotas geradas, o `sitemap.xml` e o `robots.txt` são
+  idênticos (`diff` sem diferença). Conferência manual, não automatizada.
+- **CF-19:** `/guia-de-componentes` mostra os 5 componentes novos renderizados (`tests/guiaComponentes.spec.js`); README com
+  "como criar ou editar uma página por JSON"; `THIRD_PARTY_NOTICES.md` com a licença MIT do template.
+- **CF-20:** removidos `SecaoSobre`, `SecaoMetodoTopo`, `SecaoDiagnosticoTopo`, `SecaoListaSimples` e as fotos sem uso em
+  `data/fotos.js`. Cobertura passa a ignorar `*.stories.js`. Gate final: lint 0 erros (3 avisos antigos em `blog.js` e
+  `raioxForm.js`), 437 testes, cobertura 97,77% (main) → 98,71%, `build` e `build-storybook` OK.

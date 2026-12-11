@@ -79,6 +79,10 @@ export default defineConfig(({ command }) => ({
     globals: true,
     include: ['tests/**/*.spec.js', 'src/**/*.spec.js'],
     setupFiles: ['./tests/setup.js'],
-    coverage: { provider: 'v8', include: ['src/lib/**', 'src/composables/**', 'src/components/**'] },
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**', 'src/composables/**', 'src/components/**'],
+      exclude: ['**/*.stories.js'], // stories documentam o kit no Storybook, não são código do site
+    },
   },
 }))
