@@ -68,7 +68,7 @@ Conventional Commits é recusada.
 - [x] [CI-04] Props inválidas nos módulos (`lado` fora do enum, título vazio) — Testes: validator da prop recusa e o módulo não renderiza heading vazio
 
 ### Fase 3 — Páginas por JSON
-- [ ] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
+- [x] [CF-10] `lib/paginas.js`: registro de módulos (novos + wrappers do kit: HeroEscuro, MuralDores, PassosNumerados, BannerCta e seções atuais) com schema de campos obrigatórios — Testes: `validarPagina(json, arquivo)` aceita JSON válido e retorna lista normalizada
 - [ ] [CF-11] `PaginaModular.vue` renderiza a lista em ordem, aplica SEO (`useSeo`) a partir de `seo` do JSON — Testes: ordem dos módulos, título/descrição/canonical corretos
 - [ ] [CI-05] Módulo desconhecido — Testes: erro `home.json › components[2] › "ModuloX" não existe`
 - [ ] [CI-06] Campo obrigatório ausente ou tipo errado — Testes: erro com arquivo, índice e campo
@@ -106,3 +106,6 @@ qualquer mudança de layout visível.
   renderiza o valor atual de `negocio.js` (CF-21).
 - **CI-04:** validators compartilhados em `src/lib/modulos.js` (`textoPreenchido`, `imagemValida`). Título vazio
   passando mesmo assim (produção não bloqueia por validator) omite o heading e o `aria-labelledby`, mas mantém o conteúdo.
+- **CF-10:** `lib/paginas.js` é JS puro (só schemas, sem importar `.vue`) para o plugin do Vite rodar no Node;
+  o mapa nome → componente fica no `PaginaModular.vue`. JSON no formato `{ seo, components: [{ component, data }] }`.
+  `HeroEscuro` usa slots, então entra no registro pelos módulos de seção (CF-14 a CF-18), não como wrapper direto.
