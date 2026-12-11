@@ -29,3 +29,4 @@ O H1 do site está grande demais (teto 5.25rem na regra global; Blog, Método e 
 
 ## Componentes da plataforma
 - Reutilizados: `HeroEscuro`, `PilhaPolaroid`, `FotoArtigo`. Nenhum componente novo; nada a componentizar (mudança é só CSS).
+- [x] [CF-06] Hero do artigo do blog — H1 já usa `--fs-h1` (4.25rem); coluna de texto do hero do artigo a 70% em desktop e H1 sem `max-width: 20ch`. Testes: CF-06 em `hero-h1-largura.spec.js`.

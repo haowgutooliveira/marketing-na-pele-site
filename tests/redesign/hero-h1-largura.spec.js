@@ -105,7 +105,19 @@ describe('CI-02 hero sem lateral', () => {
     const w = mount(HeroEscuro, { slots: { default: '<h1>t</h1>', lateral: '<img alt="x">' } })
     expect(w.find('.hero-escuro__lateral img').exists()).toBe(true)
   })
-  it('o hero de artigo continua em 1 coluna', () => {
-    expect(regra('.artigo-hero .hero-escuro__in') ?? '').toMatch(/grid-template-columns:\s*1fr/)
+  it('o hero de artigo continua em 1 coluna no mobile', () => {
+    expect(regra('.artigo-hero .hero-escuro__in', css.replace(desktop, '')) ?? '').toMatch(/grid-template-columns:\s*1fr/)
+  })
+})
+
+describe('CF-06 hero do artigo do blog (H1 e largura)', () => {
+  it('em desktop a coluna de texto do hero do artigo ocupa 70%', () => {
+    expect(regra('.artigo-hero .hero-escuro__in', desktop) ?? '').toMatch(/grid-template-columns:\s*minmax\(0,\s*70%\)/)
+  })
+  it('o H1 do artigo não é limitado a 20ch (usa a largura da coluna)', () => {
+    expect(regra('.artigo-hero h1') ?? '').not.toMatch(/max-width:\s*\d+ch/)
+  })
+  it('o H1 do artigo usa o tamanho global 4.25rem', () => {
+    expect(tamanho(regra('.artigo-hero h1'))).toBe(CLAMP_H1)
   })
 })
