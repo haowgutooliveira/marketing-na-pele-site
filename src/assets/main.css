@@ -216,7 +216,8 @@ main:focus { outline: none; }
 .faq__corpo p:last-child { margin-bottom: 0; }
 
 /* artigo */
-.artigo-hero .hero-escuro__in { grid-template-columns: 1fr; padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 112px); }
+.artigo-hero .hero-escuro__in { padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 112px); }
+@media (max-width: 899px) { .artigo-hero .hero-escuro__in { grid-template-columns: 1fr; } }
 .artigo-hero h1 { font-size: var(--fs-h1); font-stretch: 78%; margin-top: 20px; }
 .artigo-hero .breadcrumb ol { margin: 0; color: var(--apagado); font: 500 .75rem var(--mono); letter-spacing: .04em; }
 .artigo-hero .breadcrumb a { color: var(--amarelo); }

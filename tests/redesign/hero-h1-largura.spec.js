@@ -106,13 +106,17 @@ describe('CI-02 hero sem lateral', () => {
     expect(w.find('.hero-escuro__lateral img').exists()).toBe(true)
   })
   it('o hero de artigo continua em 1 coluna no mobile', () => {
-    expect(regra('.artigo-hero .hero-escuro__in', css.replace(desktop, '')) ?? '').toMatch(/grid-template-columns:\s*1fr/)
+    expect(regra('.artigo-hero .hero-escuro__in', bloco('@media (max-width: 899px)')) ?? '').toMatch(/grid-template-columns:\s*1fr/)
   })
 })
 
 describe('CF-06 hero do artigo do blog (H1 e largura)', () => {
   it('em desktop a coluna de texto do hero do artigo ocupa 70%', () => {
     expect(regra('.artigo-hero .hero-escuro__in', desktop) ?? '').toMatch(/grid-template-columns:\s*minmax\(0,\s*70%\)/)
+  })
+  it('nenhuma regra fora da media sobrescreve as colunas do hero do artigo em desktop', () => {
+    const fora = css.replace(desktop, '').replace(bloco('@media (max-width: 899px)'), '')
+    expect(regra('.artigo-hero .hero-escuro__in', fora) ?? '').not.toMatch(/grid-template-columns/)
   })
   it('o H1 do artigo não é limitado a 20ch (usa a largura da coluna)', () => {
     expect(regra('.artigo-hero h1') ?? '').not.toMatch(/max-width:\s*\d+ch/)
