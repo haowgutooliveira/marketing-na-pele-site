@@ -20,7 +20,7 @@
           },
           {
             "titulo": "Medição do site",
-            "texto": "Usamos ferramentas de medição só se você aceitar no aviso do site. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site."
+            "texto": "Usamos o Google Tag Manager, que reúne as ferramentas de medição, só se você aceitar no aviso do site. Se o seu navegador estiver com JavaScript desligado, o aviso não aparece e o Tag Manager é carregado mesmo assim, por um recurso próprio dele para esse caso. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site."
           },
           {
             "titulo": "Fontes de letra",

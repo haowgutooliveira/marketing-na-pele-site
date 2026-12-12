@@ -12,8 +12,7 @@ const reduzido = computed(() => !!route.meta?.semMenu)
 
 function terceiros(consentimento) {
   carregarTerceiros({
-    ga4Id: import.meta.env.VITE_GA4_ID,
-    pixelId: import.meta.env.VITE_META_PIXEL_ID,
+    gtmId: import.meta.env.VITE_GTM_ID,
     consentimento,
     doc: document,
   })

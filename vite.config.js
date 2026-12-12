@@ -4,6 +4,7 @@ import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } fr
 import { resolve } from 'node:path'
 import { gerarImagens } from './scripts/imagens.js'
 import { pluginPaginas } from './scripts/paginas.js'
+import { gtmNoscript } from './src/lib/tracking.js'
 
 const base = process.env.VITE_BASE || '/marketing-na-pele-site/'
 const site = (process.env.VITE_SITE_URL || 'https://haowgutooliveira.github.io').replace(/\/$/, '')
@@ -33,10 +34,19 @@ const imagens = () => ({
   },
 })
 
+// <noscript> do GTM logo após <body>, só se VITE_GTM_ID for válido
+const gtm = () => ({
+  name: 'mnp-gtm-noscript',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) => html.replace('<body>', `<body>${gtmNoscript(process.env.VITE_GTM_ID)}`),
+  },
+})
+
 export default defineConfig(({ command }) => ({
   // no dev local o site abre na raiz; o prefixo do GitHub Pages vale só no build
   base: command === 'serve' ? '/' : base,
-  plugins: [vue(), imagens(), pluginPaginas()],
+  plugins: [vue(), imagens(), pluginPaginas(), gtm()],
   ssgOptions: {
     dirStyle: 'nested',
     script: 'async',

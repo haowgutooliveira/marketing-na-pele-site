@@ -32,22 +32,26 @@ function add(doc, id, props) {
   return true
 }
 
-// Terceiros só carregam com ID configurado E consentimento "aceito".
-export function carregarTerceiros({ ga4Id, pixelId, consentimento, doc }) {
+const ID_GTM = /^GTM-[A-Z0-9]{4,10}$/
+
+// Terceiros só carregam com ID válido E consentimento "aceito". Hoje o único é o GTM
+// (GA4, Pixel e demais tags vivem dentro do contêiner).
+export function carregarTerceiros({ gtmId, consentimento, doc, win = typeof window !== 'undefined' ? window : null }) {
   const carregados = []
-  if (consentimento !== 'aceito' || !doc) return carregados
-  if (ga4Id) {
-    add(doc, 'ga4', { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}` })
-    add(doc, 'ga4-config', {
-      text: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(ga4Id)});`,
-    })
-    carregados.push('ga4')
-  }
-  if (pixelId) {
-    add(doc, 'pixel', {
-      text: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(String(pixelId))});fbq('track','PageView');`,
-    })
-    carregados.push('pixel')
+  if (consentimento !== 'aceito' || !doc || !win) return carregados
+  if (typeof gtmId === 'string' && ID_GTM.test(gtmId)) {
+    if (!doc.querySelector('script[data-mnp="gtm"]')) {
+      win.dataLayer = win.dataLayer || []
+      win.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+      add(doc, 'gtm', { async: true, src: `https://www.googletagmanager.com/gtm.js?id=${gtmId}` })
+    }
+    carregados.push('gtm')
   }
   return carregados
+}
+
+// <noscript> do GTM para o HTML estático (vazio se o ID não for válido).
+export function gtmNoscript(gtmId) {
+  if (typeof gtmId !== 'string' || !ID_GTM.test(gtmId)) return ''
+  return `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
 }
