@@ -56,3 +56,7 @@ Regras do conteúdo:
 - **Dados do negócio** por marcador: `{{negocio.prazoRaioX}}`, `{{negocio.prazoDiagnostico}}`, `{{negocio.nome}}` e
   `{{negocio.instagramHandle}}`. Marcador fora dessa lista quebra a validação.
 - **JSON-LD** por nome em `seo.jsonld` (hoje só `"organizacao"`); `"noindex": true` tira a página do Google.
+
+## Google Tag Manager
+
+Defina `VITE_GTM_ID` (ver `.env.example`; em produção, em `vars` do GitHub Actions). O GTM só carrega após o aceite no banner de cookies; GA4, Pixel e demais tags são configurados dentro do contêiner.
