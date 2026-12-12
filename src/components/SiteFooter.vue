@@ -10,7 +10,10 @@ const pilares = pilaresComArtigos(artigos)
   <footer class="rodape">
     <div class="container rodape__grid">
       <div>
-        <img :src="icone" alt="" width="30" height="44" />
+        <div class="rodape__logo" aria-hidden="true">
+          <img :src="icone" alt="" width="26" height="38" />
+          <span>Marketing na Pele</span>
+        </div>
         <h2>Marketing na Pele</h2>
         <p>Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem.</p>
       </div>

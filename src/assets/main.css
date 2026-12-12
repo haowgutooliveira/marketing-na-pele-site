@@ -78,7 +78,8 @@ main:focus { outline: none; }
 .rodape ul { list-style: none; padding: 0; margin: 0; }
 .rodape li { margin: .5em 0; }
 .rodape__marca { font: 700 clamp(2rem, 11.8vw, 9.5rem)/.8 var(--marca); letter-spacing: -.03em; color: #3a3733; margin: 48px 0 -.12em; white-space: nowrap; user-select: none; }
-.rodape img { height: 44px; width: auto; margin-bottom: 16px; }
+.rodape__logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; font: 500 1.35rem/1.2 var(--marca); letter-spacing: -.02em; color: var(--papel); }
+.rodape img { height: 38px; width: auto; }
 
 /* hero escuro */
 .hero-escuro { position: relative; background: var(--tinta); color: var(--papel); overflow: hidden; isolation: isolate; }
