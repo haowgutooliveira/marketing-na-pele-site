@@ -61,6 +61,18 @@ Regras do conteúdo:
 
 Defina `VITE_GTM_ID` (ver `.env.example`; em produção, em `vars` do GitHub Actions). O GTM carrega em todas as páginas, com ou sem aceite no banner de cookies (só a faixa de faturamento do Raio-X depende do aceite); GA4, Pixel e demais tags são configurados dentro do contêiner.
 
+## Cidade com Google Maps (autocomplete)
+
+No `/raio-x`, o campo "Cidade e estado" sugere cidades do Brasil pela Places API (New) do Google (`fetch` direto, sem SDK). Só vale uma cidade escolhida na lista; o lead guarda `cidade`, `cidade_nome`, `uf`, `place_id`, `latitude`, `longitude` e `cidade_verificada`. Sem `VITE_GOOGLE_MAPS_KEY`, ou se o Google falhar, o campo vira texto livre e o lead é salvo com `cidade_verificada = false`.
+
+**Criar a chave (uma vez)**
+
+1. No Google Cloud, crie ou escolha um projeto, ative o faturamento e habilite **Places API (New)**.
+2. Em APIs e serviços > Credenciais, crie uma chave de API. Restrinja por **sites (HTTP referrer)** ao domínio do site (e a `http://localhost:4300/*` para testar) e **só à Places API (New)**.
+3. Configure um orçamento com alerta e uma cota diária baixa para limitar o custo.
+4. Cadastre `VITE_GOOGLE_MAPS_KEY` em Settings > Secrets and variables > Actions > **Variables** e, para testar local, no `.env`. A chave é pública por desenho; a proteção é a restrição.
+5. Aplique `supabase/migrations/0003_leads_cidade_google.sql` no projeto.
+
 ## Leads do Raio-X (Supabase)
 
 O formulário `/raio-x` grava cada lead no Supabase (plano gratuito) por `fetch` direto na REST, antes de abrir o WhatsApp. Sem `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`, o formulário segue o fluxo antigo (vai direto ao WhatsApp, sem gravar).

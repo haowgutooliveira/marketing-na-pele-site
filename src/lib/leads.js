@@ -23,6 +23,13 @@ export function montarPayload(d, { origem = '' } = {}) {
     telefone: d.telefone,
     origem: origem || null,
     consentimento: true,
+    // Dados estruturados do Google (nulos quando a cidade foi digitada à mão)
+    cidade_nome: d.local?.cidade_nome ?? null,
+    uf: d.local?.uf ?? null,
+    place_id: d.local?.place_id ?? null,
+    latitude: d.local?.latitude ?? null,
+    longitude: d.local?.longitude ?? null,
+    cidade_verificada: !!d.local,
   }
 }
 

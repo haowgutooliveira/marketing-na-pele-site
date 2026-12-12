@@ -45,7 +45,10 @@ export function normalizarTelefone(v = '') {
   return d.length === 10 || d.length === 11 ? d : ''
 }
 
-export function validar(entrada = {}) {
+// Com a lista do Google ativa, a cidade só vale se veio de uma sugestão escolhida.
+export const ERRO_CIDADE_LISTA = 'Escolha a sua cidade na lista.'
+
+export function validar(entrada = {}, { exigirLista = false } = {}) {
   const erros = {}
   const dados = {
     nome: String(entrada.nome || '').trim(),
@@ -57,6 +60,7 @@ export function validar(entrada = {}) {
     faturamento: entrada.faturamento,
     telefone: normalizarTelefone(entrada.telefone),
     referencias: (entrada.referencias || []).map(normalizarInsta).filter(Boolean),
+    local: entrada.local || null,
   }
   if (dados.nome.length < 2) erros.nome = 'Informe o seu nome.'
   if (!/^@[A-Za-z0-9._]{1,30}$/.test(dados.insta)) erros.insta = 'Informe o seu @ do Instagram, por exemplo @seuperfil.'
@@ -64,6 +68,7 @@ export function validar(entrada = {}) {
   if (dados.nome.length > 120) erros.nome = 'O nome pode ter no máximo 120 caracteres.'
   if (!dados.estilo) erros.estilo = 'Informe o seu estilo principal, por exemplo fineline ou realismo.'
   if (!dados.cidade) erros.cidade = 'Informe a sua cidade e estado.'
+  if (dados.cidade && exigirLista && !dados.local) erros.cidade = ERRO_CIDADE_LISTA
   if (dados.estilo.length > 120) erros.estilo = 'O estilo pode ter no máximo 120 caracteres.'
   if (dados.cidade.length > 120) erros.cidade = 'A cidade pode ter no máximo 120 caracteres.'
   if (!FATURAMENTOS.includes(dados.faturamento)) erros.faturamento = 'Escolha a faixa de faturamento mensal.'

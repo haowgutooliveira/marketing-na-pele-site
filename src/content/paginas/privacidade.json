@@ -23,6 +23,10 @@
             "texto": "Usamos o Google Tag Manager, que reúne as nossas ferramentas de medição, em todas as páginas do site, mesmo se você recusar o aviso. Ele registra como você navega para entendermos quais conteúdos ajudam os tatuadores. O aviso do site registra a sua escolha, mas não bloqueia essa medição. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site."
           },
           {
+            "titulo": "Busca de cidade (Google Maps)",
+            "texto": "No campo de cidade e estado, enquanto você digita, o texto digitado e o seu endereço IP são enviados ao Google Maps (Places API) para sugerir cidades. Ao escolher uma sugestão, guardamos junto com o seu pedido a cidade, o estado, o identificador do lugar no Google e as coordenadas (latitude e longitude) do centro da cidade, para atender você e direcionar nossos anúncios com mais precisão. Não coletamos a sua localização pelo aparelho."
+          },
+          {
             "titulo": "Fontes de letra",
             "texto": "As fontes do site são carregadas do Google Fonts. Ao abrir uma página, o seu navegador se conecta aos servidores do Google e eles recebem o seu endereço IP, como em qualquer pedido de arquivo na internet. Não usamos essa conexão para identificar você."
           },
