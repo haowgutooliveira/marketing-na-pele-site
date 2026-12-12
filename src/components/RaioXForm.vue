@@ -4,11 +4,15 @@ import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENT
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
 import { track, lerConsentimento } from '../lib/tracking.js'
+import { configSupabase, montarPayload, salvarLead } from '../lib/leads.js'
 import BaseButton from './base/BaseButton.vue'
+import BaseAlert from './base/BaseAlert.vue'
 
 const props = defineProps({
   origem: { type: String, default: '' },
   numero: { type: String, default: negocio.whatsapp },
+  // { url, key } do Supabase; sem isso o formulário vai direto ao WhatsApp, sem gravar o lead
+  supabase: { type: Object, default: () => configSupabase() },
 })
 
 const campos = [
@@ -34,6 +38,7 @@ const f = reactive({
   telefone: '',
   referencias: [],
   consentimento: false,
+  website: '', // honeypot: pessoas não veem nem preenchem
 })
 const refTexto = ref('')
 const erroRef = ref('')
@@ -41,6 +46,8 @@ const cheio = computed(() => f.referencias.length >= MAX_REFERENCIAS)
 const erroRefVisivel = computed(() => erroRef.value || erros.value.referencias || '')
 const erros = ref({})
 const envio = ref(null)
+const salvando = ref(false)
+const falha = ref('') // '' | 'erro' | 'duplicado'
 const aviso = ref('')
 let iniciou = false
 
@@ -81,7 +88,7 @@ async function removerRef(i) {
 
 async function enviar() {
   if (refTexto.value.trim()) confirmarRef()
-  if (envio.value) return // CI-12: envio duplo
+  if (envio.value || salvando.value) return // CI-12 e CI-03: envio duplo
   const r = validar(f)
   erros.value = r.erros
   if (!r.ok) {
@@ -90,11 +97,29 @@ async function enviar() {
     document.getElementById(`rx-${primeiro}`)?.focus()
     return
   }
+  falha.value = ''
+  if (f.website) {
+    // bot: mostra o sucesso sem gravar nem medir
+    envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
+    return
+  }
+  if (props.supabase) {
+    salvando.value = true
+    const res = await salvarLead(montarPayload(r.dados, { origem: props.origem }), props.supabase)
+    salvando.value = false
+    if (!res.ok) {
+      falha.value = res.motivo
+      return
+    }
+  }
   envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
   // a faixa de faturamento só vai à medição com aceite no aviso (o GTM carrega sempre)
   const aceitou = lerConsentimento(window.localStorage) === 'aceito'
   track('enviar_raio_x', { origem: props.origem, ...(aceitou && { faturamento: f.faturamento }) })
 }
+
+// Canal para quem já tem pedido: WhatsApp do negócio, ou o direct se não houver número.
+const canalContato = computed(() => (props.numero ? `https://wa.me/${props.numero}` : negocio.instagramDm))
 
 async function copiar() {
   try {
@@ -272,7 +297,35 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
         >
       </div>
       <p v-if="erros.consentimento" id="erro-consentimento" class="erro">{{ erros.consentimento }}</p>
-      <BaseButton type="submit">Quero meu Raio-X</BaseButton>
+      <div class="campo-hp" aria-hidden="true">
+        <label for="rx-website">Não preencha este campo</label>
+        <input
+          id="rx-website"
+          v-model="f.website"
+          name="website"
+          data-teste="honeypot"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+      <BaseAlert v-if="falha === 'erro'" tipo="erro" data-teste="erro-envio">
+        <p>Não conseguimos enviar agora. Seus dados continuam aqui. Tente de novo ou fale com a gente pelo direct.</p>
+        <div class="sucesso__acoes">
+          <BaseButton data-teste="tentar-de-novo" @click="enviar">Tentar de novo</BaseButton>
+          <BaseButton variante="secundario" :href="negocio.instagramDm" target="_blank" rel="noopener"
+            >Chamar no direct do {{ negocio.instagramHandle }}</BaseButton
+          >
+        </div>
+      </BaseAlert>
+      <BaseAlert v-if="falha === 'duplicado'" tipo="info" data-teste="duplicado">
+        <p
+          >Já recebemos um pedido com esse WhatsApp. Fale com a gente pelo canal abaixo para acompanhar o seu Raio-X.</p
+        >
+        <BaseButton :href="canalContato" target="_blank" rel="noopener">Falar com a gente</BaseButton>
+      </BaseAlert>
+      <BaseButton type="submit" :desabilitado="salvando">{{
+        salvando ? 'Enviando...' : 'Quero meu Raio-X'
+      }}</BaseButton>
     </form>
 
     <section v-if="envio" class="sucesso" data-teste="sucesso" aria-labelledby="titulo-sucesso">

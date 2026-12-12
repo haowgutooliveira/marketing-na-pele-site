@@ -65,19 +65,19 @@ grant execute on function public.ping() to anon;
 ## Tarefas (fatiadas em TDD)
 - [x] [CF-01] Config e payload: `src/lib/leads.js` com `montarPayload(dados, {origem})` — Testes: mapeia todos os campos de `validar().dados`, inclui `origem`, `consentimento: true`, `politica_versao`; não inclui o honeypot
 - [x] [CF-02] `salvarLead(payload, {url, key, fetch})` — Testes: POST em `{url}/rest/v1/leads` com headers `apikey`, `Authorization: Bearer`, `Content-Type`, `Prefer: return=minimal`; body JSON; resolve `{ok:true}` em 201
-- [ ] [CF-03] Integração no `RaioXForm`: salva antes de mostrar o sucesso — Testes: com fetch mockado em 201, `envio` aparece e o evento `enviar_raio_x` é disparado só após salvar; botão fica desabilitado durante o envio
-- [ ] [CF-04] Honeypot no formulário — Testes: campo invisível (`aria-hidden`, `tabindex=-1`, `autocomplete=off`, fora da ordem de foco e do leitor de tela), vazio por padrão, sem `required`
+- [x] [CF-03] Integração no `RaioXForm`: salva antes de mostrar o sucesso — Testes: com fetch mockado em 201, `envio` aparece e o evento `enviar_raio_x` é disparado só após salvar; botão fica desabilitado durante o envio
+- [x] [CF-04] Honeypot no formulário — Testes: campo invisível (`aria-hidden`, `tabindex=-1`, `autocomplete=off`, fora da ordem de foco e do leitor de tela), vazio por padrão, sem `required`
 - [ ] [CF-05] Migration SQL versionada — Testes: arquivo contém `enable row level security`, policy de insert para `anon`, índice único em `telefone`, `revoke`/`grant` e função `ping`
 - [ ] [CF-06] Workflow de ping `.github/workflows/supabase-ping.yml` — Testes: cron 2x/semana, `workflow_dispatch`, chama `/rest/v1/rpc/ping` com `apikey`, falha se status != 200 (teste lê o YAML)
 - [ ] [CF-07] Deploy e env: `deploy.yml` e `.env.example` passam `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` — Testes: YAML do deploy contém as duas vars; `.env.example` as documenta
 - [ ] [CF-08] Privacidade — Testes: JSON da página não contém mais "não guarda esses dados" e cita que o Supabase guarda os dados enviados
-- [ ] [CI-01] Honeypot preenchido (bot) — Testes: nenhuma chamada `fetch`; UI mostra sucesso falso sem registrar
-- [ ] [CI-02] Supabase fora (rede/5xx) — Testes: `role="alert"`, dados mantidos, botão "Tentar de novo" e link para o direct (`negocio.instagramDm`); WhatsApp NÃO abre
-- [ ] [CI-03] Duplo clique/envio simultâneo — Testes: apenas um `fetch` (guarda `salvando`)
-- [ ] [CI-04] Telefone duplicado (409/23505) — Testes: mensagem amigável sem expor dados, sem `fetch` extra, canal de contato disponível
-- [ ] [CI-05] Sem consentimento ou validação falha — Testes: nenhuma chamada `fetch`; foco no primeiro campo inválido (comportamento atual preservado)
-- [ ] [CI-06] Sem `VITE_SUPABASE_*` — Testes: formulário funciona como hoje (sem `fetch`) e não quebra
-- [ ] [CI-07] Resposta 401/403/400 (RLS ou constraint) — Testes: tratado como erro genérico do CI-02, sem vazar detalhes técnicos na UI
+- [x] [CI-01] Honeypot preenchido (bot) — Testes: nenhuma chamada `fetch`; UI mostra sucesso falso sem registrar
+- [x] [CI-02] Supabase fora (rede/5xx) — Testes: `role="alert"`, dados mantidos, botão "Tentar de novo" e link para o direct (`negocio.instagramDm`); WhatsApp NÃO abre
+- [x] [CI-03] Duplo clique/envio simultâneo — Testes: apenas um `fetch` (guarda `salvando`)
+- [x] [CI-04] Telefone duplicado (409/23505) — Testes: mensagem amigável sem expor dados, sem `fetch` extra, canal de contato disponível
+- [x] [CI-05] Sem consentimento ou validação falha — Testes: nenhuma chamada `fetch`; foco no primeiro campo inválido (comportamento atual preservado)
+- [x] [CI-06] Sem `VITE_SUPABASE_*` — Testes: formulário funciona como hoje (sem `fetch`) e não quebra
+- [x] [CI-07] Resposta 401/403/400 (RLS ou constraint) — Testes: tratado como erro genérico do CI-02, sem vazar detalhes técnicos na UI
 - [ ] [CI-08] Teste de segurança da RLS (manual/documentado) — Verificação: `GET /rest/v1/leads` com a anon key retorna vazio ou 401; registrar no README
 
 ## Fora do escopo
