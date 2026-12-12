@@ -139,3 +139,16 @@ describe('ModuloStage — destaque no título (ajuste da Home)', () => {
     expect(largura).toBeGreaterThanOrEqual(28)
   })
 })
+
+describe('ModuloStage — altura mínima em 91vh (CF-01, CI-01)', () => {
+  it('o Stage usa clamp(546px, 91vh, 936px) como min-height', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).toMatch(/\.modulo-stage \{[^}]*min-height: clamp\(546px, 91vh, 936px\)/)
+  })
+  it('não sobra o clamp antigo de 70vh no CSS', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).not.toContain('clamp(420px, 70vh, 720px)')
+  })
+})
