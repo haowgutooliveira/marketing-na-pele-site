@@ -16,7 +16,7 @@
           },
           {
             "titulo": "Como usamos",
-            "texto": "Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. O site não guarda esses dados: a mensagem é montada no seu aparelho e enviada por você pelo WhatsApp ({{negocio.instagramHandle}} no Instagram, se preferir)."
+            "texto": "Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. Ao enviar o formulário, guardamos esses dados, com a data do seu consentimento, no Supabase, serviço de banco de dados que usamos para receber os pedidos. Depois, você envia a mensagem pelo WhatsApp ({{negocio.instagramHandle}} no Instagram, se preferir)."
           },
           {
             "titulo": "Medição do site",

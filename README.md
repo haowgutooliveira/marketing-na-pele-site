@@ -59,4 +59,28 @@ Regras do conteúdo:
 
 ## Google Tag Manager
 
-Defina `VITE_GTM_ID` (ver `.env.example`; em produção, em `vars` do GitHub Actions). O GTM só carrega após o aceite no banner de cookies; GA4, Pixel e demais tags são configurados dentro do contêiner.
+Defina `VITE_GTM_ID` (ver `.env.example`; em produção, em `vars` do GitHub Actions). O GTM carrega em todas as páginas, com ou sem aceite no banner de cookies (só a faixa de faturamento do Raio-X depende do aceite); GA4, Pixel e demais tags são configurados dentro do contêiner.
+
+## Leads do Raio-X (Supabase)
+
+O formulário `/raio-x` grava cada lead no Supabase (plano gratuito) por `fetch` direto na REST, antes de abrir o WhatsApp. Sem `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`, o formulário segue o fluxo antigo (vai direto ao WhatsApp, sem gravar).
+
+**Configurar**
+
+1. Aplique `supabase/migrations/0001_leads.sql` no projeto (SQL Editor ou `apply_migration`).
+2. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em Settings > Secrets and variables > Actions > **Variables** (veja `.env.example`). Use a chave `anon`; nunca a `service_role`.
+3. O workflow `supabase-ping.yml` chama a RPC `ping()` 2x por semana para o projeto não pausar por inatividade. Teste em Actions > Ping do Supabase > Run workflow. Se a RPC não responder, o job falha e o GitHub avisa por e-mail. Mas o GitHub desativa workflows agendados após 60 dias sem atividade no repositório, e isso acontece sem aviso: reative o workflow em Actions (ou faça um commit) a cada ~2 meses.
+
+**Verificar a RLS (depois de aplicar a migration)**
+
+A chave `anon` só pode inserir. Estes dois comandos devem dar o resultado indicado:
+
+```bash
+# deve retornar [] ou erro 401/403 (nunca os leads)
+curl -s "$VITE_SUPABASE_URL/rest/v1/leads?select=*" -H "apikey: $VITE_SUPABASE_ANON_KEY" -H "Authorization: Bearer $VITE_SUPABASE_ANON_KEY"
+
+# deve retornar a hora do servidor (200)
+curl -s -X POST "$VITE_SUPABASE_URL/rest/v1/rpc/ping" -H "apikey: $VITE_SUPABASE_ANON_KEY" -H "Authorization: Bearer $VITE_SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Duplicados são barrados por telefone (índice único). Para excluir um lead a pedido do titular, use o painel do Supabase.

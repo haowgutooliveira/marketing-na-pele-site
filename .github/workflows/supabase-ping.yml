@@ -1,0 +1,34 @@
+name: Ping do Supabase
+
+# Evita a pausa do projeto gratuito por inatividade. Falha (e o GitHub avisa por e-mail) se a RPC não responder 200.
+# ATENÇÃO: o GitHub desativa o cron sem aviso após 60 dias sem atividade no repositório; reative em Actions.
+on:
+  schedule:
+    - cron: '17 12 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chama a RPC ping
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Variáveis VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY ausentes"
+            exit 1
+          fi
+          status=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" -d '{}' \
+            "${SUPABASE_URL%/}/rest/v1/rpc/ping")
+          echo "Status: $status"
+          if [ "$status" != "200" ]; then
+            exit 1
+          fi
