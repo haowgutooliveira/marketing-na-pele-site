@@ -12,9 +12,19 @@ describe('CF-20 tokens e fontes do design', () => {
   it('index.html carrega as 4 famílias do design com display=swap e preconnect', () => {
     expect(html).toMatch(/rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/)
     expect(html).toMatch(/rel="preconnect" href="https:\/\/fonts\.gstatic\.com"/)
-    for (const f of ['Archivo', 'Bricolage\\+Grotesque', 'Instrument\\+Sans', 'JetBrains\\+Mono'])
+    for (const f of ['Archivo', 'Figtree', 'Instrument\\+Sans', 'JetBrains\\+Mono'])
       expect(html).toMatch(new RegExp(`family=${f}`))
     expect(html).toMatch(/display=swap/)
+  })
+  it('o logotipo (.logo-marca) usa Figtree, a fonte do logotipo oficial, e não Bricolage', () => {
+    expect(css).toMatch(/--marca:\s*'Figtree'/)
+    expect(css).toMatch(/\.logo-marca \{[^}]*font: 500 [^}]*var\(--marca\)/)
+    expect(css + html).not.toMatch(/Bricolage/)
+  })
+  it('a palavra grande do rodapé (.rodape__marca) também usa Figtree, sem font-stretch', () => {
+    const regra = css.match(/\.rodape__marca \{[^}]*\}/)[0]
+    expect(regra).toMatch(/var\(--marca\)/)
+    expect(regra).not.toMatch(/font-stretch/)
   })
   it('main.css define as cores do design e não usa mais @fontsource', () => {
     const esperado = {

@@ -27,6 +27,16 @@ describe('CF-22 cabeçalho e rodapé', () => {
     expect(w.find('footer nav[aria-label^="Rodap"]').exists()).toBe(true)
     expect(w.find('footer .rodape__marca').attributes('aria-hidden')).toBe('true')
   })
+  it('rodapé tem o logotipo (ícone + nome) acima do h2 e da descrição', async () => {
+    const w = await abrir('/')
+    const logo = w.find('footer .rodape__logo')
+    expect(logo.exists()).toBe(true)
+    expect(logo.find('img').exists()).toBe(true)
+    expect(logo.find('span').text()).toBe('Marketing na Pele')
+    expect(logo.attributes('aria-hidden')).toBe('true')
+    const bloco = logo.element.parentElement
+    expect([...bloco.children].map((e) => e.tagName)).toEqual(['DIV', 'H2', 'P'])
+  })
   it('CTA do topo leva ao Raio-X', async () => {
     const w = await abrir('/blog')
     expect(w.find('header a.btn--primario').attributes('href')).toBe('/raio-x')

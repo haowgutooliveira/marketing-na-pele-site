@@ -1,6 +1,6 @@
 <script setup>
 import CtaButton from './base/CtaButton.vue'
-import icone from '../assets/icone-marketing-na-pele.svg'
+import LogoMarca from './base/LogoMarca.vue'
 defineProps({ reduzido: Boolean })
 </script>
 
@@ -8,8 +8,7 @@ defineProps({ reduzido: Boolean })
   <header class="cab">
     <div class="container cab__in">
       <RouterLink to="/" class="marca" aria-label="Marketing na Pele, página inicial">
-        <img :src="icone" alt="" width="26" height="38" />
-        <span>Marketing na Pele</span>
+        <LogoMarca />
       </RouterLink>
       <template v-if="!reduzido">
         <nav aria-label="Principal">
