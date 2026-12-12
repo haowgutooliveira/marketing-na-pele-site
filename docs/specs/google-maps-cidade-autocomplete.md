@@ -40,29 +40,29 @@ No formulário `/raio-x` o campo "Cidade e estado" é texto livre (`sp`, `São P
 - [x] [CK-06] Story + `ComoUsar.mdx` + migração 1:1 (nada a migrar hoje) — Testes: `build-storybook` OK, `tests/guiaComponentes.spec.js` cobre o novo componente, `axe` sem violações
 
 ### Camada Google (lib pura)
-- [ ] [CF-01] `configPlaces(env)` — Testes: retorna `{ key }` com `VITE_GOOGLE_MAPS_KEY`; sem chave devolve `null`
-- [ ] [CF-02] `buscarCidades(texto, {key, sessionToken, fetch, signal})` — Testes: POST na URL certa, headers `X-Goog-Api-Key` e `Content-Type`, body com `input`, região `br`, `languageCode pt-BR`, tipo cidade, `sessionToken`; mapeia para `[{placeId, texto, principal, secundario}]`
-- [ ] [CF-03] `detalhesCidade(placeId, {...})` — Testes: GET com `X-Goog-FieldMask`, mesma `sessionToken`; extrai `cidade_nome`, `uf` (`administrativeArea` short code, 2 letras maiúsculas), latitude, longitude; formata `cidade` "Santos - SP"
-- [ ] [CF-04] Debounce + descarte de resposta antiga — Testes (fake timers): 3 teclas rápidas = 1 chamada; resposta lenta da busca 1 não sobrescreve a busca 2; menos de 3 letras não chama
-- [ ] [CF-05] `sessionToken` — Testes: um token por sessão de digitação, renovado após escolher
+- [x] [CF-01] `configPlaces(env)` — Testes: retorna `{ key }` com `VITE_GOOGLE_MAPS_KEY`; sem chave devolve `null`
+- [x] [CF-02] `buscarCidades(texto, {key, sessionToken, fetch, signal})` — Testes: POST na URL certa, headers `X-Goog-Api-Key` e `Content-Type`, body com `input`, região `br`, `languageCode pt-BR`, tipo cidade, `sessionToken`; mapeia para `[{placeId, texto, principal, secundario}]`
+- [x] [CF-03] `detalhesCidade(placeId, {...})` — Testes: GET com `X-Goog-FieldMask`, mesma `sessionToken`; extrai `cidade_nome`, `uf` (`administrativeArea` short code, 2 letras maiúsculas), latitude, longitude; formata `cidade` "Santos - SP"
+- [x] [CF-04] Debounce + descarte de resposta antiga — Testes (fake timers): 3 teclas rápidas = 1 chamada; resposta lenta da busca 1 não sobrescreve a busca 2; menos de 3 letras não chama
+- [x] [CF-05] `sessionToken` — Testes: um token por sessão de digitação, renovado após escolher
 
 ### Integração e dados
-- [ ] [CF-06] `CidadeAutocomplete` no `RaioXForm` — Testes: digitar, escolher e enviar grava `cidade`, `cidade_nome`, `uf`, `place_id`, `latitude`, `longitude`, `cidade_verificada=true` no payload do Supabase
-- [ ] [CF-07] Validação — Testes: `validar` com lista ativa e sem seleção devolve `erros.cidade = "Escolha a sua cidade na lista."`; selecionada passa
-- [ ] [CF-08] `montarPayload` — Testes: inclui os novos campos; sem seleção (fallback) vai `cidade_verificada=false` e `place_id/latitude/longitude` nulos
-- [ ] [CF-09] Migration `0003` — Testes: SQL contém colunas, checks, e `grant insert (...)` com os novos campos; `revoke` mantido
-- [ ] [CF-10] Privacidade e config — Testes: `privacidade.json` cita Google Maps e valida no schema; `.env.example` e `deploy.yml` têm `VITE_GOOGLE_MAPS_KEY`; README com passo a passo da chave
+- [x] [CF-06] `CidadeAutocomplete` no `RaioXForm` — Testes: digitar, escolher e enviar grava `cidade`, `cidade_nome`, `uf`, `place_id`, `latitude`, `longitude`, `cidade_verificada=true` no payload do Supabase
+- [x] [CF-07] Validação — Testes: `validar` com lista ativa e sem seleção devolve `erros.cidade = "Escolha a sua cidade na lista."`; selecionada passa
+- [x] [CF-08] `montarPayload` — Testes: inclui os novos campos; sem seleção (fallback) vai `cidade_verificada=false` e `place_id/latitude/longitude` nulos
+- [x] [CF-09] Migration `0003` — Testes: SQL contém colunas, checks, e `grant insert (...)` com os novos campos; `revoke` mantido
+- [x] [CF-10] Privacidade e config — Testes: `privacidade.json` cita Google Maps e valida no schema; `.env.example` e `deploy.yml` têm `VITE_GOOGLE_MAPS_KEY`; README com passo a passo da chave
 
 ### Caminhos infelizes
-- [ ] [CI-01] Enviar sem escolher da lista (com API ativa) — erro, foco no campo, nada é salvo
-- [ ] [CI-02] Editar o texto após escolher — seleção descartada, volta a exigir escolha
-- [ ] [CI-03] API do Google 4xx/5xx/rede/cota — mostra "Busca indisponível", campo vira texto livre, envio permitido com `cidade_verificada=false`
-- [ ] [CI-04] Chave ausente (dev) — nenhum fetch ao Google, texto livre, `cidade_verificada=false`
-- [ ] [CI-05] Falha só no `detalhesCidade` após escolher — cai para texto livre com o texto escolhido, não verificado
-- [ ] [CI-06] Zero resultados — mensagem "Nenhuma cidade encontrada", sem erro
-- [ ] [CI-07] Duas buscas simultâneas / digitação rápida — só a última resposta é exibida; a anterior é abortada
-- [ ] [CI-08] Colar texto grande ou caracteres estranhos — limitado a 120 caracteres, sem chamar a API para texto vazio/espaços
-- [ ] [CI-09] Nome da cidade em outro país ou resultado sem `uf` — descartado da lista (só BR com UF de 2 letras)
+- [x] [CI-01] Enviar sem escolher da lista (com API ativa) — erro, foco no campo, nada é salvo
+- [x] [CI-02] Editar o texto após escolher — seleção descartada, volta a exigir escolha
+- [x] [CI-03] API do Google 4xx/5xx/rede/cota — mostra "Busca indisponível", campo vira texto livre, envio permitido com `cidade_verificada=false`
+- [x] [CI-04] Chave ausente (dev) — nenhum fetch ao Google, texto livre, `cidade_verificada=false`
+- [x] [CI-05] Falha só no `detalhesCidade` após escolher — cai para texto livre com o texto escolhido, não verificado
+- [x] [CI-06] Zero resultados — mensagem "Nenhuma cidade encontrada", sem erro
+- [x] [CI-07] Duas buscas simultâneas / digitação rápida — só a última resposta é exibida; a anterior é abortada
+- [x] [CI-08] Colar texto grande ou caracteres estranhos — limitado a 120 caracteres, sem chamar a API para texto vazio/espaços
+- [x] [CI-09] Nome da cidade em outro país ou resultado sem `uf` — descartado da lista (só BR com UF de 2 letras)
 
 ## Riscos e pendências
 - O usuário precisa criar a chave no Google Cloud (Places API (New) ativa, restrição por referrer e por API, orçamento/alerta de cota) antes de ir para produção. Sem ela o site opera em fallback.
