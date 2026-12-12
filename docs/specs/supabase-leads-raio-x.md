@@ -67,10 +67,10 @@ grant execute on function public.ping() to anon;
 - [x] [CF-02] `salvarLead(payload, {url, key, fetch})` — Testes: POST em `{url}/rest/v1/leads` com headers `apikey`, `Authorization: Bearer`, `Content-Type`, `Prefer: return=minimal`; body JSON; resolve `{ok:true}` em 201
 - [x] [CF-03] Integração no `RaioXForm`: salva antes de mostrar o sucesso — Testes: com fetch mockado em 201, `envio` aparece e o evento `enviar_raio_x` é disparado só após salvar; botão fica desabilitado durante o envio
 - [x] [CF-04] Honeypot no formulário — Testes: campo invisível (`aria-hidden`, `tabindex=-1`, `autocomplete=off`, fora da ordem de foco e do leitor de tela), vazio por padrão, sem `required`
-- [ ] [CF-05] Migration SQL versionada — Testes: arquivo contém `enable row level security`, policy de insert para `anon`, índice único em `telefone`, `revoke`/`grant` e função `ping`
-- [ ] [CF-06] Workflow de ping `.github/workflows/supabase-ping.yml` — Testes: cron 2x/semana, `workflow_dispatch`, chama `/rest/v1/rpc/ping` com `apikey`, falha se status != 200 (teste lê o YAML)
-- [ ] [CF-07] Deploy e env: `deploy.yml` e `.env.example` passam `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` — Testes: YAML do deploy contém as duas vars; `.env.example` as documenta
-- [ ] [CF-08] Privacidade — Testes: JSON da página não contém mais "não guarda esses dados" e cita que o Supabase guarda os dados enviados
+- [x] [CF-05] Migration SQL versionada — Testes: arquivo contém `enable row level security`, policy de insert para `anon`, índice único em `telefone`, `revoke`/`grant` e função `ping`
+- [x] [CF-06] Workflow de ping `.github/workflows/supabase-ping.yml` — Testes: cron 2x/semana, `workflow_dispatch`, chama `/rest/v1/rpc/ping` com `apikey`, falha se status != 200 (teste lê o YAML)
+- [x] [CF-07] Deploy e env: `deploy.yml` e `.env.example` passam `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` — Testes: YAML do deploy contém as duas vars; `.env.example` as documenta
+- [x] [CF-08] Privacidade — Testes: JSON da página não contém mais "não guarda esses dados" e cita que o Supabase guarda os dados enviados
 - [x] [CI-01] Honeypot preenchido (bot) — Testes: nenhuma chamada `fetch`; UI mostra sucesso falso sem registrar
 - [x] [CI-02] Supabase fora (rede/5xx) — Testes: `role="alert"`, dados mantidos, botão "Tentar de novo" e link para o direct (`negocio.instagramDm`); WhatsApp NÃO abre
 - [x] [CI-03] Duplo clique/envio simultâneo — Testes: apenas um `fetch` (guarda `salvando`)
