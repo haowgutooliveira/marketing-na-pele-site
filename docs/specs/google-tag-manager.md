@@ -46,3 +46,10 @@ Instalamos o padrão oficial do GTM.
 ## Fora do escopo
 - Configurar tags/gatilhos dentro do painel do GTM (GA4, Pixel, conversões): feito por você no GTM.
 - Consent Mode v2 dentro do GTM.
+
+## Revisão (11/12/2026): GTM carrega sempre
+Decisão do negócio: o GTM (e, dentro dele, Meta e Analytics) carrega em todas as páginas, com ou sem aceite no banner.
+- [x] [CF-07] `carregarTerceiros` não depende mais de consentimento; `App.vue` carrega no mount
+- [x] [CF-08] Privacidade passa a dizer que a medição ocorre mesmo se o aviso for recusado
+- [x] [CF-09] Salvaguarda: a faixa de faturamento do Raio-X só entra no evento `enviar_raio_x` com aceite (promessa CI-14 mantida)
+- Pendente de decisão: o texto do banner ainda diz "Você pode recusar sem perder nada", o que deixou de ser exato.

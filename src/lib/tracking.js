@@ -34,11 +34,11 @@ function add(doc, id, props) {
 
 const ID_GTM = /^GTM-[A-Z0-9]{4,10}$/
 
-// Terceiros só carregam com ID válido E consentimento "aceito". Hoje o único é o GTM
-// (GA4, Pixel e demais tags vivem dentro do contêiner).
-export function carregarTerceiros({ gtmId, consentimento, doc, win = typeof window !== 'undefined' ? window : null }) {
+// O GTM carrega em todas as páginas, com ou sem aceite no banner (decisão do negócio),
+// desde que haja ID válido. GA4, Pixel e demais tags vivem dentro do contêiner.
+export function carregarTerceiros({ gtmId, doc, win = typeof window !== 'undefined' ? window : null }) {
   const carregados = []
-  if (consentimento !== 'aceito' || !doc || !win) return carregados
+  if (!doc || !win) return carregados
   if (typeof gtmId === 'string' && ID_GTM.test(gtmId)) {
     if (!doc.querySelector('script[data-mnp="gtm"]')) {
       win.dataLayer = win.dataLayer || []
