@@ -71,6 +71,11 @@ function confirmarRef() {
   refTexto.value = erroRef.value ? refTexto.value : ''
   if (!erroRef.value) delete erros.value.referencias
 }
+// Espaço, vírgula ou ponto e vírgula no fim do texto confirmam o perfil (vale também no teclado do celular).
+function aoDigitarRef() {
+  erroRef.value = ''
+  if (/[\s,;]$/.test(refTexto.value)) confirmarRef()
+}
 function aoTeclarRef(e) {
   if (e.key === 'Enter' || e.key === ',') {
     e.preventDefault()
@@ -203,7 +208,8 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
       <div class="campo">
         <label for="rx-referencias">Perfis de referência para analisarmos (de 3 a {{ MAX_REFERENCIAS }})</label>
         <p id="dica-ref" class="dica"
-          >Perfis do Instagram que já atendem bem o cliente que você quer atrair. Digite o @ e aperte Enter.</p
+          >Perfis do Instagram que já atendem bem o cliente que você quer atrair. Digite o @ e aperte Enter, espaço,
+          vírgula ou ponto e vírgula.</p
         >
         <div class="chips-ref" :class="{ 'chips-ref--erro': erroRefVisivel }">
           <div v-for="(r, i) in f.referencias" :key="r" class="chip" data-teste="chip">
@@ -221,7 +227,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
             :aria-describedby="erroRefVisivel ? 'erro-referencias dica-ref' : 'dica-ref'"
             @keydown="aoTeclarRef"
             @paste="$nextTick(confirmarRef)"
-            @input="erroRef = ''"
+            @input="aoDigitarRef"
           />
           <button
             type="button"

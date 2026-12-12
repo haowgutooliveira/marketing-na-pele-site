@@ -257,6 +257,76 @@ describe('RaioXForm: perfis de referência', () => {
   })
 })
 
+describe('RaioXForm: separadores criam o perfil (referencias-separadores)', () => {
+  // simula quem digita: o valor muda e o evento input dispara (sem keydown, como no teclado do celular)
+  const digitar = (w, valor) => w.find('#rx-referencias').setValue(valor)
+  const chips = (w) => w.findAll('div[data-teste="chip"]').map((c) => c.find('span').text())
+
+  it('CF-01: espaço após @perfil cria o chip e limpa o campo', async () => {
+    const w = montar()
+    await digitar(w, '@ana ')
+    expect(chips(w)).toEqual(['@ana'])
+    expect(w.find('#rx-referencias').element.value).toBe('')
+  })
+  it.each([
+    ['@ana;', ';'],
+    ['@ana,', ','],
+  ])('CF-02: "%s" cria o chip', async (texto) => {
+    const w = montar()
+    await digitar(w, texto)
+    expect(chips(w)).toEqual(['@ana'])
+    expect(w.find('#rx-referencias').element.value).toBe('')
+  })
+  it('CF-03: vários perfis em sequência', async () => {
+    const w = montar()
+    await digitar(w, '@a ')
+    await digitar(w, '@b;')
+    await digitar(w, '@c,')
+    expect(chips(w)).toEqual(['@a', '@b', '@c'])
+  })
+  it('CF-04: a dica cita os separadores', () => {
+    const t = montar().find('#dica-ref').text()
+    expect(t).toMatch(/espaço/)
+    expect(t).toMatch(/vírgula/)
+    expect(t).toMatch(/ponto e vírgula/)
+  })
+  it.each([' ', ';', ',', ' ; , '])('CI-01: só separadores ("%s") são ignorados em silêncio', async (texto) => {
+    const w = montar()
+    await digitar(w, texto)
+    expect(chips(w)).toHaveLength(0)
+    expect(w.find('#erro-referencias').exists()).toBe(false)
+    expect(w.find('#rx-referencias').element.value).toBe('')
+  })
+  it('CI-02: perfil inválido mantém o texto e mostra o erro', async () => {
+    const w = montar()
+    await digitar(w, '@jo#ao ')
+    expect(chips(w)).toHaveLength(0)
+    expect(w.find('#rx-referencias').element.value).toContain('@jo#ao')
+    expect(w.find('#erro-referencias').attributes('role')).toBe('alert')
+    expect(w.find('#erro-referencias').text()).toMatch(/válido/i)
+  })
+  it('CI-03: duplicado e 9º perfil continuam com erro', async () => {
+    const w = montar()
+    await digitar(w, '@ana ')
+    await digitar(w, '@ana ')
+    expect(chips(w)).toEqual(['@ana'])
+    expect(w.find('#erro-referencias').text()).toMatch(/já/i)
+    await w.find('#rx-referencias').setValue('')
+    for (let i = 0; i < 7; i++) await digitar(w, `@p${i} `)
+    expect(chips(w)).toHaveLength(8)
+    expect(w.find('#rx-referencias').attributes('disabled')).toBeDefined()
+  })
+  it('CI-04: digitar sem separador não cria chip; o erro some ao editar', async () => {
+    const w = montar()
+    await digitar(w, '@ana')
+    expect(chips(w)).toHaveLength(0)
+    await digitar(w, '@jo#ao ')
+    expect(w.find('#erro-referencias').exists()).toBe(true)
+    await digitar(w, '@joao')
+    expect(w.find('#erro-referencias').exists()).toBe(false)
+  })
+})
+
 describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
   it('select com as 5 faixas e a opção inicial vazia', () => {
     const w = montar()
