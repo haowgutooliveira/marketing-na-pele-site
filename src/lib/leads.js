@@ -1,6 +1,5 @@
 // Grava o lead do Raio-X no Supabase via REST (sem SDK, para não pesar o bundle).
 // A anon key é pública por desenho: a proteção é a RLS da tabela (ver supabase/migrations).
-export const POLITICA_VERSAO = '2026-12-12'
 
 // Só aceita URL https e chave preenchida; sem isso o formulário segue direto ao WhatsApp.
 export function configSupabase(env = import.meta.env) {
@@ -24,7 +23,6 @@ export function montarPayload(d, { origem = '' } = {}) {
     telefone: d.telefone,
     origem: origem || null,
     consentimento: true,
-    politica_versao: POLITICA_VERSAO,
   }
 }
 

@@ -1,6 +1,7 @@
 name: Ping do Supabase
 
 # Evita a pausa do projeto gratuito por inatividade. Falha (e o GitHub avisa por e-mail) se a RPC não responder 200.
+# ATENÇÃO: o GitHub desativa o cron sem aviso após 60 dias sem atividade no repositório; reative em Actions.
 on:
   schedule:
     - cron: '17 12 * * 1,4'

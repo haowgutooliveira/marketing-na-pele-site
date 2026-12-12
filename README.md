@@ -69,7 +69,7 @@ O formulário `/raio-x` grava cada lead no Supabase (plano gratuito) por `fetch`
 
 1. Aplique `supabase/migrations/0001_leads.sql` no projeto (SQL Editor ou `apply_migration`).
 2. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em Settings > Secrets and variables > Actions > **Variables** (veja `.env.example`). Use a chave `anon`; nunca a `service_role`.
-3. O workflow `supabase-ping.yml` chama a RPC `ping()` 2x por semana para o projeto não pausar por inatividade. Teste em Actions > Ping do Supabase > Run workflow. O GitHub desativa workflows agendados após 60 dias sem atividade no repositório; se o ping falhar, ele avisa por e-mail.
+3. O workflow `supabase-ping.yml` chama a RPC `ping()` 2x por semana para o projeto não pausar por inatividade. Teste em Actions > Ping do Supabase > Run workflow. Se a RPC não responder, o job falha e o GitHub avisa por e-mail. Mas o GitHub desativa workflows agendados após 60 dias sem atividade no repositório, e isso acontece sem aviso: reative o workflow em Actions (ou faça um commit) a cada ~2 meses.
 
 **Verificar a RLS (depois de aplicar a migration)**
 

@@ -165,6 +165,18 @@ describe('RaioXForm + Supabase: caminhos infelizes', () => {
     expect(document.activeElement.id).toBe('rx-telefone')
     expect(w.find('#erro-consentimento').exists()).toBe(true)
   })
+  it('campo longo (>120) é barrado na validação, sem fetch, e o alerta antigo some', async () => {
+    fetchMock.mockResolvedValue(resposta(409))
+    const w = montar()
+    await preencher(w)
+    await enviar(w)
+    expect(w.find('[data-teste="duplicado"]').exists()).toBe(true)
+    await w.find('#rx-cidade').setValue('x'.repeat(150))
+    await enviar(w)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(w.find('#erro-cidade').exists()).toBe(true)
+    expect(w.find('[data-teste="duplicado"]').exists()).toBe(false)
+  })
   it('CI-06: sem VITE_SUPABASE_*, funciona como antes (vai direto ao WhatsApp, sem fetch)', async () => {
     const w = montar({ supabase: null })
     await preencher(w)

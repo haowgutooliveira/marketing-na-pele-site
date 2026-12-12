@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { montarPayload, salvarLead, configSupabase, POLITICA_VERSAO } from '../src/lib/leads.js'
+import { montarPayload, salvarLead, configSupabase } from '../src/lib/leads.js'
 import { validar, TIPOS, DORES, FATURAMENTOS } from '../src/lib/raioxForm.js'
 
 const entrada = {
@@ -33,7 +33,6 @@ describe('montarPayload (CF-01)', () => {
       telefone: '11999998888',
       origem: 'agenda-cheia-tatuador',
       consentimento: true,
-      politica_versao: POLITICA_VERSAO,
     })
   })
   it('origem vazia vira null e o honeypot nunca entra no payload', () => {

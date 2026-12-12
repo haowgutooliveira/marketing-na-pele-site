@@ -89,6 +89,7 @@ async function removerRef(i) {
 async function enviar() {
   if (refTexto.value.trim()) confirmarRef()
   if (envio.value || salvando.value) return // CI-12 e CI-03: envio duplo
+  falha.value = ''
   const r = validar(f)
   erros.value = r.erros
   if (!r.ok) {
@@ -97,7 +98,6 @@ async function enviar() {
     document.getElementById(`rx-${primeiro}`)?.focus()
     return
   }
-  falha.value = ''
   if (f.website) {
     // bot: mostra o sucesso sem gravar nem medir
     envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
@@ -105,8 +105,14 @@ async function enviar() {
   }
   if (props.supabase) {
     salvando.value = true
-    const res = await salvarLead(montarPayload(r.dados, { origem: props.origem }), props.supabase)
-    salvando.value = false
+    let res
+    try {
+      res = await salvarLead(montarPayload(r.dados, { origem: props.origem }), props.supabase)
+    } catch {
+      res = { ok: false, motivo: 'erro' }
+    } finally {
+      salvando.value = false
+    }
     if (!res.ok) {
       falha.value = res.motivo
       return
@@ -146,6 +152,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
           <label for="rx-nome">Seu nome</label>
           <input
             id="rx-nome"
+            maxlength="120"
             v-model="f.nome"
             autocomplete="name"
             :aria-invalid="erros.nome ? 'true' : undefined"
@@ -184,6 +191,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
           <label for="rx-estilo">Seu estilo principal</label>
           <input
             id="rx-estilo"
+            maxlength="120"
             v-model="f.estilo"
             placeholder="fineline, realismo, blackwork..."
             :aria-invalid="erros.estilo ? 'true' : undefined"
@@ -235,6 +243,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
           <label for="rx-cidade">Cidade e estado</label>
           <input
             id="rx-cidade"
+            maxlength="120"
             v-model="f.cidade"
             autocomplete="address-level2"
             :aria-invalid="erros.cidade ? 'true' : undefined"
@@ -298,11 +307,11 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
       </div>
       <p v-if="erros.consentimento" id="erro-consentimento" class="erro">{{ erros.consentimento }}</p>
       <div class="campo-hp" aria-hidden="true">
-        <label for="rx-website">Não preencha este campo</label>
+        <label for="rx-confirma-x">Não preencha este campo</label>
         <input
-          id="rx-website"
+          id="rx-confirma-x"
           v-model="f.website"
-          name="website"
+          name="rx_confirma_x"
           data-teste="honeypot"
           tabindex="-1"
           autocomplete="off"
