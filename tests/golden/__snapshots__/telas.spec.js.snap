@@ -447,7 +447,7 @@ exports[`Golden das telas > HTML e metadados de /privacidade não mudam > main 1
     <h2>Como usamos</h2>
     <p>Só para analisar o seu perfil público, enviar o Raio-X e conversar sobre ele. O site não guarda esses dados: a mensagem é montada no seu aparelho e enviada por você pelo WhatsApp (@mktnapele no Instagram, se preferir).</p>
     <h2>Medição do site</h2>
-    <p>Usamos o Google Tag Manager, que reúne as ferramentas de medição, só se você aceitar no aviso do site. Se o seu navegador estiver com JavaScript desligado, o aviso não aparece e o Tag Manager é carregado mesmo assim, por um recurso próprio dele para esse caso. Recusar não muda nada na sua navegação. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site.</p>
+    <p>Usamos o Google Tag Manager, que reúne as nossas ferramentas de medição, em todas as páginas do site, mesmo se você recusar o aviso. Ele registra como você navega para entendermos quais conteúdos ajudam os tatuadores. O aviso do site registra a sua escolha, mas não bloqueia essa medição. A faixa de faturamento que você escolher só é enviada a essas ferramentas se você aceitar o aviso do site.</p>
     <h2>Fontes de letra</h2>
     <p>As fontes do site são carregadas do Google Fonts. Ao abrir uma página, o seu navegador se conecta aos servidores do Google e eles recebem o seu endereço IP, como em qualquer pedido de arquivo na internet. Não usamos essa conexão para identificar você.</p>
     <h2>Exclusão</h2>

@@ -3,7 +3,7 @@ import { reactive, ref, computed, nextTick } from 'vue'
 import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
-import { track } from '../lib/tracking.js'
+import { track, lerConsentimento } from '../lib/tracking.js'
 import BaseButton from './base/BaseButton.vue'
 
 const props = defineProps({
@@ -91,7 +91,9 @@ async function enviar() {
     return
   }
   envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
-  track('enviar_raio_x', { origem: props.origem, faturamento: f.faturamento })
+  // a faixa de faturamento só vai à medição com aceite no aviso (o GTM carrega sempre)
+  const aceitou = lerConsentimento(window.localStorage) === 'aceito'
+  track('enviar_raio_x', { origem: props.origem, ...(aceitou && { faturamento: f.faturamento }) })
 }
 
 async function copiar() {

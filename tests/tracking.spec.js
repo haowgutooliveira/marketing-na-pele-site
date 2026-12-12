@@ -26,7 +26,7 @@ describe('tracking (GTM)', () => {
   })
   it('com ID e consentimento carrega o GTM com init padrão (CF-01)', () => {
     const w = {}
-    const r = carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'aceito', doc, win: w })
+    const r = carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', doc, win: w })
     expect(r).toEqual(['gtm'])
     const s = doc.querySelector('script[data-mnp="gtm"]')
     expect(s.async).toBe(true)
@@ -37,14 +37,14 @@ describe('tracking (GTM)', () => {
   it('preserva eventos já enfileirados no dataLayer (CF-02)', () => {
     const w = {}
     track('page_view', { pagina: '/' }, w)
-    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'aceito', doc, win: w })
+    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', doc, win: w })
     expect(w.dataLayer[0]).toEqual({ event: 'page_view', pagina: '/' })
     expect(w.dataLayer[1]).toMatchObject({ event: 'gtm.js' })
   })
   it('não duplica o GTM em chamadas repetidas (CF-03)', () => {
     const w = {}
-    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'aceito', doc, win: w })
-    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'aceito', doc, win: w })
+    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', doc, win: w })
+    carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', doc, win: w })
     expect(doc.querySelectorAll('script[data-mnp="gtm"]').length).toBe(1)
     expect(w.dataLayer.filter((e) => e.event === 'gtm.js').length).toBe(1)
   })
@@ -61,25 +61,25 @@ describe('tracking (GTM)', () => {
     expect(doc.querySelector('script[data-mnp="ga4"]')).toBe(null)
     expect(doc.querySelector('script[data-mnp="pixel"]')).toBe(null)
   })
-  it('consentimento recusado ou ausente não carrega nada (CI-01)', () => {
-    expect(carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'recusado', doc, win: {} })).toEqual([])
-    expect(carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: null, doc, win: {} })).toEqual([])
-    expect(doc.querySelectorAll('script').length).toBe(0)
+  it.each(['recusado', null, 'aceito'])('carrega o GTM independente do consentimento %j (CF-07)', (consentimento) => {
+    const r = carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento, doc, win: {} })
+    expect(r).toEqual(['gtm'])
+    expect(doc.querySelectorAll('script[data-mnp="gtm"]').length).toBe(1)
   })
   it('sem ID não carrega nada, mesmo com consentimento (CI-02)', () => {
-    expect(carregarTerceiros({ gtmId: '', consentimento: 'aceito', doc, win: {} })).toEqual([])
-    expect(carregarTerceiros({ gtmId: undefined, consentimento: 'aceito', doc, win: {} })).toEqual([])
+    expect(carregarTerceiros({ gtmId: '', doc, win: {} })).toEqual([])
+    expect(carregarTerceiros({ gtmId: undefined, doc, win: {} })).toEqual([])
     expect(doc.querySelectorAll('script').length).toBe(0)
   })
   it.each(['<script>', 'GTM-', 'abc', 'GTM-AB CD', 'GTM-abc123', 'GTM-N5MCNSMK"><x'])(
     'ID inválido %j não carrega (CI-03)',
     (gtmId) => {
-      expect(carregarTerceiros({ gtmId, consentimento: 'aceito', doc, win: {} })).toEqual([])
+      expect(carregarTerceiros({ gtmId, doc, win: {} })).toEqual([])
       expect(doc.querySelectorAll('script').length).toBe(0)
     },
   )
   it('sem doc (SSG) retorna vazio sem erro (CI-04)', () => {
-    expect(carregarTerceiros({ gtmId: 'GTM-N5MCNSMK', consentimento: 'aceito' })).toEqual([])
+    expect(carregarTerceiros({ gtmId: 'GTM-N5MCNSMK' })).toEqual([])
   })
 })
 
@@ -105,14 +105,19 @@ describe('configuração e privacidade (CF-05, CF-06)', () => {
     expect(deploy).not.toMatch(/VITE_GA4_ID|VITE_META_PIXEL_ID/)
     expect(ler('.env.example')).toContain('VITE_GTM_ID')
   })
+  it('App.vue carrega o GTM no mount sem depender do consentimento (CF-07)', () => {
+    const app = ler('src/App.vue')
+    expect(app).not.toMatch(/lerConsentimento|@escolha/)
+  })
   it('App.vue lê só VITE_GTM_ID', () => {
     const app = ler('src/App.vue')
     expect(app).toContain('VITE_GTM_ID')
     expect(app).not.toMatch(/VITE_GA4_ID|VITE_META_PIXEL_ID/)
   })
-  it('Privacidade cita Google Tag Manager e o noscript', () => {
+  it('Privacidade diz que o GTM carrega sempre e que o aviso não o bloqueia (CF-08)', () => {
     const txt = ler('src/content/paginas/privacidade.json')
     expect(txt).toContain('Google Tag Manager')
-    expect(txt).toMatch(/JavaScript/)
+    expect(txt).not.toMatch(/só se você aceitar/)
+    expect(txt).toMatch(/mesmo se você recusar/)
   })
 })
