@@ -71,17 +71,10 @@ describe('CF-35 e CF-36 interação e pausa', () => {
     await vi.advanceTimersByTimeAsync(3000)
     expect(atual(w)).toBe(1)
   })
-  it('botão de pausa (WCAG 2.2.2) com aria-pressed para e retoma', async () => {
+  it('não oferece botão de pausa manual', () => {
     const w = montar({ frases, intervalo: 1000 })
-    const b = w.find('button[data-teste="pausar"]')
-    expect(b.attributes('aria-pressed')).toBe('false')
-    await b.trigger('click')
-    expect(b.attributes('aria-pressed')).toBe('true')
-    await vi.advanceTimersByTimeAsync(3000)
-    expect(atual(w)).toBe(0)
-    await b.trigger('click')
-    await vi.advanceTimersByTimeAsync(1000)
-    expect(atual(w)).toBe(1)
+    expect(w.find('button[data-teste="pausar"]').exists()).toBe(false)
+    expect(w.text()).not.toMatch(/troca automática/i)
   })
 })
 

@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-  <section class="secao">
+  <section class="secao secao-mural">
     <div class="container">
       <h2 v-reveal
         >{{ titulo }} <span style="color: var(--azul)">{{ destaque }}</span></h2

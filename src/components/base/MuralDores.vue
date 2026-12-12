@@ -15,10 +15,9 @@ const pose = (i) => POSES[i % POSES.length]
 const atual = ref(0)
 const sobre = ref(false)
 const foco = ref(false)
-const manual = ref(false)
 const reduzido = ref(false)
 let timer = null
-const pausado = () => sobre.value || foco.value || manual.value || reduzido.value
+const pausado = () => sobre.value || foco.value || reduzido.value
 // Clique de mouse não deve deixar o foco preso no botão (senão a troca pararia para sempre);
 // Enter/Espaço (detail 0) mantêm o foco: quem usa teclado continua pausado.
 function entrar(i) {
@@ -84,15 +83,5 @@ onBeforeUnmount(() => clearInterval(timer))
         >
       </li>
     </ul>
-    <button
-      v-if="frases.length > 1 && !reduzido"
-      type="button"
-      class="mural__pausa"
-      data-teste="pausar"
-      :aria-pressed="manual ? 'true' : 'false'"
-      @click="manual = !manual"
-    >
-      {{ manual ? 'Retomar troca automática' : 'Pausar troca automática' }}
-    </button>
   </div>
 </template>

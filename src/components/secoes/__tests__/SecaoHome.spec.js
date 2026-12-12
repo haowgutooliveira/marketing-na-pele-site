@@ -26,6 +26,10 @@ describe('SecaoMural (CF-18)', () => {
     expect(w.find('.lead').text()).toBe('Se alguma frase é sua.')
     expect(w.findAll('.mural__frase')).toHaveLength(2)
   })
+  it('a seção tem o gancho .secao-mural que centraliza título e lead', async () => {
+    await montar(SecaoMural, { titulo: 'Você já pensou', destaque: 'isso?', lead: 'Lead.', frases })
+    expect(w.find('section').classes()).toContain('secao-mural')
+  })
 })
 
 describe('SecaoArtigosDestaque (CF-18)', () => {

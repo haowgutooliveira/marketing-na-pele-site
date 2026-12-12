@@ -25,7 +25,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
     </div>
   </section>
-  <section class="secao">
+  <section class="secao secao-mural">
     <div class="container">
       <h2>Você já pensou <span style="color: var(--azul);">isso?</span></h2>
       <p class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
@@ -75,7 +75,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
           <li class="mural__frase mural__frase--dir mural__frase--4"><button type="button">"Cliente me pediu desconto de novo."</button></li>
           <li class="mural__frase mural__frase--dir mural__frase--5"><button type="button">"Posto todo dia e a agenda não enche."</button></li>
           <li class="mural__frase mural__frase--dir mural__frase--6"><button type="button">"Quero cobrar mais, mas tenho medo de perder cliente."</button></li>
-        </ul><button type="button" class="mural__pausa" data-teste="pausar" aria-pressed="false">Pausar troca automática</button>
+        </ul>
       </div>
     </div>
   </section>
