@@ -8,7 +8,7 @@ Hoje a seção da Home tem uma lista de 6 frases à esquerda e uma foto única �
 1. Chega na seção: vê a pilha de 6 polaroides (levemente giradas, sobrepostas) no centro e as 6 frases ao redor (3 de cada lado no desktop).
 2. A cada ~3,8 s uma polaroide sobe ao topo e fica reta; a frase correspondente ganha destaque.
 3. Passar o mouse, focar com teclado ou clicar numa frase traz a polaroide dela ao topo e pausa a troca.
-4. Botão "Pausar troca automática" para quem quiser parar de vez.
+4. (Removido em 2026-12-12) O botão "Pausar troca automática" saiu da home por decisão de produto; a troca segue pausando com mouse, foco e movimento reduzido.
 
 ## Decisões de design (entrevista)
 - Frases: **todas visíveis ao mesmo tempo**, em volta da pilha.
