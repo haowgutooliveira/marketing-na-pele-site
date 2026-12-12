@@ -32,12 +32,12 @@ No formulário `/raio-x` o campo "Cidade e estado" é texto livre (`sp`, `São P
 ## Tarefas (fatiadas em TDD)
 
 ### Sub-branch do componente genérico
-- [ ] [CK-01] `BaseAutocomplete` renderiza combobox acessível — Testes: `role=combobox`, `aria-expanded`, `aria-controls`, `aria-autocomplete=list`; lista `role=listbox` com `role=option`
-- [ ] [CK-02] Teclado — Testes: ↓/↑ movem `aria-activedescendant`; Enter escolhe e emite `selecionar`; Esc fecha; Tab fecha sem escolher
-- [ ] [CK-03] Mouse/toque — Testes: clique na opção emite `selecionar`; `mousedown` não tira o foco do campo antes do clique
-- [ ] [CK-04] Estados — Testes: `carregando`, `vazio` ("sem resultados"), `erro` renderizam mensagem com `role=status`; `aria-live` anuncia "N resultados"
-- [ ] [CK-05] Botão limpar e selo — Testes: × só aparece com valor, emite `limpar`, devolve o foco; slot/prop do selo "Powered by Google"
-- [ ] [CK-06] Story + `ComoUsar.mdx` + migração 1:1 (nada a migrar hoje) — Testes: `build-storybook` OK, `tests/guiaComponentes.spec.js` cobre o novo componente, `axe` sem violações
+- [x] [CK-01] `BaseAutocomplete` renderiza combobox acessível — Testes: `role=combobox`, `aria-expanded`, `aria-controls`, `aria-autocomplete=list`; lista `role=listbox` com `role=option`
+- [x] [CK-02] Teclado — Testes: ↓/↑ movem `aria-activedescendant`; Enter escolhe e emite `selecionar`; Esc fecha; Tab fecha sem escolher
+- [x] [CK-03] Mouse/toque — Testes: clique na opção emite `selecionar`; `mousedown` não tira o foco do campo antes do clique
+- [x] [CK-04] Estados — Testes: `carregando`, `vazio` ("sem resultados"), `erro` renderizam mensagem com `role=status`; `aria-live` anuncia "N resultados"
+- [x] [CK-05] Botão limpar e selo — Testes: × só aparece com valor, emite `limpar`, devolve o foco; slot/prop do selo "Powered by Google"
+- [x] [CK-06] Story + `ComoUsar.mdx` + migração 1:1 (nada a migrar hoje) — Testes: `build-storybook` OK, `tests/guiaComponentes.spec.js` cobre o novo componente, `axe` sem violações
 
 ### Camada Google (lib pura)
 - [ ] [CF-01] `configPlaces(env)` — Testes: retorna `{ key }` com `VITE_GOOGLE_MAPS_KEY`; sem chave devolve `null`
