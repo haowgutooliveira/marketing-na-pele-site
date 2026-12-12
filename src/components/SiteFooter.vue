@@ -2,7 +2,7 @@
 import { artigos } from '../content/index.js'
 import { pilaresComArtigos } from '../data/pilares.js'
 import { negocio } from '../data/negocio.js'
-import icone from '../assets/icone-marketing-na-pele.svg'
+import LogoMarca from './base/LogoMarca.vue'
 const pilares = pilaresComArtigos(artigos)
 </script>
 
@@ -11,8 +11,7 @@ const pilares = pilaresComArtigos(artigos)
     <div class="container rodape__grid">
       <div>
         <div class="rodape__logo" aria-hidden="true">
-          <img :src="icone" alt="" width="26" height="38" />
-          <span>Marketing na Pele</span>
+          <LogoMarca />
         </div>
         <h2>Marketing na Pele</h2>
         <p>Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem.</p>

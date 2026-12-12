@@ -16,9 +16,9 @@ describe('CF-20 tokens e fontes do design', () => {
       expect(html).toMatch(new RegExp(`family=${f}`))
     expect(html).toMatch(/display=swap/)
   })
-  it('o logotipo (.marca) usa Figtree, a fonte do logotipo oficial, e não Bricolage', () => {
+  it('o logotipo (.logo-marca) usa Figtree, a fonte do logotipo oficial, e não Bricolage', () => {
     expect(css).toMatch(/--marca:\s*'Figtree'/)
-    expect(css).toMatch(/\.marca \{[^}]*font: 500 [^}]*var\(--marca\)/)
+    expect(css).toMatch(/\.logo-marca \{[^}]*font: 500 [^}]*var\(--marca\)/)
     expect(css + html).not.toMatch(/Bricolage/)
   })
   it('a palavra grande do rodapé (.rodape__marca) também usa Figtree, sem font-stretch', () => {
