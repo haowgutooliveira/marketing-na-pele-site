@@ -21,6 +21,11 @@ describe('CF-20 tokens e fontes do design', () => {
     expect(css).toMatch(/\.marca \{[^}]*font: 500 [^}]*var\(--marca\)/)
     expect(css + html).not.toMatch(/Bricolage/)
   })
+  it('a palavra grande do rodapé (.rodape__marca) também usa Figtree, sem font-stretch', () => {
+    const regra = css.match(/\.rodape__marca \{[^}]*\}/)[0]
+    expect(regra).toMatch(/var\(--marca\)/)
+    expect(regra).not.toMatch(/font-stretch/)
+  })
   it('main.css define as cores do design e não usa mais @fontsource', () => {
     const esperado = {
       papel: '#f2efe8',
