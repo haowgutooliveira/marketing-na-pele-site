@@ -5,6 +5,8 @@ import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
 import { track, lerConsentimento } from '../lib/tracking.js'
 import { configSupabase, montarPayload, salvarLead } from '../lib/leads.js'
+import { configPlaces } from '../lib/places.js'
+import CidadeAutocomplete from './CidadeAutocomplete.vue'
 import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
 
@@ -13,6 +15,8 @@ const props = defineProps({
   numero: { type: String, default: negocio.whatsapp },
   // { url, key } do Supabase; sem isso o formulário vai direto ao WhatsApp, sem gravar o lead
   supabase: { type: Object, default: () => configSupabase() },
+  // { key } da Places API (Google); sem isso a cidade é texto livre, salva como não verificada
+  places: { type: Object, default: () => configPlaces() },
 })
 
 const campos = [
@@ -37,6 +41,7 @@ const f = reactive({
   faturamento: '',
   telefone: '',
   referencias: [],
+  local: null, // cidade escolhida na lista do Google
   consentimento: false,
   website: '', // honeypot: pessoas não veem nem preenchem
 })
@@ -49,6 +54,8 @@ const envio = ref(null)
 const salvando = ref(false)
 const falha = ref('') // '' | 'erro' | 'duplicado'
 const aviso = ref('')
+// A lista vale enquanto o Google responde; se falhar, vira texto livre (não verificado)
+const listaAtiva = ref(!!props.places)
 let iniciou = false
 
 function aoEditar() {
@@ -95,7 +102,7 @@ async function enviar() {
   if (refTexto.value.trim()) confirmarRef()
   if (envio.value || salvando.value) return // CI-12 e CI-03: envio duplo
   falha.value = ''
-  const r = validar(f)
+  const r = validar(f, { exigirLista: listaAtiva.value })
   erros.value = r.erros
   if (!r.ok) {
     await nextTick()
@@ -247,13 +254,16 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
       <div class="form__linha">
         <div class="campo">
           <label for="rx-cidade">Cidade e estado</label>
-          <input
+          <CidadeAutocomplete
             id="rx-cidade"
-            maxlength="120"
             v-model="f.cidade"
+            :places="props.places"
+            maxlength="120"
             autocomplete="address-level2"
             :aria-invalid="erros.cidade ? 'true' : undefined"
             :aria-describedby="descreve('cidade')"
+            @update:local="f.local = $event"
+            @indisponivel="listaAtiva = false"
           />
           <p v-if="erros.cidade" id="erro-cidade" class="erro">{{ erros.cidade }}</p>
         </div>

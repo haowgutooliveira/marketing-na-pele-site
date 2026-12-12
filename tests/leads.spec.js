@@ -33,6 +33,12 @@ describe('montarPayload (CF-01)', () => {
       telefone: '11999998888',
       origem: 'agenda-cheia-tatuador',
       consentimento: true,
+      cidade_nome: null,
+      uf: null,
+      place_id: null,
+      latitude: null,
+      longitude: null,
+      cidade_verificada: false,
     })
   })
   it('origem vazia vira null e o honeypot nunca entra no payload', () => {
@@ -40,6 +46,33 @@ describe('montarPayload (CF-01)', () => {
     const p = montarPayload({ ...dados, website: 'http://spam' }, {})
     expect(p.origem).toBeNull()
     expect(Object.keys(p)).not.toContain('website')
+  })
+})
+
+describe('montarPayload com cidade do Google (CF-08)', () => {
+  const local = {
+    cidade: 'Santos - SP',
+    cidade_nome: 'Santos',
+    uf: 'SP',
+    place_id: 'ChIJsantos',
+    latitude: -23.9608,
+    longitude: -46.3336,
+  }
+  it('inclui cidade estruturada, place_id, coordenadas e cidade_verificada=true', () => {
+    const { dados } = validar({ ...entrada, cidade: 'Santos - SP', local })
+    expect(montarPayload(dados, {})).toMatchObject({ ...local, cidade_verificada: true })
+  })
+  it('sem escolha da lista vai cidade_verificada=false e os campos do Google nulos', () => {
+    const { dados } = validar(entrada)
+    expect(montarPayload(dados, {})).toMatchObject({
+      cidade: 'São Paulo/SP',
+      cidade_nome: null,
+      uf: null,
+      place_id: null,
+      latitude: null,
+      longitude: null,
+      cidade_verificada: false,
+    })
   })
 })
 

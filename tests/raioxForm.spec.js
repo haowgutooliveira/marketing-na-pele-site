@@ -144,3 +144,35 @@ describe('faixa de faturamento mensal (CF-16, CI-13)', () => {
   })
   it('devolve a faixa nos dados', () => expect(validar(ok).dados.faturamento).toBe('De R$ 3.001 a R$ 6.000'))
 })
+
+describe('validar com a lista do Google (CF-07)', () => {
+  const local = {
+    cidade: 'Santos - SP',
+    cidade_nome: 'Santos',
+    uf: 'SP',
+    place_id: 'ChIJsantos',
+    latitude: -23.9,
+    longitude: -46.3,
+  }
+  it('lista ativa e sem escolha: erro pedindo para escolher na lista', () => {
+    const r = validar({ ...ok, cidade: 'Santos' }, { exigirLista: true })
+    expect(r.ok).toBe(false)
+    expect(r.erros.cidade).toBe('Escolha a sua cidade na lista.')
+  })
+  it('lista ativa e cidade escolhida: passa e devolve o local', () => {
+    const r = validar({ ...ok, cidade: 'Santos - SP', local }, { exigirLista: true })
+    expect(r.ok).toBe(true)
+    expect(r.dados.local).toEqual(local)
+  })
+  it('lista inativa (fallback): texto livre continua valendo, local nulo', () => {
+    const r = validar({ ...ok, cidade: 'Santos SP' }, { exigirLista: false })
+    expect(r.ok).toBe(true)
+    expect(r.dados.local).toBeNull()
+  })
+  it('cidade vazia continua com a mensagem original, mesmo com lista ativa', () => {
+    expect(validar({ ...ok, cidade: '' }, { exigirLista: true }).erros.cidade).toBe('Informe a sua cidade e estado.')
+  })
+  it('sem o segundo argumento o comportamento antigo se mantém', () => {
+    expect(validar({ ...ok, cidade: 'qualquer' }).ok).toBe(true)
+  })
+})
