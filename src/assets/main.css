@@ -317,6 +317,20 @@ main:focus { outline: none; }
 .sucesso h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); font-stretch: 80%; }
 .sucesso__acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .mensagem { white-space: pre-wrap; background: var(--papel); border: 1px dashed var(--azul); padding: 16px; font: inherit; font-size: .95rem; }
+.autocomplete { position: relative; }
+.autocomplete__campo { position: relative; }
+.autocomplete__campo input { padding-right: 46px !important; }
+.autocomplete__limpar { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 4px; background: transparent; color: var(--tinta); font: 400 1.5rem/1 var(--corpo); cursor: pointer; }
+.autocomplete__limpar:hover { background: rgba(0, 0, 0, .08); }
+.autocomplete__limpar:focus-visible { outline: 3px solid var(--azul); outline-offset: 0; }
+.autocomplete__painel { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: 4px; background: #fff; border: 1.5px solid var(--tinta); border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+.autocomplete__lista { list-style: none; margin: 0; padding: 4px 0; max-height: 280px; overflow-y: auto; }
+.autocomplete__opcao { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 12px 14px; min-height: 44px; cursor: pointer; }
+.autocomplete__opcao small { color: var(--suave); font-size: .85rem; }
+.autocomplete__opcao:hover, .autocomplete__opcao--ativa { background: rgba(7, 54, 245, .1); }
+.autocomplete__estado { margin: 0; padding: 12px 14px; color: var(--suave); font-size: .95rem; }
+.autocomplete__selo { margin: 0; padding: 6px 14px; border-top: 1px solid rgba(0, 0, 0, .12); color: var(--suave); font-size: .75rem; text-align: right; }
+.autocomplete__anuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .alerta { padding: 14px 18px; border: 1.5px solid var(--azul); }
 .alerta--erro { border-color: var(--erro); background: #fff5f8; }
 .consent { position: fixed; inset: auto 12px 12px 12px; z-index: 50; max-width: 640px; margin-inline: auto; background: #fff; border: 1.5px solid var(--tinta); padding: 18px; box-shadow: 8px 8px 0 var(--tinta); }
