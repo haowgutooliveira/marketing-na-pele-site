@@ -78,7 +78,7 @@ grant execute on function public.ping() to anon;
 - [x] [CI-05] Sem consentimento ou validação falha — Testes: nenhuma chamada `fetch`; foco no primeiro campo inválido (comportamento atual preservado)
 - [x] [CI-06] Sem `VITE_SUPABASE_*` — Testes: formulário funciona como hoje (sem `fetch`) e não quebra
 - [x] [CI-07] Resposta 401/403/400 (RLS ou constraint) — Testes: tratado como erro genérico do CI-02, sem vazar detalhes técnicos na UI
-- [ ] [CI-08] Teste de segurança da RLS (manual/documentado) — Verificação: `GET /rest/v1/leads` com a anon key retorna vazio ou 401; registrar no README
+- [x] [CI-08] Teste de segurança da RLS (manual/documentado) — Verificação: `GET /rest/v1/leads` com a anon key retorna vazio ou 401; registrar no README
 
 ## Fora do escopo
 - Cloudflare Turnstile + Edge Function (fatia futura se houver spam).
