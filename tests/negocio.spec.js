@@ -7,7 +7,7 @@ describe('negocio (CF-01)', () => {
     expect(negocio.instagramDm).toBe('https://ig.me/m/mktnapele')
   })
   it('expõe os prazos do Raio-X e do Diagnóstico', () => {
-    expect(negocio.prazoRaioX).toBe('3 dias úteis')
+    expect(negocio.prazoRaioX).toBe('5 dias úteis')
     expect(negocio.prazoDiagnostico).toBe('10 dias úteis')
   })
   it('o número oficial está configurado e é válido', () => {

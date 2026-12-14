@@ -59,6 +59,19 @@ describe('BannerCta', () => {
     expect(w.find('a').attributes('href')).toBe('/raio-x?de=meu-artigo')
     expect(w.find('img').attributes('alt')).toBe('')
   })
+  it('texto padrão do botão é "Pedir meu Raio-X do Posicionamento" (CF-03)', () => {
+    const w = montar(BannerCta, { props: { titulo: 'T', foto: '/f.jpg' } })
+    expect(w.find('a').text()).toBe('Pedir meu Raio-X do Posicionamento')
+  })
+  it('nota opcional aparece abaixo do botão só quando informada', () => {
+    expect(
+      montar(BannerCta, { props: { titulo: 'T', foto: '/f.jpg' } })
+        .find('.banner-cta__nota')
+        .exists(),
+    ).toBe(false)
+    const w = montar(BannerCta, { props: { titulo: 'T', foto: '/f.jpg', nota: 'Gratuito. Feito à mão.' } })
+    expect(w.find('.banner-cta__nota').text()).toBe('Gratuito. Feito à mão.')
+  })
 })
 
 describe('PassosNumerados', () => {

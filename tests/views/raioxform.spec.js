@@ -43,6 +43,9 @@ beforeEach(() => {
 })
 
 describe('RaioXForm: caminho feliz (CF-08)', () => {
+  it('o botão de enviar continua "Quero meu Raio-X" (decisão do Raio-X do Posicionamento)', () => {
+    expect(montar().find('button[type="submit"]').text()).toBe('Quero meu Raio-X')
+  })
   it('todo campo tem rótulo associado', () => {
     const w = montar()
     for (const c of ['nome', 'insta', 'tipo', 'estilo', 'cidade', 'faturamento', 'dor', 'telefone']) {
@@ -56,7 +59,10 @@ describe('RaioXForm: caminho feliz (CF-08)', () => {
     await w.find('form').trigger('submit')
     expect(w.find('[data-teste="sucesso"]').exists()).toBe(true)
     expect(w.findAll('[data-teste="sucesso"] ol li')).toHaveLength(3)
-    expect(w.text()).toContain('3 dias úteis')
+    expect(w.text()).toContain('5 dias úteis')
+    expect(w.find('[data-teste="sucesso"] ol li:last-child').text()).toBe(
+      'Você recebe os 3 achados e marcamos uma conversa de 20 minutos.',
+    )
     const link = w.find('a[href^="https://wa.me/5511999999999?text="]')
     expect(link.exists()).toBe(true)
     expect(decodeURIComponent(link.attributes('href'))).toContain('@ana.tattoo')

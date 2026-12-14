@@ -10,7 +10,7 @@ const MIGRADAS = [
     arquivo: 'home.json',
     rota: '/',
     stage: true,
-    modulos: ['ModuloStage', 'SecaoMural', 'ModuloTextoImagem', 'SecaoArtigosDestaque', 'SecaoFaq', 'SecaoCtaFinal'],
+    modulos: ['ModuloStage', 'SecaoArtigosDestaque', 'SecaoMural', 'ModuloTextoImagem', 'SecaoFaq', 'SecaoCtaFinal'],
   },
   {
     arquivo: 'metodo.json',
