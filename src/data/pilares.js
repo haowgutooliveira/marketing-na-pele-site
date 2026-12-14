@@ -38,10 +38,29 @@ export function relacionados(artigos, atual, n = 3) {
   return [...mesmo, ...outros].slice(0, n)
 }
 
-// Texto do CTA do meio do artigo, por pilar (a promessa do botão é a do artigo).
+// CTA dos artigos por pilar (Raio-X do Posicionamento): título do banner do meio e texto do botão (meio e fim).
+// Pilar sem copy própria (ou sem pilar) usa o fallback.
 export const CTA_POR_PILAR = {
-  agenda: 'Ver o que o meu perfil comunica',
-  'cliente-certo-e-preco': 'Descobrir quem o meu perfil atrai',
-  'instagram-que-converte': 'Ver o meu Instagram com olhos de cliente',
-  'autoridade-e-posicionamento': 'Comparar o meu perfil com os de referência',
+  agenda: {
+    titulo: 'A agenda oscila. O seu perfil pode estar explicando por quê.',
+    botao: 'Ver o que o meu perfil comunica',
+  },
+  'cliente-certo-e-preco': {
+    titulo: 'Quem o seu perfil atrai hoje: o cliente certo ou quem pede desconto?',
+    botao: 'Descobrir quem o meu perfil atrai',
+  },
+  'instagram-que-converte': {
+    titulo: 'O seu feed mostra trabalho. Ele também ajuda o cliente a decidir?',
+    botao: 'Ver o meu perfil com olhos de cliente',
+  },
+  'autoridade-e-posicionamento': {
+    titulo: 'Por que o cliente escolhe outro tatuador do mesmo estilo?',
+    botao: 'Comparar o meu perfil com as referências',
+  },
+}
+export const CTA_PADRAO = { titulo: 'Quer ver isso no seu perfil?', botao: 'Pedir meu Raio-X do Posicionamento' }
+
+export const ctaDoPilar = (pilar) => {
+  const c = Object.hasOwn(CTA_POR_PILAR, pilar ?? '') ? CTA_POR_PILAR[pilar] : null
+  return c ? { ...c } : { ...CTA_PADRAO }
 }
