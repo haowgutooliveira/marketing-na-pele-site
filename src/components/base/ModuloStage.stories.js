@@ -25,3 +25,11 @@ export const ComLinkSecundario = {
 export const ComDestaque = {
   args: { nivel: 1, titulo: 'Sua agenda cheia e previsível, com os', destaque: 'clientes certos.' },
 }
+export const ComRotulo = {
+  args: {
+    nivel: 1,
+    rotulo: 'Marketing de performance para tatuagem',
+    titulo: 'Agenda previsível com o cliente que',
+    destaque: 'paga o que o seu trabalho vale.',
+  },
+}
