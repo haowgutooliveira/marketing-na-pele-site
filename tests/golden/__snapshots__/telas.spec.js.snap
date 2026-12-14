@@ -8,7 +8,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
     "{"@context":"https://schema.org","@type":"Organization","name":"Marketing na Pele","url":"https://haowgutooliveira.github.io/","sameAs":["https://instagram.com/mktnapele"],"description":"Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem."}",
   ],
   "robots": "index, follow",
-  "title": "Marketing na Pele | Marketing Para tatuadores, body piercers e estúdios de tatuagem",
+  "title": "Marketing na Pele | Marketing para tatuadores, body piercers e estúdios de tatuagem",
 }
 `;
 
@@ -19,10 +19,91 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
-    <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Sua agenda cheia e previsível, com os <span class="traco">clientes certos.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-      <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público já provou que engaja. Sem palpite.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
+    <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">Marketing de performance para tatuagem</span>
+      <h1 id="v-0">Agenda previsível com o cliente que <span class="traco">paga o que o seu trabalho vale.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
+      <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público provou que engaja. Sem palpite, sem postar por postar.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="cab-secao">
+        <h2 style="margin: 0px;">Marketing de performance para tatuagem, sem rodeio</h2><a href="/blog" class="">Ver todos os artigos →</a>
+      </div>
+      <div class="grid-cards">
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/17-480.avif 480w, /_img/fotos/17-960.avif 960w, /_img/fotos/17-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/17-480.webp 480w, /_img/fotos/17-960.webp 960w, /_img/fotos/17-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/como-nao-depender-de-indicacao-tatuador" class="">Como não depender de indicação: o que um mês silencioso faz ao seu faturamento</a></h3>
+          <p>Como não depender de indicação como tatuador começa por entender o que acontece ao seu faturamento quando um mês de boca a boca some. Leia o diagnóstico completo.</p>
+          <p class="meta">14 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/01-480.avif 480w, /_img/fotos/01-960.avif 960w, /_img/fotos/01-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/01-480.webp 480w, /_img/fotos/01-960.webp 960w, /_img/fotos/01-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Cliente certo e preço</p>
+          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem — e por que a conta não é o seu problema</a></h3>
+          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula — é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
+          <p class="meta">15 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/39-480.avif 480w, /_img/fotos/39-960.avif 960w, /_img/fotos/39-1440.avif 1440w, /_img/fotos/39-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/39-480.webp 480w, /_img/fotos/39-960.webp 960w, /_img/fotos/39-1440.webp 1440w, /_img/fotos/39-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
+          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos — e o que fazer com cada um.</p>
+          <p class="meta">14 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/32-480.avif 480w, /_img/fotos/32-960.avif 960w, /_img/fotos/32-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/32-480.webp 480w, /_img/fotos/32-960.webp 960w, /_img/fotos/32-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/32.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Cliente certo e preço</p>
+          <h3><a href="/blog/cliente-certo-tatuagem" class="">Como atrair os clientes certos para o seu estúdio de tatuagem</a></h3>
+          <p>Como atrair os clientes certos na tatuagem não é sobre ter mais seguidores, mas sobre criar filtros passivos que qualificam antes do primeiro contato. Entenda o mecanismo.</p>
+          <p class="meta">13 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/22-480.avif 480w, /_img/fotos/22-960.avif 960w, /_img/fotos/22-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/22-480.webp 480w, /_img/fotos/22-960.webp 960w, /_img/fotos/22-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/22.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Autoridade e posicionamento</p>
+          <h3><a href="/blog/tatuador-nichado" class="">Tatuador nichado: por que ter estilo definido fecha mais do que ser generalista</a></h3>
+          <p>Tatuador nichado fecha mais não porque tem mais seguidores, mas porque atrai um tipo diferente de cliente. Entenda o mecanismo e como escolher seu nicho sem fazer a aposta errada.</p>
+          <p class="meta">14 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/40-480.avif 480w, /_img/fotos/40-960.avif 960w, /_img/fotos/40-1440.avif 1440w, /_img/fotos/40-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/40-480.webp 480w, /_img/fotos/40-960.webp 960w, /_img/fotos/40-1440.webp 1440w, /_img/fotos/40-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/40.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/agenda-vazia-tatuador" class="">Agenda vazia em julho: por que o tatuador cheio em janeiro perde clientes no inverno (e como sair desse ciclo)</a></h3>
+          <p>Agenda vazia em julho não é azar — é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com Agenda cheia e previsível do que oscila todo ano.</p>
+          <p class="meta">16 min de leitura</p>
+        </article>
+      </div>
     </div>
   </section>
   <section class="secao secao-mural">
@@ -101,51 +182,6 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
     </div>
   </section>
   <section class="secao">
-    <div class="container">
-      <div class="cab-secao">
-        <h2 style="margin: 0px;">Para começar a entender</h2><a href="/blog" class="">Ver todos os artigos →</a>
-      </div>
-      <div class="grid-cards">
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/17-480.avif 480w, /_img/fotos/17-960.avif 960w, /_img/fotos/17-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/17-480.webp 480w, /_img/fotos/17-960.webp 960w, /_img/fotos/17-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
-          <h3><a href="/blog/como-nao-depender-de-indicacao-tatuador" class="">Como não depender de indicação: o que um mês silencioso faz ao seu faturamento</a></h3>
-          <p>Como não depender de indicação como tatuador começa por entender o que acontece ao seu faturamento quando um mês de boca a boca some. Leia o diagnóstico completo.</p>
-          <p class="meta">14 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/01-480.avif 480w, /_img/fotos/01-960.avif 960w, /_img/fotos/01-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/01-480.webp 480w, /_img/fotos/01-960.webp 960w, /_img/fotos/01-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Cliente certo e preço</p>
-          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem — e por que a conta não é o seu problema</a></h3>
-          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula — é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
-          <p class="meta">15 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/39-480.avif 480w, /_img/fotos/39-960.avif 960w, /_img/fotos/39-1440.avif 1440w, /_img/fotos/39-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/39-480.webp 480w, /_img/fotos/39-960.webp 960w, /_img/fotos/39-1440.webp 1440w, /_img/fotos/39-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
-          <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
-          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos — e o que fazer com cada um.</p>
-          <p class="meta">14 min de leitura</p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="secao">
     <div class="container faq-grid">
       <h2>Perguntas frequentes</h2>
       <div>
@@ -164,7 +200,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
         <details class="faq">
           <summary>Vocês vão me vender alguma coisa?</summary>
           <div class="faq__corpo">
-            <p>Ao final da conversa sobre o Raio-X, explicamos como seria trabalhar juntos. Se não fizer sentido, você fica com o relatório.</p>
+            <p>Ao final da conversa de 20 minutos sobre o Raio-X do Posicionamento, explicamos como seria trabalhar juntos. Se não fizer sentido, você fica com os 3 achados.</p>
           </div>
         </details>
         <details class="faq">
@@ -191,7 +227,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <h2>Comece pelo Raio-X do seu Instagram
         <!--v-if-->
       </h2>
-      <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X gratuito</a>
+      <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a>
     </div>
   </section>
 </main>"
@@ -239,11 +275,10 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
-      <h1 id="v-0">Diagnóstico de Território
-        <!--v-if-->
-      </h1>
-      <p class="lead">O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho: auditamos os perfis do seu estilo que já atraem o cliente que você quer e entregamos um plano feito a partir dos dados.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
+      <!--v-if-->
+      <h1 id="v-0">Pare de adivinhar o que postar. Veja o que o seu cliente ideal <span class="traco">já provou que quer.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
+      <p class="lead">O Diagnóstico de Território audita de 5 a 8 perfis do seu estilo que já atraem o cliente que você quer, e entrega um plano de posicionamento e conteúdo feito a partir desses dados.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
         <!--v-if-->
       </div>
     </div>
@@ -252,11 +287,12 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
     <div class="container">
       <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</span></p>
       <div class="comparar">
-        <div><span class="mono-dim">Raio-X · gratuito</span><strong>Mostra onde está o problema.</strong>
+        <div><span class="mono-dim">Raio-X do Posicionamento · gratuito</span><strong>Mostra onde está o problema.</strong>
           <ul>
-            <li><span>—</span>3 achados sobre o seu perfil</li>
-            <li><span>—</span>Comparação com referências</li>
-            <li><span>—</span>Resposta em até 3 dias úteis</li>
+            <li><span>—</span>3 achados sobre o posicionamento</li>
+            <li><span>—</span>Comparação com as suas referências</li>
+            <li><span>—</span>Conversa de 20 min</li>
+            <li><span>—</span>Resposta em até 5 dias úteis</li>
           </ul>
         </div>
         <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
@@ -296,7 +332,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
   <section class="secao secao--escura">
     <div class="container">
       <h2>Prazo e valor</h2>
-      <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na devolutiva do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
+      <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na conversa do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
     </div>
   </section>
   <section class="secao">
@@ -312,7 +348,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
         <details class="faq">
           <summary>Quanto custa?</summary>
           <div class="faq__corpo">
-            <p>O valor é informado na devolutiva do Raio-X.</p>
+            <p>O valor é informado na conversa do Raio-X.</p>
           </div>
         </details>
         <details class="faq">
@@ -330,8 +366,8 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <source type="image/webp" srcset="/_img/fotos/18-480.webp 480w, /_img/fotos/18-960.webp 960w, /_img/fotos/18-1068.webp 1068w" sizes="100vw"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
     </picture>
     <div class="container">
-      <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X gratuito.</span></h2>
-      <p>Gratuito. Mostramos 3 achados sobre o que o seu perfil comunica e para quem.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X gratuito</a>
+      <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X do Posicionamento.</span></h2>
+      <p>Gratuito. 3 achados sobre o que o seu perfil comunica, e para quem, mais 20 minutos de conversa.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
     </div>
   </section>
 </main>"
@@ -355,6 +391,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="1067" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga">
+      <!--v-if-->
       <h1 id="v-0">Agenda por Evidência
         <!--v-if-->
       </h1>
@@ -420,8 +457,8 @@ exports[`Golden das telas > HTML e metadados de /obrigado não mudam > main 1`] 
     <p class="lead">Veja o que acontece agora:</p>
     <ol class="lista-simples">
       <li>Confirmamos o recebimento pelo WhatsApp.</li>
-      <li>Analisamos o seu perfil público em até 3 dias úteis.</li>
-      <li>Você recebe o Raio-X e uma conversa curta para explicar os achados.</li>
+      <li>Analisamos o seu perfil público em até 5 dias úteis.</li>
+      <li>Você recebe os 3 achados e marcamos uma conversa de 20 minutos.</li>
     </ol>
     <p><a href="/blog" class="btn btn--secundario">Ler os artigos enquanto isso</a></p>
   </section>
