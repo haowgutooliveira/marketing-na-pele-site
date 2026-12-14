@@ -6,7 +6,7 @@ export const negocio = {
   instagramDm: 'https://ig.me/m/mktnapele',
   // Só dígitos, com DDI 55 + DDD + número. Ex.: '5511999999999'. Vazio = o site oferece "Copiar mensagem".
   whatsapp: '5511917420822',
-  prazoRaioX: '3 dias úteis',
+  prazoRaioX: '5 dias úteis',
   prazoDiagnostico: '10 dias úteis',
 }
 
