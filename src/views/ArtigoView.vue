@@ -131,7 +131,6 @@ onBeforeUnmount(() => obs?.disconnect())
         <div v-html="partes[1]" />
         <BannerCta
           data-teste="cta-fim"
-          aria-label="Convite"
           titulo="Você leu o diagnóstico geral. Quer o do seu perfil?"
           :foto="FOTO_FUNDO.fim"
           :texto="cta.botao"

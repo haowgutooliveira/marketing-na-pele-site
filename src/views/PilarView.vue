@@ -7,6 +7,7 @@ import NotFoundView from './NotFoundView.vue'
 import { artigos } from '../content/index.js'
 import { PILARES, artigosDoPilar, pilaresComArtigos } from '../data/pilares.js'
 import { FOTO_FUNDO } from '../data/fotos.js'
+import { negocio } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
 
 const route = useRoute()
@@ -35,7 +36,17 @@ if (existe.value) {
       <RouterLink to="/blog">Todos</RouterLink>
       <RouterLink v-for="p in todos" :key="p.slug" :to="`/blog/pilar/${p.slug}`">{{ p.nome }}</RouterLink>
     </nav>
-    <div class="grid-cards"><ArticleCard v-for="a in lista" :key="a.slug" :artigo="a" :nivel="2" /></div>
-    <BannerCta titulo="Quer ver isso aplicado ao seu perfil?" :foto="FOTO_FUNDO.blog" posicao="fim" />
+    <!-- o banner entra depois da 1ª fileira (3 cards); com 3 ou menos, depois da lista -->
+    <div class="grid-cards"><ArticleCard v-for="a in lista.slice(0, 3)" :key="a.slug" :artigo="a" :nivel="2" /></div>
+    <BannerCta
+      data-teste="cta-lista"
+      titulo="Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil."
+      :foto="FOTO_FUNDO.blog"
+      :nota="`Gratuito. Feito à mão. Resposta em até ${negocio.prazoRaioX}.`"
+      posicao="blog-lista"
+    />
+    <div v-if="lista.length > 3" class="grid-cards"
+      ><ArticleCard v-for="a in lista.slice(3)" :key="a.slug" :artigo="a" :nivel="2"
+    /></div>
   </section>
 </template>
