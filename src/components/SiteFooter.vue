@@ -14,7 +14,7 @@ const pilares = pilaresComArtigos(artigos)
           <LogoMarca />
         </div>
         <h2>Marketing na Pele</h2>
-        <p>Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem.</p>
+        <p>Marketing de performance para tatuadores, body piercers e estúdios de tatuagem.</p>
       </div>
       <nav aria-label="Temas do blog">
         <h2>Blog</h2>
