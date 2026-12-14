@@ -23,9 +23,9 @@ describe('Home', () => {
     todosCtaVaoAoRaioX(w)
     semLinkMorto(w)
   })
-  it('mostra 3 artigos em destaque', async () => {
+  it('mostra 6 artigos em destaque (Raio-X do Posicionamento, CF-08)', async () => {
     const w = await abrir('/')
-    expect(w.findAll('main .card-artigo')).toHaveLength(3)
+    expect(w.findAll('main .card-artigo')).toHaveLength(6)
   })
   it('não renderiza blocos sem conteúdo (CI-11): sem depoimentos nem cases', async () => {
     const w = await abrir('/')

@@ -124,7 +124,8 @@ describe('CF-38 Home', () => {
     expect(w.find('.mural').exists()).toBe(true)
     expect(w.findAll('.mural__frase')).toHaveLength(6)
     expect(w.find('.dores').exists()).toBe(false)
-    expect(w.find('h2').text()).toContain('Você já pensou')
+    // a seção de artigos subiu para logo depois do hero (Raio-X do Posicionamento, CF-08): o mural não é mais o 1º h2
+    expect(w.find('.mural').element.closest('section').querySelector('h2').textContent).toContain('Você já pensou')
   })
 })
 
