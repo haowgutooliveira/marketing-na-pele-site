@@ -48,6 +48,7 @@ export const MODULOS = {
       texto: campo('texto'),
       origem: campo('texto'),
       posicao: campo('texto'),
+      nota: campo('texto'),
     },
   },
 
