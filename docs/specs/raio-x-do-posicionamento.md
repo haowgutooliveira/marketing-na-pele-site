@@ -97,23 +97,23 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 - **Extensões do kit:** `BannerCta` ganha a prop opcional `nota`; `ModuloStage` ganha a prop opcional `rotulo`.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-01] LP `/raio-x` com a copy nova (rótulo, H1, apoio, entregáveis, FAQ e SEO). Testes: H1 da spec, os 3 entregáveis (incluindo a "conversa de 20 minutos"), o título de SEO e o `RaioXForm` presente.
-- [ ] [CF-02] `negocio.prazoRaioX = '5 dias úteis'`. Testes: o valor está correto, e nenhuma página nem o build promete "3 dias úteis".
-- [ ] [CF-03] Texto padrão de `CtaButton` e `BannerCta`: "Pedir meu Raio-X do Posicionamento". Testes: o texto padrão aparece, o href continua `/raio-x?de=<origem>` e o `clique_cta` é disparado com a posição.
-- [ ] [CF-04] Mensagem do WhatsApp e tela de sucesso do formulário. Testes: `montarMensagem` começa com "Oi! Quero meu Raio-X do Posicionamento.", o sucesso cita a conversa de 20 minutos e o botão de enviar continua "Quero meu Raio-X".
-- [ ] [CF-05] `CtaLinha` no kit (sub-branch). Testes: renderiza a frase e o link com `?de=`, dispara `clique_cta` com `posicao`, passa no axe e mostra o texto padrão quando não há prop.
-- [ ] [CF-06] Artigo com a linha do topo e os banners por pilar. Testes: o pilar `agenda` mostra o título e o botão da tabela, a linha do topo aparece depois do resumo com `posicao=topo-artigo` e o banner do fim tem o título novo.
-- [ ] [CF-07] Banner na `/blog` e nas páginas de pilar, depois da 1ª fileira. Testes: o banner fica entre o 3º e o 4º card, com `posicao=blog-lista` e a nota com o prazo.
-- [ ] [CF-08] Home com hero novo, seção de artigos logo depois do hero (6 cards) e FAQ ajustada. Testes: H1 da spec, 6 cards e ordem das seções.
-- [ ] [CF-09] Diagnóstico reescrito. Testes: H1 da spec, coluna "Raio-X do Posicionamento · gratuito" e CTA "Começar pelo Raio-X do Posicionamento".
-- [ ] [CF-10] Rodapé e obrigado. Testes: o rodapé tem o link "Raio-X do Posicionamento", e o obrigado cita a conversa de 20 minutos.
-- [ ] [CF-12] `ModuloStage` com `rotulo` opcional (kit + validador do JSON). Testes: o rótulo aparece antes do H1 quando informado e não renderiza nada quando vazio.
-- [ ] [CF-11] Atalho `site-mnp.sh` e alias `site-mnp`. Testes manuais: `site-mnp status`, `stop` e start, e `curl` em `http://localhost:4300` retornando 200.
-- [ ] [CI-01] Nenhum texto do site usa "avaliação estratégica" (chamada do concorrente). Testes: varredura do conteúdo, das views e dos componentes sem ocorrência (sem diferenciar maiúsculas).
-- [ ] [CI-02] Artigo de pilar sem copy específica (estudios, anuncios). Testes: usa o título e o botão de fallback, sem `undefined`.
-- [ ] [CI-03] Artigo com menos de 3 `h2` (sem banner do meio). Testes: a linha do topo e o banner do fim continuam aparecendo.
-- [ ] [CI-04] Listagem com 3 artigos ou menos. Testes: o banner aparece uma vez, depois da lista, sem duplicar.
-- [ ] [CI-05] Golden snapshots e a11y. Testes: snapshots atualizados com justificativa no commit, e axe sem violações nas telas alteradas.
+- [x] [CF-01] LP `/raio-x` com a copy nova (rótulo, H1, apoio, entregáveis, FAQ e SEO). Testes: H1 da spec, os 3 entregáveis (incluindo a "conversa de 20 minutos"), o título de SEO e o `RaioXForm` presente.
+- [x] [CF-02] `negocio.prazoRaioX = '5 dias úteis'`. Testes: o valor está correto, e nenhuma página nem o build promete "3 dias úteis".
+- [x] [CF-03] Texto padrão de `CtaButton` e `BannerCta`: "Pedir meu Raio-X do Posicionamento". Testes: o texto padrão aparece, o href continua `/raio-x?de=<origem>` e o `clique_cta` é disparado com a posição.
+- [x] [CF-04] Mensagem do WhatsApp e tela de sucesso do formulário. Testes: `montarMensagem` começa com "Oi! Quero meu Raio-X do Posicionamento.", o sucesso cita a conversa de 20 minutos e o botão de enviar continua "Quero meu Raio-X".
+- [x] [CF-05] `CtaLinha` no kit (sub-branch). Testes: renderiza a frase e o link com `?de=`, dispara `clique_cta` com `posicao`, passa no axe e mostra o texto padrão quando não há prop.
+- [x] [CF-06] Artigo com a linha do topo e os banners por pilar. Testes: o pilar `agenda` mostra o título e o botão da tabela, a linha do topo aparece depois do resumo com `posicao=topo-artigo` e o banner do fim tem o título novo.
+- [x] [CF-07] Banner na `/blog` e nas páginas de pilar, depois da 1ª fileira. Testes: o banner fica entre o 3º e o 4º card, com `posicao=blog-lista` e a nota com o prazo.
+- [x] [CF-08] Home com hero novo, seção de artigos logo depois do hero (6 cards) e FAQ ajustada. Testes: H1 da spec, 6 cards e ordem das seções.
+- [x] [CF-09] Diagnóstico reescrito. Testes: H1 da spec, coluna "Raio-X do Posicionamento · gratuito" e CTA "Começar pelo Raio-X do Posicionamento".
+- [x] [CF-10] Rodapé e obrigado. Testes: o rodapé tem o link "Raio-X do Posicionamento", e o obrigado cita a conversa de 20 minutos.
+- [x] [CF-12] `ModuloStage` com `rotulo` opcional (kit + validador do JSON). Testes: o rótulo aparece antes do H1 quando informado e não renderiza nada quando vazio.
+- [x] [CF-11] Atalho `site-mnp.sh` e alias `site-mnp`. Testes manuais: `site-mnp status`, `stop` e start, e `curl` em `http://localhost:4300` retornando 200.
+- [x] [CI-01] Nenhum texto do site usa "avaliação estratégica" (chamada do concorrente). Testes: varredura do conteúdo, das views e dos componentes sem ocorrência (sem diferenciar maiúsculas).
+- [x] [CI-02] Artigo de pilar sem copy específica (estudios, anuncios). Testes: usa o título e o botão de fallback, sem `undefined`.
+- [x] [CI-03] Artigo com menos de 3 `h2` (sem banner do meio). Testes: a linha do topo e o banner do fim continuam aparecendo.
+- [x] [CI-04] Listagem com 3 artigos ou menos. Testes: o banner aparece uma vez, depois da lista, sem duplicar.
+- [x] [CI-05] Golden snapshots e a11y. Testes: snapshots atualizados com justificativa no commit, e axe sem violações nas telas alteradas.
 
 ## Premissas
 1. A frase de escassez no FAQ ("atendemos um número limitado de perfis por semana") é verdadeira. Se não for, sai.

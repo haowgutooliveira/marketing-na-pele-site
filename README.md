@@ -1,6 +1,6 @@
 # Marketing na Pele: site, blog e landing do Raio-X
 
-Site da agência Marketing na Pele (marketing de performance Para tatuadores, body piercers e estúdios de tatuagem).
+Site da agência Marketing na Pele (marketing de performance para tatuadores, body piercers e estúdios de tatuagem).
 Vue 3 + Vite + vite-ssg, publicado no GitHub Pages.
 
 - Plano de UX/UI: [`docs/ux/plano-ux-ui-marketing-na-pele.md`](docs/ux/plano-ux-ui-marketing-na-pele.md)
@@ -18,6 +18,18 @@ Vue 3 + Vite + vite-ssg, publicado no GitHub Pages.
 | `npm run storybook`       | Kit de componentes no Storybook                                  |
 
 O guia do kit também fica no site, em `/guia-de-componentes` (fora do sitemap).
+
+## Rodar
+
+Atalho de terminal `site-mnp` (alias no `~/.zshrc` para `site-mnp.sh`, na raiz do repositório), de qualquer pasta:
+
+| Comando           | O que faz                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `site-mnp`        | Derruba e sobe o site em http://localhost:4300 (Vite em primeiro plano; Ctrl+C sai) |
+| `site-mnp stop`   | Só derruba                                                                          |
+| `site-mnp status` | Diz se está no ar e avisa se há outro Vite deste projeto em outra porta             |
+
+O atalho só derruba processos deste projeto: se a porta 4300 for de outro projeto, ele avisa e aborta.
 
 ## Como criar ou editar uma página por JSON
 
