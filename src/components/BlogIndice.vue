@@ -1,6 +1,6 @@
 <script setup>
-// Layout do /blog e das páginas de tema (spec docs/specs/blog-nova-ui.md): hero com o artigo mais recente, cartões
-// de dor por tema, lista, faixa do Raio-X e convite ao método.
+// Layout do /blog (spec docs/specs/blog-nova-ui.md): hero fixa com o artigo mais recente, cartões de dor por tema e,
+// abaixo deles, a lista (filtrada pelo tema escolhido, com o último artigo do tema em destaque), faixa do Raio-X e método.
 import { computed } from 'vue'
 import ModuloStage from './base/ModuloStage.vue'
 import ArticleCard from './base/ArticleCard.vue'
@@ -8,15 +8,17 @@ import EscolhaTema from './base/EscolhaTema.vue'
 import BannerCta from './base/BannerCta.vue'
 import SecaoCtaFinal from './secoes/SecaoCtaFinal.vue'
 import { artigos } from '../content/index.js'
-import { pilaresComArtigos, artigosDoPilar, dorDoPilar } from '../data/pilares.js'
+import { PILARES, pilaresComArtigos, artigosDoPilar, dorDoPilar } from '../data/pilares.js'
 import { FOTO_FUNDO } from '../data/fotos.js'
 import { negocio } from '../data/negocio.js'
 
 const props = defineProps({
   hero: { type: Object, required: true }, // { rotulo, titulo, destaque?, apoio }
-  lista: { type: Array, required: true }, // artigos, do mais novo para o mais antigo
   atual: { type: String, default: '' }, // slug do tema aberto ('' = todos)
 })
+const pilar = computed(() => PILARES.find((p) => p.slug === props.atual))
+const doTema = computed(() => (pilar.value ? artigosDoPilar(artigos, pilar.value.slug) : []))
+const resto = computed(() => (pilar.value ? doTema.value.slice(1) : artigos.slice(1)))
 const qtd = (n) => `${n} ${n === 1 ? 'artigo' : 'artigos'}`
 const dores = computed(() => [
   { frase: 'Ver todos os artigos', tema: 'Todos', info: qtd(artigos.length), para: '/blog', atual: !props.atual },
@@ -41,7 +43,7 @@ const ITENS_RAIOX = ['3 achados sobre o seu perfil', '20 minutos de conversa sob
     :imagem="{ src: FOTO_FUNDO.blog, decorativa: true }"
     :link="{ texto: 'Escolher por onde começar', para: '#dores' }"
   >
-    <ArticleCard :artigo="lista[0]" :nivel="2" selo="Mais recente" />
+    <ArticleCard :artigo="artigos[0]" :nivel="2" selo="Mais recente" />
   </ModuloStage>
 
   <section id="dores" class="secao" aria-labelledby="dores-t">
@@ -54,7 +56,15 @@ const ITENS_RAIOX = ['3 achados sobre o seu perfil', '20 minutos de conversa sob
         <p class="lead">Toque em uma para ver só os artigos sobre ela.</p>
       </div>
       <EscolhaTema data-teste="pilares" rotulo="Escolher pela dor" :itens="dores" />
-      <div class="grid-cards blog-lista"><ArticleCard v-for="a in lista.slice(1)" :key="a.slug" :artigo="a" /></div>
+      <div :id="pilar ? 'tema' : undefined" :class="{ 'bloco-tema': pilar }">
+        <div v-for="p in pilar ? [pilar] : []" :key="p.slug" aria-live="polite">
+          <span class="rotulo">Tema · {{ qtd(doTema.length) }}</span>
+          <h2>{{ p.nome }}</h2>
+          <p class="lead">{{ p.descricao }}</p>
+          <ArticleCard :artigo="doTema[0]" :nivel="3" selo="Mais recente do tema" />
+        </div>
+        <div class="grid-cards blog-lista"><ArticleCard v-for="a in resto" :key="a.slug" :artigo="a" /></div>
+      </div>
       <BannerCta
         data-teste="cta-lista"
         rotulo="Do artigo para o seu perfil"

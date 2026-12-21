@@ -93,3 +93,12 @@ limite do teste CF-14 para 64 KB (decisão a aprovar junto com esta spec).
 - [x] [CI-01] Sem IntersectionObserver/scroll (pré-render): barra em 0% e sumário aberto, sem erro.
 - [x] [CI-02] Tema sem frase de dor usa o nome do tema.
 - [x] [CI-03] a11y (axe) de /blog, de um tema e de um artigo sem violações; 375px sem rolagem horizontal.
+
+## Ajuste: tema filtra dentro da página (pedido do fundador)
+Clicar num cartão de dor não leva mais a outra "página de tema" com hero trocada e rolagem ao topo. `/blog` e
+`/blog/pilar/:pilar` são a mesma página (mesmo componente, `PilarView` removida): a hero fica sempre a padrão, com o
+artigo mais recente do blog; abaixo dos cartões entra o bloco `#tema` (nome, descrição, último artigo do tema com selo
+"Mais recente do tema" e os demais). As URLs de tema continuam existindo (SSG, sitemap, título e canonical por tema).
+- [x] [CF-05] Hero padrão e bloco `#tema` abaixo dos cartões; `/blog` sem bloco; mesmo componente nas duas rotas.
+- [x] [CF-08] `scrollBehavior` e foco não saltam ao filtrar (`/blog` <-> `/blog/pilar/x`); sair da lista segue indo ao topo.
+- [x] `useSeo` aceita função (reativo) para o título/canonical acompanharem o tema.

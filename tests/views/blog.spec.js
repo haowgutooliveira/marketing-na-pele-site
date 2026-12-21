@@ -61,15 +61,41 @@ describe('CF-04 /blog', () => {
   })
 })
 
-describe('CF-05 /blog/pilar/:pilar', () => {
-  it('H1 com o nome do tema, cartão do tema atual e só os artigos dele', async () => {
+describe('CF-05 /blog/pilar/:pilar (filtro dentro da página)', () => {
+  it('hero continua o padrão (H1 de promessa e o artigo mais recente do blog todo)', async () => {
+    const w = await abrir('/blog/pilar/agenda')
+    expect(w.findAll('h1')).toHaveLength(1)
+    expect(w.find('h1').text()).toContain('cliente certo.')
+    const card = w.find('.modulo-stage .card-artigo')
+    expect(card.find('.card-artigo__selo').text()).toBe('Mais recente')
+    expect(card.find('a').attributes('href')).toBe(`/blog/${maisNovo.slug}`)
+  })
+  it('o conteúdo do tema vem abaixo dos cartões de dor: nome, último artigo do tema com selo e os demais', async () => {
     const w = await abrir('/blog/pilar/agenda')
     const pilar = PILARES.find((p) => p.slug === 'agenda')
-    expect(w.find('h1').text()).toBe(pilar.nome)
+    const doTema = artigosDoPilar(artigos, 'agenda')
+    const bloco = w.find('#tema')
+    expect(bloco.exists()).toBe(true)
+    expect(antes(w.find('nav[data-teste="pilares"]').element, bloco.element)).toBe(true)
+    expect(bloco.find('[aria-live="polite"] h2').text()).toBe(pilar.nome)
+    const cards = bloco.findAll('.card-artigo')
+    expect(cards).toHaveLength(doTema.length)
+    expect(cards[0].find('.card-artigo__selo').text()).toBe('Mais recente do tema')
+    expect(cards[0].find('a').attributes('href')).toBe(`/blog/${doTema[0].slug}`)
     const atual = w.findAll('nav[data-teste="pilares"] a').filter((a) => a.attributes('aria-current') === 'page')
     expect(atual.map((a) => a.attributes('href'))).toEqual(['/blog/pilar/agenda'])
-    expect(w.findAll('main .card-artigo')).toHaveLength(artigosDoPilar(artigos, 'agenda').length)
     expect(w.find('[data-teste="cta-lista"]').exists()).toBe(true)
+  })
+  it('em /blog não há bloco de tema e a lista mostra os demais artigos', async () => {
+    const w = await abrir('/blog')
+    expect(w.find('#tema').exists()).toBe(false)
+    expect(w.findAll('.blog-lista .card-artigo')).toHaveLength(artigos.length - 1)
+  })
+  it('/blog e o tema usam o mesmo componente (a página não é refeita ao filtrar)', async () => {
+    const { routes } = await import('../../src/router/routes.js')
+    const a = routes.find((r) => r.path === '/blog').component
+    const b = routes.find((r) => r.path === '/blog/pilar/:pilar').component
+    expect(b).toBe(a)
   })
   it('tema sem artigo continua 404', async () => {
     const w = await abrir('/blog/pilar/estudios-e-piercers')

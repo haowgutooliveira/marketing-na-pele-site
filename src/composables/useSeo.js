@@ -6,9 +6,14 @@ export const cfgSeo = {
   base: (import.meta.env.BASE_URL || '/').replace(/\/$/, ''),
 }
 
-export function useSeo({ titulo, descricao, caminho = '/', noindex = false, jsonld = [], tipo = 'website' }) {
+// `opcoes` pode ser uma função (reativa), para páginas que trocam de conteúdo sem trocar de componente
+export function useSeo(opcoes) {
+  useHead(() => montarHead(typeof opcoes === 'function' ? opcoes() : opcoes))
+}
+
+function montarHead({ titulo, descricao, caminho = '/', noindex = false, jsonld = [], tipo = 'website' }) {
   const url = montarUrl(cfgSeo, caminho)
-  useHead({
+  return {
     title: titulo,
     meta: [
       { name: 'description', content: descricao },
@@ -21,5 +26,5 @@ export function useSeo({ titulo, descricao, caminho = '/', noindex = false, json
     ],
     link: [{ rel: 'canonical', href: url }],
     script: jsonld.filter(Boolean).map((j) => ({ type: 'application/ld+json', innerHTML: JSON.stringify(j) })),
-  })
+  }
 }

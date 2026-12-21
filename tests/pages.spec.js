@@ -121,10 +121,10 @@ describe('Blog (CF-12)', () => {
     expect(chips[0]).toBe('/blog')
     expect(chips.slice(1).every((h) => h.startsWith('/blog/pilar/'))).toBe(true)
   })
-  it('página de pilar lista só os artigos do pilar', async () => {
+  it('página de pilar lista só os artigos do pilar, abaixo dos cartões de dor', async () => {
     const w = await abrir('/blog/pilar/agenda')
     const esperados = artigos.filter((a) => a.pilar === 'agenda').length
-    expect(w.findAll('main .card-artigo')).toHaveLength(esperados)
+    expect(w.findAll('#tema .card-artigo')).toHaveLength(esperados)
     expect(h1s(w)).toHaveLength(1)
   })
   it('pilar sem artigo cai no 404 (CI-08)', async () => {
