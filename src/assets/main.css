@@ -65,6 +65,8 @@ main:focus { outline: none; }
 /* cabeçalho e rodapé */
 .cab { position: sticky; top: 0; z-index: 30; background: rgba(242, 239, 232, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
 .cab__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--cab); padding-block: 10px; flex-wrap: wrap; }
+.cab__painel { display: contents; }
+.cab__menu { display: none; }
 .marca { display: inline-flex; color: var(--tinta); text-decoration: none; }
 .marca:hover { color: var(--tinta); }
 .logo-marca { display: inline-flex; align-items: center; gap: .5em; font: 500 1.2rem/1.2 var(--marca); letter-spacing: -.02em; }
@@ -658,3 +660,24 @@ main:focus { outline: none; }
 .secao-para-quem .lista-filtro--sim li { background: var(--amarelo); color: var(--tinta); font-weight: 600; }
 .secao-para-quem .lista-filtro--sim li::before { content: '✓'; }
 .secao-para-quem .lista-filtro--nao li::before { content: '✕'; }
+
+/* menu hambúrguer no celular: o painel só some depois do mount (sem JavaScript o cabeçalho fica como no desktop) */
+@media (max-width: 899px) {
+  :root { --cab: 60px; }
+  .cab--menu .cab__in { flex-wrap: nowrap; }
+  .cab--menu .cab__menu { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--tinta); border-radius: 6px; background: transparent; cursor: pointer; }
+  .cab__menu span, .cab__menu span::before, .cab__menu span::after { display: block; width: 20px; height: 2px; background: var(--tinta); transition: transform .2s; }
+  .cab__menu span { position: relative; }
+  .cab__menu span::before, .cab__menu span::after { content: ''; position: absolute; left: 0; }
+  .cab__menu span::before { top: -6px; }
+  .cab__menu span::after { top: 6px; }
+  .cab--aberto .cab__menu span { background: transparent; }
+  .cab--aberto .cab__menu span::before { top: 0; transform: rotate(45deg); }
+  .cab--aberto .cab__menu span::after { top: 0; transform: rotate(-45deg); }
+  .cab--menu .cab__painel { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; gap: 12px; padding: 12px var(--pad) 20px; background: var(--papel); border-bottom: 1px solid var(--linha); box-shadow: 0 16px 32px rgba(20, 20, 20, .12); }
+  .cab--aberto .cab__painel { display: flex; }
+  .cab--menu nav ul { flex-direction: column; }
+  .cab--menu nav a { display: block; padding: 14px; font-size: 1.05rem; }
+  .cab--menu .btn { width: 100%; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .cab__menu span, .cab__menu span::before, .cab__menu span::after { transition: none; } }
