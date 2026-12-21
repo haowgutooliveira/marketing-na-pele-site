@@ -94,7 +94,7 @@ export const MODULOS = {
       cta: campo('objeto'),
       link: campo('objeto'),
       selos: campo('lista'),
-      agenda: campo('objeto', true),
+      agenda: campo('objeto'), // opcional: o Hero da Home abre só com a promessa (sem calendário)
     },
   },
   SecaoDores: {

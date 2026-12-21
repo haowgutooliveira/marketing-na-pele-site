@@ -108,6 +108,9 @@ main:focus { outline: none; }
 .modulo-stage h1, .modulo-stage h2 { margin: 0; max-width: 30ch; }
 .modulo-stage h1 { margin: 16px 0 0; }
 .modulo-stage .lead { color: var(--claro-escuro); margin: 28px 0 0; max-width: 64ch; }
+/* Hero da Home sem coluna lateral: a promessa usa a largura do container; folga entre linhas para o destaque não colidir com a anterior */
+.hero-home h1 { max-width: 44ch; line-height: 1.02; }
+.hero-home h1 .traco { display: block; width: fit-content; margin-top: .1em; }
 .modulo-stage .acoes { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
 .modulo-stage .btn--primario { background: var(--amarelo); color: var(--tinta); }
 .modulo-stage .btn--primario:hover { color: var(--tinta); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--azul); }

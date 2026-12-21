@@ -41,12 +41,13 @@ describe('Home nova', () => {
     expect(w.findAll('h1')).toHaveLength(1)
   })
 
-  it('CF-01: hero com o texto de hoje, foto de fundo, 3 selos e a agenda com 2 estados', async () => {
+  it('CF-01: hero com o texto de hoje, foto de fundo e 3 selos, sem coluna lateral', async () => {
     const w = await abrir('/')
     const hero = secao(w, 'modulo-stage')
-    expect(hero.classes()).toContain('modulo-stage--com-lateral')
+    expect(hero.classes()).not.toContain('modulo-stage--com-lateral')
+    expect(hero.find('.agenda-comp').exists()).toBe(false)
     expect(hero.find('.rotulo').text()).toBe('Marketing de performance para tatuagem')
-    expect(hero.find('h1').text()).toContain('paga o que o seu trabalho vale.')
+    expect(hero.find('h1').text()).toContain('Paga o que o Seu Trabalho Vale.')
     expect(hero.find('.btn--primario').text()).toBe('Pedir meu Raio-X do Posicionamento')
     expect(hero.find('img.modulo-stage__foto, .modulo-stage__foto img').attributes('src')).toContain('/fotos/28')
     expect(hero.findAll('.modulo-stage__selos li').map((l) => l.text())).toEqual([
@@ -54,13 +55,6 @@ describe('Home nova', () => {
       'Sem virar influenciador',
       'Começa grátis',
     ])
-    const agenda = hero.find('.modulo-stage__lateral .agenda-comp')
-    expect(agenda.find('.agenda-comp__titulo').text()).toBe('Sua agenda do mês')
-    expect(agenda.findAll('button').map((b) => b.text())).toEqual(['Hoje', 'Com o perfil certo'])
-    expect(agenda.find('[role="status"]').text()).toContain('Semana cheia, semana vazia.')
-    await agenda.findAll('button')[1].trigger('click')
-    expect(agenda.find('[role="status"]').text()).toContain('Semanas no mesmo ritmo.')
-    expect(agenda.find('.agenda-comp__nota').text()).toBe('Ilustração · não é um resultado prometido')
   })
 
   it('CF-02: "Você já pensou isso?" com 4 cards de dor', async () => {
@@ -156,9 +150,9 @@ describe('Home nova', () => {
     expect(() => validarPagina(pag('SecaoCaminho', { titulo: 'X' }), 'home.json')).toThrow(
       'home.json › components[0] › passos ausente',
     )
-    expect(() =>
-      validarPagina(pag('SecaoHeroAgenda', { titulo: 'X', imagem: { src: '/fotos/28.jpg', alt: 'a' } }), 'home.json'),
-    ).toThrow('home.json › components[0] › agenda ausente')
+    expect(() => validarPagina(pag('SecaoHeroAgenda', { titulo: 'X' }), 'home.json')).toThrow(
+      'home.json › components[0] › imagem ausente',
+    )
   })
 
   it('CI-04: a Home não tem violações de acessibilidade', async () => {
