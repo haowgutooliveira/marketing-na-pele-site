@@ -38,3 +38,11 @@ ocupa duas linhas da tela. O CTA do Raio-X já aparece em todas as páginas, ent
 - [x] [CF-07] Rolagem de âncora com a barra fixa — Testes: `top` = altura da barra + 16, sem barra = 16, sem âncora =
   topo, histórico usa a posição salva.
 - [x] [CI-03] Em 375px a barra reduzida fica numa linha só (botão e logo compactados).
+
+## Legibilidade dos heros com foto no celular (auditoria-UX)
+Medido em 375px: o véu da foto se estica pelo hero (~1270px) e cobre só 29% atrás do título; rótulo colado no título;
+traço amarelo cruza as linhas vizinhas. Contraste médio passa, mas a textura da foto atrapalha (pior 10% do amarelo: 3,2:1).
+- [x] [CF-01..05] `tests/heroMobile.spec.js`: véu mínimo de 65% no celular, 16px entre rótulo e título, `.lead`/selos em
+  `--papel` com sombra de texto, traço contido na linha. Bloco `/* hero mobile */` no fim do `main.css`.
+- [x] Limite de CSS (CF-14) subido para 66 KB.
+
