@@ -36,21 +36,18 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     expect(main.querySelector('.lead').textContent).toContain(
       'O Raio-X do Posicionamento mostra o que está acontecendo',
     )
-    expect(main.querySelector('.lead').textContent).toContain(`Resposta em até ${negocio.prazoRaioX}.`)
+    expect(main.querySelector('.raiox-numeros').textContent).toContain(negocio.prazoRaioX)
     expect(textoLimpo(main.querySelector('a[href="#form-raiox"]'))).toBe('Quero meu Raio-X do Posicionamento')
   })
-  it('os 3 motivos para pedir o Raio-X, com a conversa de 20 minutos no 03 (Fase 2b: porquê antes do quê)', async () => {
+  it('o que a pessoa recebe: 3 achados e a conversa de 20 minutos (nova UI, spec raio-x-nova-ui)', async () => {
     const w = await abrir('/raio-x')
-    expect(w.find('.beneficios').element.closest('aside').querySelector('h2').textContent).toBe(
-      'Por que pedir o seu Raio-X',
-    )
-    const itens = w.findAll('.beneficios li strong').map((s) => s.text())
+    const itens = w.findAll('.cards-entrega h3').map((s) => s.text())
     expect(itens).toEqual([
-      'Entender por que o cliente certo não te chama',
-      'Parar de adivinhar o que postar',
-      'Sair sabendo o que fazer primeiro',
+      'O que o seu perfil comunica hoje, e para quem',
+      'Quem é o cliente que escolhe o seu trabalho',
+      'O que mudar primeiro',
+      'Minutos de conversa com a gente',
     ])
-    expect(w.findAll('.beneficios li')[2].text()).toContain('conversa de 20 minutos')
   })
   it('FAQ com o "Por que é gratuito?" e o formulário presente', async () => {
     const w = await abrir('/raio-x')
@@ -263,9 +260,9 @@ describe('F2-CF-03: /raio-x cita a causa', () => {
   it('o apoio abre pelo porquê e não lista o que analisamos', async () => {
     const w = await abrir('/raio-x')
     const t = w.find('main .lead').text()
-    expect(t).toContain('O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem.')
-    expect(t).toContain('ele passa reto, ou chega pedindo desconto.')
-    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê.')
+    expect(t).toContain('Ele decide em segundos, antes de mandar a primeira mensagem.')
+    expect(t).toContain('ele passa reto ou chega pedindo desconto.')
+    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu perfil, e por quê.')
     expect(t).not.toMatch(/bio|feed|destaques/i)
   })
   it('FAQ "Por que postar mais não resolve?" logo depois de "Por que é gratuito?"', async () => {
@@ -360,14 +357,14 @@ describe('F2b-CF-01: /raio-x sem o "como"', () => {
     const w = await abrir('/raio-x')
     const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
     expect(det.text()).toContain(FAQ_PIERCER)
-    expect(w.find('.hero-escuro').text()).toContain('Cliente certo')
+    expect(w.find('.hero-escuro').text()).toContain('O seu perfil, do jeito que o cliente vê')
     expect(w.find('.hero-escuro').text()).not.toContain('Referência')
   })
   it('os motivos explicam o resultado, em linguagem do cliente', async () => {
     const w = await abrir('/raio-x')
-    const t = w.find('.beneficios').text()
-    expect(t).toContain('Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.')
-    expect(t).toContain('quem é o cliente que escolhe o seu trabalho')
+    const t = w.find('.cards-entrega').text()
+    expect(t).toContain('O que o seu perfil comunica hoje, e para quem')
+    expect(t).toContain('Quem é o cliente que escolhe o seu trabalho')
   })
 })
 
@@ -512,17 +509,12 @@ describe('F3-CF-01: nenhuma página fala em "à mão"', () => {
 })
 
 describe('F3-CF-02: para quem é o Raio-X', () => {
-  it('linha no aside, depois dos motivos', async () => {
+  it('seção "é / não é para você" antes do formulário (nova UI)', async () => {
     const w = await abrir('/raio-x')
-    const aside = w.find('aside').element
-    const p = [...aside.querySelectorAll('p')].find((x) =>
-      x.textContent.includes('Para quem já tem trabalho de qualidade e demanda'),
-    )
-    expect(p).toBeDefined()
-    expect(textoLimpo(p)).toBe(
-      'Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.',
-    )
-    expect(antes(aside.querySelector('.beneficios'), p)).toBe(true)
+    const secao = w.find('[data-secao="para-quem"]')
+    expect(secao.find('.lista-filtro--sim').text()).toContain('já tem trabalho de qualidade')
+    expect(secao.find('.lista-filtro--sim').text()).toContain('Já tem demanda')
+    expect(antes(secao.element, w.find('#form-raiox').element)).toBe(true)
   })
   it('FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?"', async () => {
     const w = await abrir('/raio-x')

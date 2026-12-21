@@ -349,11 +349,6 @@ main:focus { outline: none; }
 .consent p { margin-bottom: 12px; font-size: 1rem; }
 .consent__acoes { display: flex; gap: 10px; }
 .consent .btn::after { content: none; }
-.beneficios { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
-.beneficios li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; }
-.beneficios .passo__n { font-size: 2.25rem; }
-.beneficios strong { display: block; font: 700 1.25rem var(--display); font-stretch: 88%; }
-.beneficios li span:not(.passo__n) { color: var(--suave); font-size: 1rem; }
 .nota-mono { font: 400 .8rem var(--mono); color: var(--suave); }
 
 /* método, diagnóstico, sobre */
@@ -443,3 +438,31 @@ main:focus { outline: none; }
 .lista-filtro--nao .lista-filtro__titulo, .lista-filtro--nao li { color: var(--apagado); }
 .lista-filtro--nao li { background: transparent; border: 1px solid #3a3733; }
 .passos-num span.passo__rotulo { display: block; margin-bottom: 6px; font: 500 .8rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+
+/* LP /raio-x */
+.secao--azul { background: var(--azul); color: var(--branco); }
+.secao--azul .lead { color: #e6eaff; }
+.secao--azul .rotulo { color: var(--amarelo); }
+.secao--azul :focus-visible { outline-color: var(--amarelo); }
+.raiox-tempo { font-size: .95rem; color: var(--claro-escuro); }
+.raiox-numeros { list-style: none; margin: 32px 0 0; padding: 22px 0 0; border-top: 1px solid var(--carvao); display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); width: 100%; }
+.raiox-numeros li { display: grid; gap: 2px; }
+.raiox-numeros strong { font: 800 2.1rem/1 var(--display); font-stretch: 74%; color: var(--branco); }
+.raiox-numeros span { font-size: .875rem; color: var(--apagado); }
+.raiox-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 40px; }
+.raiox-cabeca h2 { max-width: 16ch; margin-bottom: 0; }
+.raiox-cabeca .lead { max-width: 40ch; margin: 0; }
+.raiox-fecho { margin: 40px auto 0; max-width: 60ch; text-align: center; font-size: 1.15rem; color: var(--suave); }
+.raiox-fecho a { font-weight: 700; color: var(--azul); }
+.raiox-fecho a::after { content: ' →'; }
+.raiox-garantias { list-style: none; margin: 32px 0 0; padding: 28px 0 0; border-top: 1px solid rgba(255, 255, 255, .3); display: flex; flex-wrap: wrap; gap: 12px 32px; color: #e6eaff; font-size: 1rem; }
+.raiox-garantias li::before, .raiox-check li::before { content: '✓ '; font-weight: 700; }
+.passos-num--quatro { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-top: 3px solid var(--tinta); padding-top: 24px; }
+.passos-num--quatro li { grid-template-columns: 1fr; gap: 8px; }
+.passos-num--quatro .passo__n { font-size: 2.5rem; }
+.raiox-filtro { display: grid; gap: 40px clamp(32px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.raiox-escassez { margin: 24px 0; padding: 24px; border-radius: 6px; background: var(--tinta); color: var(--papel); }
+.raiox-escassez strong { display: block; margin-bottom: 8px; font: 800 1.5rem/1.1 var(--display); font-stretch: 80%; }
+.raiox-escassez p { margin: 0; font-size: 1rem; color: var(--claro-escuro); }
+.raiox-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 1rem; }
+#form-raiox .form { border-width: 2px; border-radius: 6px; box-shadow: 12px 12px 0 var(--azul); }

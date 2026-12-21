@@ -81,13 +81,13 @@ formulário de 10 campos. A /auditoria-UX (2026-12-21) apontou:
 - [x] [CI-03] Testes atuais do formulário (envio, Supabase, duplicado, triagem, cidade, telefone) continuam verdes.
 
 ### Página
-- [ ] [CF-06] RaioXView com as 8 seções na ordem do fluxo; um só H1 (o aprovado); CTA do hero e link do porquê
+- [x] [CF-06] RaioXView com as 8 seções na ordem do fluxo; um só H1 (o aprovado); CTA do hero e link do porquê
   apontam para `#form-raiox`.
-- [ ] [CF-07] Hero mostra 3 números e o `CelularRaioX`; sem Raio-X de exemplo (marcadores sem texto).
-- [ ] [CF-08] Seções "O que você recebe" (4 cards), "Como funciona" (4 passos com rótulo de tempo) e
+- [x] [CF-07] Hero mostra 3 números e o `CelularRaioX`; sem Raio-X de exemplo (marcadores sem texto).
+- [x] [CF-08] Seções "O que você recebe" (4 cards), "Como funciona" (4 passos com rótulo de tempo) e
   "É / não é para você" presentes com a copy do canvas.
-- [ ] [CF-09] Cabeçalho reduzido usa `LogoMarca` (logo do repositório), sem menu.
-- [ ] [CI-04] Copy proibida não aparece na página: "auditamos", "referências", "curtiu", "comentou", "salvou",
+- [x] [CF-09] Cabeçalho reduzido usa `LogoMarca` (logo do repositório), sem menu.
+- [x] [CI-04] Copy proibida não aparece na página: "auditamos", "referências", "curtiu", "comentou", "salvou",
   "engajamento", "lotar", "nossa equipe".
-- [ ] [CI-05] `prefers-reduced-motion: reduce` desliga varredura e pulso (regra CSS presente).
-- [ ] [CI-06] a11y (axe) sem violações na /raio-x; FAQ ainda responde grátis/senha/agenda cheia; `?de=` inválido ignorado.
+- [x] [CI-05] `prefers-reduced-motion: reduce` desliga varredura e pulso (regra CSS presente).
+- [x] [CI-06] a11y (axe) sem violações na /raio-x; FAQ ainda responde grátis/senha/agenda cheia; `?de=` inválido ignorado.

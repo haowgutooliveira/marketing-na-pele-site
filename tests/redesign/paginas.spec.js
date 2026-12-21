@@ -95,7 +95,7 @@ describe('CF-28 Raio-X', () => {
     expect(w.find('.hero-escuro a[href="#form-raiox"]').exists()).toBe(true)
     expect(w.find('#form-raiox form').exists()).toBe(true)
     expect(w.find('#form-raiox [role="progressbar"]').exists()).toBe(true)
-    expect(w.findAll('.beneficios li')).toHaveLength(3)
+    expect(w.findAll('.cards-entrega article')).toHaveLength(4)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
   })
 })

@@ -3,6 +3,7 @@
 // A classe do destaque vai por v-bind de objeto: :class vazio deixaria class="" no HTML e mudaria o golden.
 import { vReveal } from '../../lib/reveal.js'
 
+// slot padrão (opcional): fecho abaixo das colunas, ex.: frase com link para o formulário.
 defineProps({
   frase: { type: String, required: true },
   fraseDestaque: { type: String, required: true }, // segunda parte da frase, em <span>
@@ -28,6 +29,7 @@ defineProps({
           >
         </div>
       </div>
+      <slot />
     </div>
   </section>
 </template>
