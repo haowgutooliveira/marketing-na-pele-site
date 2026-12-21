@@ -10,6 +10,7 @@ import {
   TIPOS,
   DORES,
   FATURAMENTOS,
+  foraDoPerfil,
 } from '../src/lib/raioxForm.js'
 
 const ok = {
@@ -156,6 +157,18 @@ describe('perfis de referência (3 a 8)', () => {
       /8/,
     )
     expect(validar({ ...ok, referencias: ['a', 'b', 'c'] }).dados.referencias).toEqual(['@a', '@b', '@c'])
+  })
+})
+
+describe('F3-CF-03: triagem pela faixa de faturamento', () => {
+  it('só a faixa mais baixa fica fora do perfil do Raio-X', () => {
+    expect(foraDoPerfil(FATURAMENTOS[0])).toBe(true)
+    for (const f of FATURAMENTOS.slice(1)) expect(foraDoPerfil(f)).toBe(false)
+  })
+  it('valor vazio ou desconhecido não cai na triagem', () => {
+    expect(foraDoPerfil('')).toBe(false)
+    expect(foraDoPerfil(undefined)).toBe(false)
+    expect(foraDoPerfil('qualquer coisa')).toBe(false)
   })
 })
 

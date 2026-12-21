@@ -255,3 +255,30 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
 - **Página de privacidade:** continua descrevendo os dados coletados, por obrigação legal.
 - **Artigos do blog:** já estão limpos (nenhuma ocorrência reveladora).
 - **Materiais fora do site** (carrosséis, `Oferta/`, sequência de WhatsApp) podem conter o "como": revisar à parte.
+
+---
+
+# Fase 3: sem "feito à mão" e triagem de quem ainda não pode pagar
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento`
+Status: **APROVADO em 2026-12-21** (decisões abaixo, dadas pelo Guto)
+
+## Contexto
+1. **"Feito à mão" passa ideia de amadorismo** e de possibilidade de erro. O cliente não pode ter nenhuma dúvida. A expressão sai de todo texto público.
+2. **Tatuadores pequenos** não podem pagar e tomam tempo. O Guto vai enviar a eles, depois, um e-book com estratégias para começar sozinhos (bio, destaques etc.). O e-book **ainda não existe**, então o site não o promete.
+
+## Decisões
+- **Substituto:** "análise individual". Rótulo: *Raio-X do Posicionamento · gratuito · análise individual · sem senha*. Notas: *Gratuito. Análise individual. Resposta em até {{prazoRaioX}}.* FAQ "Por que é gratuito?": *É assim que entendemos o seu caso antes de falar de qualquer projeto. Como cada análise é individual, atendemos um número limitado de perfis por semana.* SEO do `/raio-x`: "…analisamos o posicionamento do seu Instagram…". Novo guarda: nenhuma página renderiza "à mão".
+- **Triagem na página e no formulário.**
+  - *Página:* o `/raio-x` diz para quem é. Linha abaixo dos motivos: **"Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale."** FAQ novo, depois de "Por que postar mais não resolve?": **"Para quem é o Raio-X?"** / *Para tatuadores, body piercers e estúdios que já têm demanda e querem atrair o cliente que paga o que o trabalho vale. Como cada análise é individual, damos prioridade a quem já está nessa fase.*
+  - *Formulário:* quem marcar **"Até R$ 3.000"** tem o lead **salvo normalmente** (com a faixa), mas vê outra tela de agradecimento, **sem prometer nada**: título "Recebemos os seus dados." e texto "Retornamos pelo WhatsApp que você informou." Sem passos, sem botão de WhatsApp, sem direct. Não menciona e-book, Raio-X nem prazo.
+- **Corte:** só a faixa mais baixa (`FATURAMENTOS[0]`). As demais seguem o fluxo de hoje.
+- **Medição:** quem cai na triagem dispara o evento **`enviar_raio_x_triagem`** (sem faixa e sem origem sensível), **não** `enviar_raio_x`, para não poluir a conversão de anúncios com quem não é o perfil.
+- **Fora de escopo:** criar ou hospedar o e-book; automatizar o envio; mexer na planilha ou no Supabase (não há mudança de schema: a faixa já é salva).
+
+## Tarefas (fatiadas em TDD)
+- [ ] [F3-CF-01] Sem "feito à mão": rótulo, notas dos banners (blog, pilar), FAQ, SEO do `/raio-x` e exemplo da story. Testes: textos novos; guarda "à mão" nas páginas `/`, `/raio-x`, `/blog`, pilar e `/obrigado`.
+- [ ] [F3-CF-02] Para quem é o Raio-X. Testes: linha no aside; FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?".
+- [ ] [F3-CF-03] Triagem na lib: `foraDoPerfil(faturamento)` verdadeiro só para `FATURAMENTOS[0]`. Testes unitários.
+- [ ] [F3-CF-04] Tela de agradecimento da triagem. Testes: lead salvo com a faixa; tela diferente (sem `ol`, sem WhatsApp, sem "Raio-X"/e-book); formulário some; evento `enviar_raio_x_triagem` e não `enviar_raio_x`.
+- [ ] [F3-CI-01] Faixas acima seguem o fluxo de hoje (tela com 3 passos e `enviar_raio_x`). Triagem sem Supabase configurado e com falha no salvamento (mostra o erro, não o agradecimento). Honeypot continua sem gravar nem medir.
+- [ ] [F3-CI-02] Goldens (`/raio-x` não tem) e a11y. `/` e outros sem mudança de HTML.

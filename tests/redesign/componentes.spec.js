@@ -69,8 +69,8 @@ describe('BannerCta', () => {
         .find('.banner-cta__nota')
         .exists(),
     ).toBe(false)
-    const w = montar(BannerCta, { props: { titulo: 'T', foto: '/f.jpg', nota: 'Gratuito. Feito à mão.' } })
-    expect(w.find('.banner-cta__nota').text()).toBe('Gratuito. Feito à mão.')
+    const w = montar(BannerCta, { props: { titulo: 'T', foto: '/f.jpg', nota: 'Gratuito. Sem senha.' } })
+    expect(w.find('.banner-cta__nota').text()).toBe('Gratuito. Sem senha.')
   })
 })
 

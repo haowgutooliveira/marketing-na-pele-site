@@ -28,7 +28,7 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     const w = await abrir('/raio-x')
     const main = w.find('main').element
     expect(textoLimpo(main.querySelector('.rotulo'))).toBe(
-      'Raio-X do Posicionamento · gratuito · feito à mão · sem senha',
+      'Raio-X do Posicionamento · gratuito · análise individual · sem senha',
     )
     expect(textoLimpo(main.querySelector('h1'))).toBe(
       'O cliente que paga o que você vale já passou pelo seu perfil. O que ele viu?',
@@ -125,7 +125,7 @@ describe('CF-07 / CI-04: banner na listagem do blog', () => {
       'Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil.',
     )
     expect(banner.find('.banner-cta__nota').text()).toBe(
-      `Gratuito. Feito à mão. Resposta em até ${negocio.prazoRaioX}.`,
+      `Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`,
     )
     await banner.find('a').trigger('click')
     expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'blog-lista', origem: '' })
@@ -480,5 +480,57 @@ describe('F2b-CI-01: guarda do método (o site não diz como o Raio-X é feito)'
   it('o guarda reconhece o que deve barrar', () => {
     expect(achados('comparamos com os perfis que você admira')).toHaveLength(2)
     expect(achados('mapeamos o que o seu cliente quer ver, ouvir e ler')).toHaveLength(1)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Fase 3: sem "feito à mão" e para quem é o Raio-X
+// ---------------------------------------------------------------------------
+describe('F3-CF-01: nenhuma página fala em "à mão"', () => {
+  const AMADOR = /à mão|a mão\b|artesanal|manualmente/i
+  for (const r of ['/', '/raio-x', '/metodo', '/diagnostico', '/blog', '/blog/pilar/agenda', '/obrigado']) {
+    it(`${r}: sem termos de amadorismo no texto nem no SEO`, async () => {
+      const w = await abrir(r)
+      expect(w.text()).not.toMatch(AMADOR)
+      expect(descricao()).not.toMatch(AMADOR)
+    })
+  }
+  it('/raio-x: SEO, FAQ e notas usam "análise individual"', async () => {
+    const w = await abrir('/raio-x')
+    expect(descricao()).toContain('analisamos o posicionamento do seu Instagram')
+    expect(w.find('aside').text()).toContain('Gratuito. Análise individual. Sem senha.')
+    const det = w.findAll('details').find((d) => d.text().includes('Por que é gratuito?'))
+    expect(det.text()).toContain('Como cada análise é individual, atendemos um número limitado de perfis por semana.')
+  })
+  it('as notas do /blog e do pilar usam "análise individual"', async () => {
+    const blog = await abrir('/blog')
+    expect(blog.text()).toContain(`Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`)
+    document.body.innerHTML = ''
+    const pilar = await abrir('/blog/pilar/agenda')
+    expect(pilar.text()).toContain(`Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`)
+  })
+})
+
+describe('F3-CF-02: para quem é o Raio-X', () => {
+  it('linha no aside, depois dos motivos', async () => {
+    const w = await abrir('/raio-x')
+    const aside = w.find('aside').element
+    const p = [...aside.querySelectorAll('p')].find((x) =>
+      x.textContent.includes('Para quem já tem trabalho de qualidade e demanda'),
+    )
+    expect(p).toBeDefined()
+    expect(textoLimpo(p)).toBe(
+      'Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.',
+    )
+    expect(antes(aside.querySelector('.beneficios'), p)).toBe(true)
+  })
+  it('FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?"', async () => {
+    const w = await abrir('/raio-x')
+    const titulos = w.findAll('summary').map((s) => s.text())
+    const i = titulos.indexOf('Por que postar mais não resolve?')
+    expect(titulos[i + 1]).toBe('Para quem é o Raio-X?')
+    const det = w.findAll('details').find((d) => d.text().includes('Para quem é o Raio-X?'))
+    expect(det.text()).toContain('que já têm demanda e querem atrair o cliente que paga o que o trabalho vale')
+    expect(det.text()).toContain('damos prioridade a quem já está nessa fase')
   })
 })
