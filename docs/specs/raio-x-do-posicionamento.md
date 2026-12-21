@@ -182,7 +182,7 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 
 # Fase 2b: proteger o método (o site mostra o resultado, não o "como")
 Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento`
-Status: **PROPOSTA (3ª versão, sem as frases-exemplo), aguardando aprovação da copy**
+Status: **IMPLEMENTADA em 2026-12-21** (copy v3 aprovada pelo Guto)
 
 ## Contexto
 O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atrai o cliente que você quer", que comparamos com "os perfis que você admira" ou com "as suas referências". Isso (a) revela o método, (b) faz parecer fácil de copiar e (c) está conceitualmente errado: o fato de o tatuador gostar de um perfil não significa que o cliente *dele* goste. No Raio-X, o tatuador informa o @ dele, de referências e a cidade; a leitura do mercado dele é cruzada com dados que **só nós sabemos fazer**.
@@ -242,13 +242,13 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
 - *Comparar o meu perfil com as referências* → **Ver onde o meu perfil se confunde**
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [F2b-CF-01] `/raio-x` sem o "como". Testes: apoio começa pelo porquê ("O cliente decide em segundos…") e fala do cliente que decide em segundos; título do bloco lateral "Por que pedir o seu Raio-X" com os 3 motivos; FAQ do body piercer; legenda da foto "Cliente certo"; o apoio não lista bio, feed nem destaques.
-- [ ] [F2b-CF-02] Home. Testes: apoio do hero novo ("o que faz o seu cliente ideal escolher um tatuador"); "3 passos" novos; FAQ; hero H1 intacto.
-- [ ] [F2b-CF-03] `/metodo`. Testes: apoio novo; bloco da causa sem "perfis que já atraem"; "Como funciona" com 3 passos novos.
-- [ ] [F2b-CF-04] `/diagnostico`. Testes: apoio, frase, itens das duas colunas e "O que você recebe" novos.
-- [ ] [F2b-CF-05] SEO e botão do pilar. Testes: descrições de SEO da home, `/metodo` e `/diagnostico`; `ctaDoPilar('autoridade-e-posicionamento').botao`.
-- [ ] [F2b-CI-01] **Guarda do método.** Testes: as frases-exemplo ("ver, ouvir e ler", "quer consumir") nunca aparecem; nas páginas renderizadas (`/`, `/raio-x`, `/metodo`, `/diagnostico`), fora do formulário e dos cards de artigo, nenhuma ocorrência de: *admira*, *comparamos/comparação/comparar*, *perfis de referência*, *suas referências*, *auditamos/audita/auditoria*, *concorrentes*, *curtiu/comentou/salvou*, *engaj*, *já atrai*, *ver, ouvir e ler*, *quer consumir*. O mesmo para os SEOs e o `ctaDoPilar`.
-- [ ] [F2b-CI-02] Goldens e a11y. Testes: snapshots de `/`, `/metodo` e `/diagnostico` atualizados com justificativa; axe sem violações.
+- [x] [F2b-CF-01] `/raio-x` sem o "como". Testes: apoio começa pelo porquê ("O cliente decide em segundos…") e fala do cliente que decide em segundos; título do bloco lateral "Por que pedir o seu Raio-X" com os 3 motivos; FAQ do body piercer; legenda da foto "Cliente certo"; o apoio não lista bio, feed nem destaques.
+- [x] [F2b-CF-02] Home. Testes: apoio do hero novo ("o que faz o seu cliente ideal escolher um tatuador"); "3 passos" novos; FAQ; hero H1 intacto.
+- [x] [F2b-CF-03] `/metodo`. Testes: apoio novo; bloco da causa sem "perfis que já atraem"; "Como funciona" com 3 passos novos.
+- [x] [F2b-CF-04] `/diagnostico`. Testes: apoio, frase, itens das duas colunas e "O que você recebe" novos.
+- [x] [F2b-CF-05] SEO e botão do pilar. Testes: descrições de SEO da home, `/metodo` e `/diagnostico`; `ctaDoPilar('autoridade-e-posicionamento').botao`.
+- [x] [F2b-CI-01] **Guarda do método.** Testes: as frases-exemplo ("ver, ouvir e ler", "quer consumir") nunca aparecem; nas páginas renderizadas (`/`, `/raio-x`, `/metodo`, `/diagnostico`), fora do formulário e dos cards de artigo, nenhuma ocorrência de: *admira*, *comparamos/comparação/comparar*, *perfis de referência*, *suas referências*, *auditamos/audita/auditoria*, *concorrentes*, *curtiu/comentou/salvou*, *engaj*, *já atrai*, *ver, ouvir e ler*, *quer consumir*. O mesmo para os SEOs e o `ctaDoPilar`.
+- [x] [F2b-CI-02] Goldens e a11y. Testes: snapshots de `/`, `/metodo` e `/diagnostico` atualizados com justificativa; axe sem violações.
 
 ## Fora do escopo (registrado)
 - **Rótulo do formulário** ("Perfis de referência para analisarmos (de 3 a 8)") e a mensagem de erro do mínimo: decisão pendente do Guto.
