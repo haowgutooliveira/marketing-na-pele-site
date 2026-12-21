@@ -15,7 +15,7 @@ import { useSeo } from '../composables/useSeo.js'
 useSeo({
   titulo: 'Raio-X do Posicionamento: análise gratuita do seu Instagram | Marketing na Pele',
   descricao:
-    'Tatuador, body piercer ou estúdio: analisamos à mão o posicionamento do seu Instagram e mostramos 3 achados sobre o que atrai ou afasta o cliente certo, mais uma conversa de 20 minutos.',
+    'Tatuador, body piercer ou estúdio: analisamos o posicionamento do seu Instagram e mostramos 3 achados sobre o que atrai ou afasta o cliente certo, mais uma conversa de 20 minutos.',
   caminho: '/raio-x',
 })
 const route = useRoute()
@@ -26,7 +26,7 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo'
 <template>
   <HeroEscuro palavra="RAIO-X">
     <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro"
-      >Raio-X do Posicionamento · gratuito · feito à mão · sem senha</span
+      >Raio-X do Posicionamento · gratuito · análise individual · sem senha</span
     >
     <h1 v-reveal
       >O cliente que paga o que você vale já passou pelo seu perfil.
@@ -78,8 +78,11 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo'
             ></li
           >
         </ol>
-        <p class="nota-mono" style="margin-top: 28px"
-          >Gratuito. Feito à mão. Sem senha. Resposta em até {{ negocio.prazoRaioX }}.</p
+        <p class="dica" style="margin-top: 24px"
+          >Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.</p
+        >
+        <p class="nota-mono" style="margin-top: 20px"
+          >Gratuito. Análise individual. Sem senha. Resposta em até {{ negocio.prazoRaioX }}.</p
         >
       </aside>
     </div>
@@ -97,7 +100,7 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo'
         >
         <BaseDetails titulo="Por que é gratuito?"
           ><p
-            >É assim que entendemos o seu caso antes de falar de qualquer projeto. Como a análise é feita à mão,
+            >É assim que entendemos o seu caso antes de falar de qualquer projeto. Como cada análise é individual,
             atendemos um número limitado de perfis por semana.</p
           ></BaseDetails
         >
@@ -106,6 +109,12 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo'
             >Porque o problema pode estar antes do post: um perfil que mostra bom trabalho, mas não diz para quem ele é.
             Mais posts de um perfil assim trazem mais contatos do mesmo tipo. O Raio-X do Posicionamento mostra para
             quem o seu perfil está falando hoje.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Para quem é o Raio-X?"
+          ><p
+            >Para tatuadores, body piercers e estúdios que já têm demanda e querem atrair o cliente que paga o que o
+            trabalho vale. Como cada análise é individual, damos prioridade a quem já está nessa fase.</p
           ></BaseDetails
         >
         <BaseDetails titulo="Precisam da minha senha?"

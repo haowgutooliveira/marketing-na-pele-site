@@ -7,7 +7,7 @@ defineProps({
   texto: { type: String, default: 'Pedir meu Raio-X do Posicionamento' },
   origem: { type: String, default: '' },
   posicao: { type: String, default: 'banner' },
-  // linha curta abaixo do botão (ex.: "Gratuito. Feito à mão. Resposta em até 5 dias úteis.")
+  // linha curta abaixo do botão (ex.: "Gratuito. Análise individual. Resposta em até 5 dias úteis.")
   nota: { type: String, default: '' },
 })
 </script>

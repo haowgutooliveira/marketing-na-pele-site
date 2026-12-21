@@ -23,7 +23,7 @@ export const TextoDoPilar = {
 export const ComNota = {
   args: {
     titulo: 'Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil.',
-    nota: 'Gratuito. Feito à mão. Resposta em até 5 dias úteis.',
+    nota: 'Gratuito. Análise individual. Resposta em até 5 dias úteis.',
     posicao: 'blog-lista',
   },
 }
