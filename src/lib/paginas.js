@@ -60,7 +60,7 @@ export const MODULOS = {
   SecaoComparar: {
     campos: { frase: campo('texto', true), fraseDestaque: campo('texto', true), colunas: campo('lista', true) },
   },
-  SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true) } },
+  SecaoTextoEscuro: { campos: { titulo: campo('texto', true), texto: campo('texto', true), cta: campo('objeto') } },
   SecaoFaq: { campos: { titulo: campo('texto', true), perguntas: campo('lista', true) } },
   SecaoMural: {
     campos: {
