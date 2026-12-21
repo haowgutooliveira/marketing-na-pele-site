@@ -43,7 +43,7 @@ describe('CtaButton (CF-07, um CTA por contexto)', () => {
   })
   it('texto padrão leva ao Raio-X', () => {
     const w = mount(CtaButton, { global })
-    expect(w.text()).toBe('Pedir meu Raio-X gratuito')
+    expect(w.text()).toBe('Pedir meu Raio-X do Posicionamento')
     expect(w.attributes('href')).toBe('/raio-x')
   })
   it('texto contextual substitui o padrão', () => {

@@ -14,6 +14,9 @@ const dados = {
 }
 
 describe('montarMensagem (CF-02)', () => {
+  it('a 1ª linha pede o Raio-X do Posicionamento', () => {
+    expect(montarMensagem(dados).split('\n')[0]).toBe('Oi! Quero meu Raio-X do Posicionamento.')
+  })
   it('lista os perfis de referência na mensagem', () => {
     expect(montarMensagem(dados)).toContain('Perfis para analisar: @ref.um, @ref.dois, @ref.tres')
   })

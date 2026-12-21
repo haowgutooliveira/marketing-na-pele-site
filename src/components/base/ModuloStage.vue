@@ -12,6 +12,8 @@ import { imagemValida, textoPreenchido } from '../../lib/modulos.js'
 const props = defineProps({
   titulo: { type: String, required: true, validator: textoPreenchido },
   nivel: { type: Number, default: 2, validator: (v) => [1, 2].includes(v) },
+  // linha curta em caixa alta acima do título (ex.: "Marketing de performance para tatuagem")
+  rotulo: { type: String, default: '' },
   // fim do título em amarelo com o traço da marca (ex.: "clientes certos.")
   destaque: { type: String, default: '' },
   apoio: { type: String, default: '' },
@@ -36,6 +38,7 @@ const temTitulo = computed(() => textoPreenchido(props.titulo))
       prioridade
     />
     <div class="modulo-stage__in container-larga">
+      <span v-if="rotulo" v-reveal class="rotulo rotulo--amarelo rotulo--escuro">{{ rotulo }}</span>
       <component :is="nivel === 1 ? 'h1' : 'h2'" v-if="temTitulo" :id="idTitulo" v-reveal
         >{{ destaque ? `${titulo} ` : titulo }}<span v-if="destaque" class="traco">{{ destaque }}<TracoMarca /></span
       ></component>

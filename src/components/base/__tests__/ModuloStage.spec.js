@@ -13,6 +13,16 @@ const montar = (props) => mount(ModuloStage, { props: { titulo: 'Agenda cheia', 
 afterEach(() => vi.clearAllMocks())
 
 describe('ModuloStage (CF-06)', () => {
+  it('rótulo opcional aparece antes do título (CF-12 do Raio-X do Posicionamento)', () => {
+    const w = montar({ nivel: 1, rotulo: 'Marketing de performance para tatuagem' })
+    const rotulo = w.find('.rotulo')
+    expect(rotulo.text()).toBe('Marketing de performance para tatuagem')
+    const ordem = [...w.element.querySelectorAll('.rotulo, h1')].map((e) => e.tagName)
+    expect(ordem).toEqual(['SPAN', 'H1'])
+  })
+  it('sem rótulo não renderiza o elemento', () => {
+    expect(montar().find('.rotulo').exists()).toBe(false)
+  })
   it('é uma <section> com título em H2 por padrão', () => {
     const w = montar()
     expect(w.element.tagName).toBe('SECTION')

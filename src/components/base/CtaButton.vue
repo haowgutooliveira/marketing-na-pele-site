@@ -5,7 +5,7 @@ import { track } from '../../lib/tracking.js'
 
 // Único CTA primário do site: sempre leva ao Raio-X. O texto muda por contexto.
 const props = defineProps({
-  texto: { type: String, default: 'Pedir meu Raio-X gratuito' },
+  texto: { type: String, default: 'Pedir meu Raio-X do Posicionamento' },
   posicao: { type: String, default: 'topo' },
   origem: { type: String, default: '' },
 })

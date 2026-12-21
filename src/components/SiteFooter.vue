@@ -14,7 +14,7 @@ const pilares = pilaresComArtigos(artigos)
           <LogoMarca />
         </div>
         <h2>Marketing na Pele</h2>
-        <p>Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem.</p>
+        <p>Marketing de performance para tatuadores, body piercers e estúdios de tatuagem.</p>
       </div>
       <nav aria-label="Temas do blog">
         <h2>Blog</h2>
@@ -27,7 +27,7 @@ const pilares = pilaresComArtigos(artigos)
       <nav aria-label="Rodapé">
         <h2>Site</h2>
         <ul>
-          <li><RouterLink to="/raio-x">Raio-X gratuito</RouterLink></li>
+          <li><RouterLink to="/raio-x">Raio-X do Posicionamento</RouterLink></li>
           <li
             ><a :href="negocio.instagram" rel="noopener">{{ negocio.instagramHandle }} no Instagram</a></li
           >

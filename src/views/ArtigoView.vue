@@ -7,11 +7,12 @@ import TocSticky from '../components/base/TocSticky.vue'
 import AuthorBox from '../components/base/AuthorBox.vue'
 import HeroEscuro from '../components/base/HeroEscuro.vue'
 import BannerCta from '../components/base/BannerCta.vue'
+import CtaLinha from '../components/base/CtaLinha.vue'
 import FotoArtigo from '../components/base/FotoArtigo.vue'
 import ArticleCard from '../components/base/ArticleCard.vue'
 import NotFoundView from './NotFoundView.vue'
 import { artigos, artigoPorSlug } from '../content/index.js'
-import { PILARES, CTA_POR_PILAR, relacionados } from '../data/pilares.js'
+import { PILARES, ctaDoPilar, relacionados } from '../data/pilares.js'
 import { FOTO_ARTIGO, FOTO_FUNDO, FOTO_GUTO } from '../data/fotos.js'
 import { useSeo, cfgSeo } from '../composables/useSeo.js'
 import { schemaArtigo, schemaFaq, schemaBreadcrumb } from '../lib/seo.js'
@@ -27,7 +28,7 @@ const dataFmt = computed(() => {
 })
 const foto = computed(() => FOTO_ARTIGO[a.value?.slug])
 const rel = computed(() => (a.value ? relacionados(artigos, a.value) : []))
-const ctaTexto = computed(() => CTA_POR_PILAR[a.value?.pilar] || 'Pedir meu Raio-X gratuito')
+const cta = computed(() => ctaDoPilar(a.value?.pilar))
 
 // o CTA do meio entra antes do h2 central; o corpo é dividido nesse ponto
 const partes = computed(() => {
@@ -110,6 +111,7 @@ onBeforeUnmount(() => obs?.disconnect())
         >
         <p v-else>{{ a.resumo }}</p>
       </aside>
+      <CtaLinha data-teste="cta-topo" class="cta-topo" posicao="topo-artigo" :origem="a.slug" />
     </div>
 
     <div class="artigo-grid container">
@@ -120,17 +122,18 @@ onBeforeUnmount(() => obs?.disconnect())
           v-if="partes[1]"
           data-teste="cta-meio"
           aria-label="Convite"
-          titulo="Quer ver isso no seu perfil?"
+          :titulo="cta.titulo"
           :foto="FOTO_FUNDO.meio"
-          :texto="ctaTexto"
+          :texto="cta.botao"
           posicao="meio"
           :origem="a.slug"
         />
         <div v-html="partes[1]" />
         <BannerCta
-          titulo="O próximo passo é ver o seu caso com dados."
+          data-teste="cta-fim"
+          titulo="Você leu o diagnóstico geral. Quer o do seu perfil?"
           :foto="FOTO_FUNDO.fim"
-          :texto="ctaTexto"
+          :texto="cta.botao"
           posicao="fim"
           :origem="a.slug"
         />

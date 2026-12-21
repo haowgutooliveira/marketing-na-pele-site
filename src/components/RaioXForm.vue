@@ -358,7 +358,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
       <ol>
         <li>Envie a mensagem abaixo para o Guto.</li>
         <li>Analisamos o seu perfil público em até {{ negocio.prazoRaioX }}.</li>
-        <li>Você recebe o Raio-X e uma conversa curta para explicar os achados.</li>
+        <li>Você recebe os 3 achados e marcamos uma conversa de 20 minutos.</li>
       </ol>
       <template v-if="envio.tipo === 'whatsapp'">
         <BaseButton :href="envio.url" target="_blank" rel="noopener">Enviar pelo WhatsApp</BaseButton>

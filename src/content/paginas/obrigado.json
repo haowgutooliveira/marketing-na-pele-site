@@ -16,7 +16,7 @@
           "itens": [
             { "texto": "Confirmamos o recebimento pelo WhatsApp." },
             { "texto": "Analisamos o seu perfil público em até {{negocio.prazoRaioX}}." },
-            { "texto": "Você recebe o Raio-X e uma conversa curta para explicar os achados." }
+            { "texto": "Você recebe os 3 achados e marcamos uma conversa de 20 minutos." }
           ]
         },
         "botao": { "texto": "Ler os artigos enquanto isso", "para": "/blog", "variante": "secundario" }

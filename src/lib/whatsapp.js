@@ -2,7 +2,7 @@ import { negocio, temWhatsapp } from '../data/negocio.js'
 
 export function montarMensagem(d, origem = '') {
   const linhas = [
-    'Oi! Quero meu Raio-X gratuito.',
+    'Oi! Quero meu Raio-X do Posicionamento.',
     `Nome: ${d.nome}`,
     `Instagram: ${d.insta}`,
     `Sou: ${d.tipo}`,

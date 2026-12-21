@@ -17,6 +17,7 @@ export const MODULOS = {
     campos: {
       titulo: campo('texto', true),
       nivel: campo('numero'),
+      rotulo: campo('texto'),
       destaque: campo('texto'),
       apoio: campo('texto'),
       imagem: campo('imagem', true),
@@ -48,6 +49,7 @@ export const MODULOS = {
       texto: campo('texto'),
       origem: campo('texto'),
       posicao: campo('texto'),
+      nota: campo('texto'),
     },
   },
 
