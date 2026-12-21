@@ -322,3 +322,14 @@ describe('F2-CI-02: voz plural nas páginas de captação', () => {
     })
   }
 })
+
+describe('F2: botão amarelo na faixa escura da causa', () => {
+  const css = readFileSync('src/assets/main.css', 'utf8')
+  it('o botão primário dentro de .secao--escura .acoes é amarelo, como o do hero', () => {
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario\s*\{[^}]*background:\s*var\(--amarelo\)/)
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario\s*\{[^}]*color:\s*var\(--tinta\)/)
+  })
+  it('o hover mantém o texto escuro e o sombreado azul do hero', () => {
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario:hover\s*\{[^}]*box-shadow/)
+  })
+})
