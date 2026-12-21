@@ -94,7 +94,7 @@ describe('CF-28 Raio-X', () => {
     const w = await abrir('/raio-x')
     expect(w.find('.hero-escuro a[href="#form-raiox"]').exists()).toBe(true)
     expect(w.find('#form-raiox form').exists()).toBe(true)
-    expect(w.find('.form__etapas').text()).toMatch(/Preencha.*WhatsApp.*Receba/)
+    expect(w.find('#form-raiox [role="progressbar"]').exists()).toBe(true)
     expect(w.findAll('.beneficios li')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
   })

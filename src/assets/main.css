@@ -298,8 +298,11 @@ main:focus { outline: none; }
 .raiox-grid { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .raiox-grid > aside h2 { font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
 .form { background: #fff; border: 1.5px solid var(--tinta); padding: clamp(20px, 3vw, 36px); }
-.form__etapas { display: flex; gap: 20px; flex-wrap: wrap; font: 500 .75rem var(--mono); letter-spacing: .04em; color: var(--suave); margin: 0 0 24px; padding: 0; list-style: none; }
-.form__etapas li:first-child { color: var(--azul); }
+.form .progresso { margin-bottom: 24px; }
+.form__etapa { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form__legenda { padding: 0; margin-bottom: 18px; font: 800 1.9rem/1.05 var(--display); font-stretch: 80%; }
+.form__nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; padding-top: 20px; margin-top: 8px; border-top: 1px solid var(--linha); }
+.form__nav [data-teste="voltar"] { margin-right: auto; }
 .form__linha { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .campo { margin-bottom: 18px; }
 .campo label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }

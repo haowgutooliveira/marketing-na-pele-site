@@ -227,3 +227,25 @@ describe('validar com a lista do Google (CF-07)', () => {
     expect(validar({ ...ok, cidade: 'qualquer' }).ok).toBe(true)
   })
 })
+
+describe('Etapas do formulário (spec raio-x-nova-ui, CF-01 e CF-02)', async () => {
+  const { ETAPAS, etapaDoCampo, validarEtapa } = await import('../src/lib/raioxForm.js')
+  it('CF-01: três etapas com nome, e cada campo pertence a uma', () => {
+    expect(ETAPAS.map((e) => e.nome)).toEqual(['Seu perfil', 'Seu mercado', 'Contato'])
+    for (const c of ['nome', 'insta', 'tipo', 'estilo']) expect(etapaDoCampo(c)).toBe(1)
+    for (const c of ['cidade', 'referencias', 'faturamento', 'dor']) expect(etapaDoCampo(c)).toBe(2)
+    for (const c of ['telefone', 'consentimento']) expect(etapaDoCampo(c)).toBe(3)
+  })
+  it('CF-02: validarEtapa devolve só os erros dos campos daquela etapa', () => {
+    const r1 = validarEtapa({}, 1)
+    expect(Object.keys(r1.erros).sort()).toEqual(['estilo', 'insta', 'nome', 'tipo'])
+    expect(r1.ok).toBe(false)
+    const ok1 = validarEtapa({ nome: 'Ana', insta: 'ana.tattoo', tipo: TIPOS[0], estilo: 'fineline' }, 1)
+    expect(ok1).toEqual({ ok: true, erros: {} })
+    expect(Object.keys(validarEtapa({}, 3).erros).sort()).toEqual(['consentimento', 'telefone'])
+  })
+  it('CF-02: na etapa 2 a regra da cidade na lista continua valendo', () => {
+    const r = validarEtapa({ cidade: 'Santos' }, 2, { exigirLista: true })
+    expect(r.erros.cidade).toMatch(/lista/i)
+  })
+})

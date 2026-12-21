@@ -70,15 +70,15 @@ formulário de 10 campos. A /auditoria-UX (2026-12-21) apontou:
 - [x] [CF-K7] Stories + `ComoUsar.mdx` + `npm run build-storybook` verde.
 
 ### Formulário em etapas (lib + RaioXForm)
-- [ ] [CF-01] `ETAPAS` e `etapaDoCampo(campo)` em `lib/raioxForm.js` — Testes: nome/insta/tipo/estilo → 1;
+- [x] [CF-01] `ETAPAS` e `etapaDoCampo(campo)` em `lib/raioxForm.js` — Testes: nome/insta/tipo/estilo → 1;
   cidade/referencias/faturamento/dor → 2; telefone/consentimento → 3.
-- [ ] [CF-02] `validarEtapa(f, n)` — Testes: retorna só os erros dos campos da etapa n.
-- [ ] [CF-03] RaioXForm abre na etapa 1 com barra "Etapa 1 de 3"; campos das etapas 2 e 3 ocultos (`v-show`).
-- [ ] [CF-04] "Continuar" com etapa válida avança; "Voltar" retorna sem perder dados.
-- [ ] [CF-05] Botão de envio "Quero meu Raio-X" só na etapa 3.
-- [ ] [CI-01] "Continuar" com etapa inválida não avança, mostra erros só daquela etapa e foca o 1º campo inválido.
-- [ ] [CI-02] Submit com erro numa etapa anterior leva à etapa do 1º erro e foca o campo.
-- [ ] [CI-03] Testes atuais do formulário (envio, Supabase, duplicado, triagem, cidade, telefone) continuam verdes.
+- [x] [CF-02] `validarEtapa(f, n)` — Testes: retorna só os erros dos campos da etapa n.
+- [x] [CF-03] RaioXForm abre na etapa 1 com barra "Etapa 1 de 3"; campos das etapas 2 e 3 ocultos (`v-show`).
+- [x] [CF-04] "Continuar" com etapa válida avança; "Voltar" retorna sem perder dados.
+- [x] [CF-05] Botão de envio "Quero meu Raio-X" só na etapa 3.
+- [x] [CI-01] "Continuar" com etapa inválida não avança, mostra erros só daquela etapa e foca o 1º campo inválido.
+- [x] [CI-02] Submit com erro numa etapa anterior leva à etapa do 1º erro e foca o campo.
+- [x] [CI-03] Testes atuais do formulário (envio, Supabase, duplicado, triagem, cidade, telefone) continuam verdes.
 
 ### Página
 - [ ] [CF-06] RaioXView com as 8 seções na ordem do fluxo; um só H1 (o aprovado); CTA do hero e link do porquê
