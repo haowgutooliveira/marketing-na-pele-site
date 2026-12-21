@@ -155,6 +155,15 @@ describe('Home nova', () => {
     )
   })
 
+  it('CF-03: o Hero valida sem agenda e a promessa ocupa a largura toda (destaque em linha própria)', () => {
+    const pag = (data) => ({ seo: {}, components: [{ component: 'SecaoHeroAgenda', data }] })
+    const data = { titulo: 'X', imagem: { src: '/fotos/28.jpg', alt: 'a' } }
+    expect(() => validarPagina(pag(data), 'home.json')).not.toThrow()
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).toMatch(/\.hero-home h1 \{[^}]*max-width: 44ch/)
+    expect(css).toMatch(/\.hero-home h1 \.traco \{[^}]*display: block/)
+  })
+
   it('CI-04: a Home não tem violações de acessibilidade', async () => {
     await abrir('/')
     const r = await axe.run(document.querySelector('main'), { rules: { region: { enabled: false } } })
