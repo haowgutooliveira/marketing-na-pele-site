@@ -177,3 +177,81 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 ## Fora do escopo (registrado)
 - SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
 - Artigos ("Em 30 segundos" com a causa): próxima spec.
+
+---
+
+# Fase 2b: proteger o método (o site mostra o resultado, não o "como")
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento`
+Status: **PROPOSTA (3ª versão, sem as frases-exemplo), aguardando aprovação da copy**
+
+## Contexto
+O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atrai o cliente que você quer", que comparamos com "os perfis que você admira" ou com "as suas referências". Isso (a) revela o método, (b) faz parecer fácil de copiar e (c) está conceitualmente errado: o fato de o tatuador gostar de um perfil não significa que o cliente *dele* goste. No Raio-X, o tatuador informa o @ dele, de referências e a cidade; a leitura do mercado dele é cruzada com dados que **só nós sabemos fazer**.
+
+**Princípio novo (vale para todo texto futuro):** o site fala do **resultado** (o que o tatuador passa a enxergar e a ter) e de **"dados do seu mercado"**, sem dizer *quais dados*, *de quem* nem *como são cruzados*. Teste de cada frase: *um concorrente conseguiria copiar o método lendo isso?* Se sim, a frase sai.
+
+## Decisões (2026-12-21)
+- **Porquê antes do quê.** Cada texto abre pelo motivo de o tatuador querer aquilo (o cliente decide em segundos, olhando o perfil; mais post não resolve; o cliente certo some ou chega pedindo desconto) e só depois, e pouco, diz o que ele recebe. Nada de listar o que analisamos (bio, feed, destaques, perfis).
+- **O discurso é sobre o cliente do tatuador e o que o faz escolher (ou desistir), nunca sobre o nosso procedimento.** O Guto deu exemplos de *tom*, não de texto: **frases como "mapeamos o que o seu cliente quer ver, ouvir e ler" eram só contexto e, como copy, ficam ruins.** Elas **não podem aparecer no site**, nem parecidas ("quer consumir", "o interesse do seu cliente"). A copy abaixo é escrita do zero, concreta, na voz de quem entende do negócio.
+- **Vocabulário proibido (o guarda testa):** auditar/auditoria, comparar/comparação, referências/"perfis que você admira", concorrentes, curtiu/comentou/salvou, engajamento/engajar, "já atrai", e as frases-exemplo "ver, ouvir e ler" e "quer consumir".
+- **Escopo:** `/raio-x`, home, `/metodo`, `/diagnostico`, SEOs (home, `/metodo`, `/diagnostico`) e o botão do pilar "autoridade".
+- **Mantém:** plural coerente; "feito à mão" (spec da Fase 1); o nome **Agenda por Evidência**; os H1 já aprovados.
+- **A P.U.V. "mostramos o processo" da Fase 2 está aposentada.**
+- **Formulário: sem mudança por ora** (rótulo "Perfis de referência para analisarmos" é decisão pendente). O rótulo e a página de privacidade (descrevem o dado coletado) ficam fora dos testes-guarda.
+
+## Copy proposta (v3)
+
+### `/raio-x`
+- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
+- **Título do bloco lateral:** *O que você recebe* → **Por que pedir o seu Raio-X**
+- **Os 3 itens, como motivos:**
+  1. **Entender por que o cliente certo não te chama** / Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.
+  2. **Parar de adivinhar o que postar** / Você sai sabendo quem é o cliente que escolhe o seu trabalho e o que o seu perfil precisa mostrar a ele.
+  3. **Sair sabendo o que fazer primeiro** / Uma conversa de 20 minutos, por WhatsApp ou vídeo, para explicar cada achado e responder às suas dúvidas.
+- **FAQ "Funciona para body piercer e estúdio?":** Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.
+- **Foto do hero:** legenda "Referência" → "Cliente certo".
+
+### Home
+- **Apoio do hero:** A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.
+- **"O método Agenda por Evidência, em 3 passos":**
+  1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir.
+  2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.
+  3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.
+- **FAQ "Funciona para body piercer e estúdio?":** igual ao `/raio-x`.
+- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.
+
+### `/metodo`
+- **Apoio do topo:** A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.
+- **Bloco "Por que postar mais não resolve", último parágrafo:** A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.
+- **"Como funciona" (4 passos → 3):**
+  1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.
+  2. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.
+  3. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.
+- **SEO (descrição):** Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.
+
+### `/diagnostico`
+- **Apoio do topo:** O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.
+- **Frase da comparação:** *O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.* → O nosso começa por entender o cliente que você quer atender.
+- **Coluna do Raio-X, item 2:** *Comparação com as suas referências* → Quem é o cliente que escolhe o seu trabalho.
+- **Coluna do Diagnóstico e "O que você recebe":**
+  - *Auditoria de 5 a 8 perfis de referência do seu estilo* → Leitura aprofundada do cliente que escolhe o seu trabalho.
+  - *Mapa do que o seu público-alvo já engajou* → O que leva esse cliente a escolher você, e o que o faz desistir.
+  - Plano de posicionamento e de conteúdo, por escrito (igual) · Conversa de devolutiva (igual).
+- **SEO (descrição):** Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.
+
+### Botão do pilar "autoridade-e-posicionamento"
+- *Comparar o meu perfil com as referências* → **Ver onde o meu perfil se confunde**
+
+## Tarefas (fatiadas em TDD)
+- [ ] [F2b-CF-01] `/raio-x` sem o "como". Testes: apoio começa pelo porquê ("O cliente decide em segundos…") e fala do cliente que decide em segundos; título do bloco lateral "Por que pedir o seu Raio-X" com os 3 motivos; FAQ do body piercer; legenda da foto "Cliente certo"; o apoio não lista bio, feed nem destaques.
+- [ ] [F2b-CF-02] Home. Testes: apoio do hero novo ("o que faz o seu cliente ideal escolher um tatuador"); "3 passos" novos; FAQ; hero H1 intacto.
+- [ ] [F2b-CF-03] `/metodo`. Testes: apoio novo; bloco da causa sem "perfis que já atraem"; "Como funciona" com 3 passos novos.
+- [ ] [F2b-CF-04] `/diagnostico`. Testes: apoio, frase, itens das duas colunas e "O que você recebe" novos.
+- [ ] [F2b-CF-05] SEO e botão do pilar. Testes: descrições de SEO da home, `/metodo` e `/diagnostico`; `ctaDoPilar('autoridade-e-posicionamento').botao`.
+- [ ] [F2b-CI-01] **Guarda do método.** Testes: as frases-exemplo ("ver, ouvir e ler", "quer consumir") nunca aparecem; nas páginas renderizadas (`/`, `/raio-x`, `/metodo`, `/diagnostico`), fora do formulário e dos cards de artigo, nenhuma ocorrência de: *admira*, *comparamos/comparação/comparar*, *perfis de referência*, *suas referências*, *auditamos/audita/auditoria*, *concorrentes*, *curtiu/comentou/salvou*, *engaj*, *já atrai*, *ver, ouvir e ler*, *quer consumir*. O mesmo para os SEOs e o `ctaDoPilar`.
+- [ ] [F2b-CI-02] Goldens e a11y. Testes: snapshots de `/`, `/metodo` e `/diagnostico` atualizados com justificativa; axe sem violações.
+
+## Fora do escopo (registrado)
+- **Rótulo do formulário** ("Perfis de referência para analisarmos (de 3 a 8)") e a mensagem de erro do mínimo: decisão pendente do Guto.
+- **Página de privacidade:** continua descrevendo os dados coletados, por obrigação legal.
+- **Artigos do blog:** já estão limpos (nenhuma ocorrência reveladora).
+- **Materiais fora do site** (carrosséis, `Oferta/`, sequência de WhatsApp) podem conter o "como": revisar à parte.

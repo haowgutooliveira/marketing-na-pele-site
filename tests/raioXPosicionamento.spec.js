@@ -37,14 +37,18 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     expect(main.querySelector('.lead').textContent).toContain(`Resposta em até ${negocio.prazoRaioX}.`)
     expect(textoLimpo(main.querySelector('a[href="#form-raiox"]'))).toBe('Quero meu Raio-X do Posicionamento')
   })
-  it('os 3 entregáveis, com a conversa de 20 minutos no 03', async () => {
+  it('os 3 motivos para pedir o Raio-X, com a conversa de 20 minutos no 03 (Fase 2b: porquê antes do quê)', async () => {
     const w = await abrir('/raio-x')
+    expect(w.find('.beneficios').element.closest('aside').querySelector('h2').textContent).toBe(
+      'Por que pedir o seu Raio-X',
+    )
     const itens = w.findAll('.beneficios li strong').map((s) => s.text())
     expect(itens).toEqual([
-      '3 achados sobre o seu posicionamento',
-      'Comparação com as suas referências',
-      'Uma conversa de 20 minutos',
+      'Entender por que o cliente certo não te chama',
+      'Parar de adivinhar o que postar',
+      'Sair sabendo o que fazer primeiro',
     ])
+    expect(w.findAll('.beneficios li')[2].text()).toContain('conversa de 20 minutos')
   })
   it('FAQ com o "Por que é gratuito?" e o formulário presente', async () => {
     const w = await abrir('/raio-x')
@@ -254,9 +258,13 @@ describe('F2-CF-02: home com a seção da causa depois do mural', () => {
 })
 
 describe('F2-CF-03: /raio-x cita a causa', () => {
-  it('o apoio fala em descobrir para quem o perfil está falando', async () => {
+  it('o apoio abre pelo porquê e não lista o que analisamos', async () => {
     const w = await abrir('/raio-x')
-    expect(w.find('main .lead').text()).toContain('para descobrir para quem o seu perfil está falando hoje')
+    const t = w.find('main .lead').text()
+    expect(t).toContain('O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem.')
+    expect(t).toContain('ele passa reto, ou chega pedindo desconto.')
+    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê.')
+    expect(t).not.toMatch(/bio|feed|destaques/i)
   })
   it('FAQ "Por que postar mais não resolve?" logo depois de "Por que é gratuito?"', async () => {
     const w = await abrir('/raio-x')
@@ -270,10 +278,10 @@ describe('F2-CF-03: /raio-x cita a causa', () => {
 })
 
 describe('F2-CF-04: /metodo abre pela causa', () => {
-  it('o apoio do topo é a P.U.V. de contraste', async () => {
+  it('o apoio do topo contrasta com "postar mais" sem explicar o método', async () => {
     const w = await abrir('/metodo')
     expect(w.find('main .modulo-stage .lead').text()).toBe(
-      'Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.',
+      'A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.',
     )
   })
   it('o bloco "Por que postar mais não resolve" vem antes de "Como funciona"', async () => {
@@ -331,5 +339,142 @@ describe('F2: botão amarelo na faixa escura da causa', () => {
   })
   it('o hover mantém o texto escuro e o sombreado azul do hero', () => {
     expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario:hover\s*\{[^}]*box-shadow/)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Fase 2b: o site mostra o resultado, não o "como" (proteger o método)
+// ---------------------------------------------------------------------------
+const FAQ_PIERCER = 'Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.'
+const mainSemRuido = (w) => {
+  const c = w.find('main').element.cloneNode(true)
+  c.querySelectorAll('.card-artigo, #form-raiox, [data-teste="relacionados"]').forEach((n) => n.remove())
+  return c.textContent.replace(/\s+/g, ' ')
+}
+const descricao = () => document.head.querySelector('meta[name="description"]').getAttribute('content')
+
+describe('F2b-CF-01: /raio-x sem o "como"', () => {
+  it('FAQ do body piercer e legenda da foto', async () => {
+    const w = await abrir('/raio-x')
+    const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
+    expect(det.text()).toContain(FAQ_PIERCER)
+    expect(w.find('.hero-escuro').text()).toContain('Cliente certo')
+    expect(w.find('.hero-escuro').text()).not.toContain('Referência')
+  })
+  it('os motivos explicam o resultado, em linguagem do cliente', async () => {
+    const w = await abrir('/raio-x')
+    const t = w.find('.beneficios').text()
+    expect(t).toContain('Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.')
+    expect(t).toContain('quem é o cliente que escolhe o seu trabalho')
+  })
+})
+
+describe('F2b-CF-02: home sem o "como"', () => {
+  it('apoio do hero, H1 intacto e 3 passos novos', async () => {
+    const w = await abrir('/')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.',
+    )
+    expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
+      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
+    expect(passos).toEqual([
+      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir.',
+      'Definimos o posicionamento. Estilo, cliente-alvo e a linguagem do seu perfil.',
+      'Desenhamos a jornada. Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.',
+    ])
+  })
+  it('FAQ do body piercer', async () => {
+    const w = await abrir('/')
+    const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
+    expect(det.text()).toContain(FAQ_PIERCER)
+  })
+})
+
+describe('F2b-CF-03: /metodo sem o "como"', () => {
+  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 passos novos', async () => {
+    const w = await abrir('/metodo')
+    const bloco = w.findAll('section').find((s) => s.text().includes('Por que postar mais não resolve'))
+    expect(bloco.text()).toContain(
+      'antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.',
+    )
+    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
+    expect(passos).toEqual([
+      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.',
+      'Definimos a comunicação. Estilo, cliente-alvo e linguagem do seu perfil.',
+      'Desenhamos e implantamos a jornada. Seis etapas, do primeiro olhar à recomendação.',
+    ])
+  })
+})
+
+describe('F2b-CF-04: /diagnostico sem o "como"', () => {
+  it('apoio, frase e itens das duas colunas', async () => {
+    const w = await abrir('/diagnostico')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
+    )
+    expect(w.find('.frase-grande').text()).toContain('O nosso começa por entender o cliente que você quer atender.')
+    const itens = w.findAll('.comparar li').map((l) => l.text())
+    expect(itens).toContain('Quem é o cliente que escolhe o seu trabalho')
+    expect(itens).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho')
+    expect(itens).toContain('O que leva esse cliente a escolher você, e o que o faz desistir')
+    const lista = w.findAll('.modulo-texto-imagem li').map((l) => l.text())
+    expect(lista).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho.')
+  })
+})
+
+describe('F2b-CF-05: SEO e botão do pilar', () => {
+  it('descrições de SEO da home, /metodo e /diagnostico', async () => {
+    await abrir('/')
+    expect(descricao()).toBe(
+      'Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+    document.head.innerHTML = ''
+    await abrir('/metodo')
+    expect(descricao()).toBe(
+      'Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.',
+    )
+    document.head.innerHTML = ''
+    await abrir('/diagnostico')
+    expect(descricao()).toBe(
+      'Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.',
+    )
+  })
+  it('botão do pilar autoridade-e-posicionamento', async () => {
+    const { ctaDoPilar } = await import('../src/data/pilares.js')
+    expect(ctaDoPilar('autoridade-e-posicionamento').botao).toBe('Ver onde o meu perfil se confunde')
+  })
+})
+
+describe('F2b-CI-01: guarda do método (o site não diz como o Raio-X é feito)', () => {
+  const PROIBIDOS = [
+    /admira/i,
+    /compar(amos|ação|ar|a)\b/i,
+    /perfis de referência/i,
+    /suas referências/i,
+    /auditamos|audita\b|auditoria/i,
+    /concorrentes/i,
+    /curtiu|comentou|salvou/i,
+    /engaj/i,
+    /já atrai/i,
+    /ver, ouvir e ler/i,
+    /quer consumir/i,
+  ]
+  const achados = (txt) => PROIBIDOS.filter((r) => r.test(txt)).map(String)
+  for (const r of ['/', '/raio-x', '/metodo', '/diagnostico']) {
+    it(`${r}: nenhum termo que revele o método`, async () => {
+      const w = await abrir(r)
+      expect(achados(mainSemRuido(w))).toEqual([])
+      expect(achados(descricao())).toEqual([])
+    })
+  }
+  it('o botão de nenhum pilar revela o método', async () => {
+    const { CTA_POR_PILAR } = await import('../src/data/pilares.js')
+    expect(achados(JSON.stringify(CTA_POR_PILAR))).toEqual([])
+  })
+  it('o guarda reconhece o que deve barrar', () => {
+    expect(achados('comparamos com os perfis que você admira')).toHaveLength(2)
+    expect(achados('mapeamos o que o seu cliente quer ver, ouvir e ler')).toHaveLength(1)
   })
 })

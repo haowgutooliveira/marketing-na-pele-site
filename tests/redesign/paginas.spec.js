@@ -101,11 +101,11 @@ describe('CF-28 Raio-X', () => {
 })
 
 describe('CF-29 a CF-31 Método, Diagnóstico e Sobre', () => {
-  it('Método: 4 passos e jornada de 6 etapas', async () => {
+  it('Método: 3 passos e jornada de 6 etapas', async () => {
     const w = await abrir('/metodo')
     expect(w.find('h1').text()).toBe('Agenda por Evidência')
     // layout do template: os passos ficam na lista do TextImage "Como funciona"
-    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(4)
+    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
     expect(w.findAll('.jornada li')).toHaveLength(6)
   })
   it('Diagnóstico: valor só na conversa do Raio-X, sem preço', async () => {
