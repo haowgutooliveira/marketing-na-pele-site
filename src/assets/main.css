@@ -437,6 +437,44 @@ main:focus { outline: none; }
 .lista-filtro ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .lista-filtro li { padding: 16px 18px; border-radius: 4px; background: var(--carvao); color: var(--papel); }
 .lista-filtro--nao .lista-filtro__titulo, .lista-filtro--nao li { color: var(--apagado); }
+/* Kit da nova Home: agenda que alterna estados, caminho em cards e o ModuloStage com selos e coluna lateral */
+.agenda-comp { width: min(100%, 470px); padding: 26px; border-radius: 10px; background: var(--claro); color: var(--tinta); box-shadow: clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px) 0 var(--azul); }
+.agenda-comp__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.agenda-comp__titulo { margin: 0; font: 800 1.6rem/1 var(--display); font-stretch: 80%; }
+.agenda-comp__botoes { display: inline-flex; padding: 4px; border-radius: 999px; background: #e4e0d5; }
+.agenda-comp__botao { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--tinta); font: 600 .875rem var(--corpo); cursor: pointer; }
+.agenda-comp__botao[aria-pressed='true'] { background: var(--tinta); color: var(--branco); }
+.agenda-comp--estado-2 .agenda-comp__botao[aria-pressed='true'] { background: var(--azul); }
+.agenda-comp__botao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.agenda-comp__grade { display: grid; gap: 6px; }
+.agenda-comp__linha { display: grid; grid-template-columns: 56px repeat(6, minmax(0, 1fr)); gap: 6px; align-items: center; font: 500 .72rem/1 var(--mono); color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+.agenda-comp__linha--dias span { text-align: center; }
+.agenda-comp__dia { height: 36px; border: 2px solid var(--claro-escuro); border-radius: 6px; transition: background-color .45s ease, border-color .45s ease; }
+.agenda-comp__dia--marcado { border-color: var(--suave); background: var(--suave); }
+.agenda-comp--estado-2 .agenda-comp__dia--marcado { border-color: var(--azul); background: var(--azul); }
+.agenda-comp__legenda { display: grid; gap: 4px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.agenda-comp__legenda strong { font: 800 1.35rem/1.1 var(--display); font-stretch: 80%; }
+.agenda-comp__legenda span { font-size: .95rem; color: var(--suave); }
+.agenda-comp__nota { margin: 14px 0 0; font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+@media (prefers-reduced-motion: reduce) { .agenda-comp__dia { transition: none; } }
+.cards-caminho { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.cards-caminho__passo { display: flex; flex-direction: column; gap: 12px; padding: 30px; border-radius: 6px; background: var(--branco); color: var(--tinta); }
+.cards-caminho__passo h3 { margin: 0; font-size: 2rem; line-height: 1; font-stretch: 78%; }
+.cards-caminho__passo p { margin: 0; font-size: 1rem; color: var(--suave); }
+.cards-caminho__meta { font: 500 .8rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+.cards-caminho__selo { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--tinta); color: var(--amarelo); font: 500 .75rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.cards-caminho__acao { margin-top: auto; padding-top: 8px; }
+.cards-caminho__passo--destaque { background: var(--amarelo); }
+.cards-caminho__passo--destaque p, .cards-caminho__passo--destaque .cards-caminho__meta { color: var(--tinta); }
+.cards-caminho__passo--destaque :focus-visible { outline-color: var(--tinta); }
+.modulo-stage__selos { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(242, 239, 232, .2); font-size: .95rem; color: var(--claro-escuro); }
+.modulo-stage__selos li::before { content: '✓ '; color: var(--amarelo); }
+.modulo-stage__lateral { display: flex; justify-content: center; width: 100%; margin-top: 48px; }
+@media (min-width: 960px) {
+  .modulo-stage--com-lateral .modulo-stage__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: clamp(48px, 6vw, 88px); align-content: center; }
+  .modulo-stage--com-lateral .modulo-stage__in > * { grid-column: 1; justify-self: start; }
+  .modulo-stage--com-lateral .modulo-stage__in > .modulo-stage__lateral { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin-top: 0; }
+}
 .lista-filtro--nao li { background: transparent; border: 1px solid #3a3733; }
 .passos-num span.passo__rotulo { display: block; margin-bottom: 6px; font: 500 .8rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
 
