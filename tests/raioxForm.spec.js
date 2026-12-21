@@ -146,6 +146,11 @@ describe('perfis de referência (3 a 8)', () => {
     expect(r.ok).toBe(false)
     expect(r.erros.referencias).toMatch(/3/)
   })
+  it('F2c: o erro do mínimo fala em perfis do mercado, não em referências', () => {
+    expect(validar({ ...ok, referencias: ['@a'] }).erros.referencias).toBe(
+      'Informe pelo menos 3 perfis do seu mercado (de 3 a 8).',
+    )
+  })
   it('validar rejeita mais de 8 e devolve as referências normalizadas', () => {
     expect(validar({ ...ok, referencias: Array.from({ length: 9 }, (_, i) => `@p${i}`) }).erros.referencias).toMatch(
       /8/,

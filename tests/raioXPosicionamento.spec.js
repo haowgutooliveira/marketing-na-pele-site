@@ -350,7 +350,7 @@ describe('F2: botão amarelo na faixa escura da causa', () => {
 const FAQ_PIERCER = 'Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.'
 const mainSemRuido = (w) => {
   const c = w.find('main').element.cloneNode(true)
-  c.querySelectorAll('.card-artigo, #form-raiox, [data-teste="relacionados"]').forEach((n) => n.remove())
+  c.querySelectorAll('.card-artigo, [data-teste="relacionados"]').forEach((n) => n.remove())
   return c.textContent.replace(/\s+/g, ' ')
 }
 const descricao = () => document.head.querySelector('meta[name="description"]').getAttribute('content')
@@ -454,6 +454,8 @@ describe('F2b-CI-01: guarda do método (o site não diz como o Raio-X é feito)'
     /admira/i,
     /compar(amos|ação|ar|a)\b/i,
     /perfis de referência/i,
+    /analisarmos/i,
+    /atendem bem/i,
     /suas referências/i,
     /auditamos|audita\b|auditoria/i,
     /concorrentes/i,

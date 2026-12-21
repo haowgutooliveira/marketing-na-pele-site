@@ -17,8 +17,10 @@ describe('montarMensagem (CF-02)', () => {
   it('a 1ª linha pede o Raio-X do Posicionamento', () => {
     expect(montarMensagem(dados).split('\n')[0]).toBe('Oi! Quero meu Raio-X do Posicionamento.')
   })
-  it('lista os perfis de referência na mensagem', () => {
-    expect(montarMensagem(dados)).toContain('Perfis para analisar: @ref.um, @ref.dois, @ref.tres')
+  it('lista os perfis do mercado na mensagem, sem dizer que serão analisados (F2c)', () => {
+    const m = montarMensagem(dados)
+    expect(m).toContain('Perfis do meu mercado: @ref.um, @ref.dois, @ref.tres')
+    expect(m).not.toMatch(/analisar/i)
   })
   it('inclui o faturamento mensal entre a cidade e o incômodo', () => {
     const m = montarMensagem(dados)

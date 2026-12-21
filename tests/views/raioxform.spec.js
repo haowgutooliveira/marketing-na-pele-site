@@ -175,6 +175,15 @@ describe('RaioXForm: perfis de referência', () => {
     expect(w.text()).toMatch(/3 a 8/)
     expect(w.find('[data-teste="contador"]').text()).toContain('0 de 8')
   })
+  it('F2c: o rótulo e a dica pedem os @ sem dizer o que fazemos com eles', () => {
+    const w = montar()
+    expect(w.find('label[for="rx-referencias"]').text()).toBe('Perfis do seu mercado (de 3 a 8)')
+    expect(w.find('#dica-ref').text()).toBe(
+      'Tatuadores ou estúdios que você acompanha. Digite o @ e aperte Enter, espaço, vírgula ou ponto e vírgula.',
+    )
+    const campo = w.find('#rx-referencias').element.closest('.campo').textContent
+    expect(campo).not.toMatch(/refer[êe]ncia|analis|atendem bem|atrair/i)
+  })
   it('Enter vira uma <div> com o @ e limpa o campo', async () => {
     const w = montar()
     await addRef(w, 'ref.um')
