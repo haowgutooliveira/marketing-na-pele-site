@@ -57,17 +57,17 @@ formulário de 10 campos. A /auditoria-UX (2026-12-21) apontou:
 ## Tarefas (fatiadas em TDD)
 
 ### Sub-branch de componentes
-- [ ] [CF-K1] `ProgressoEtapas` — Testes: texto "Etapa 2 de 3", nome, `aria-valuenow/min/max`; `atual` fora do
+- [x] [CF-K1] `ProgressoEtapas` — Testes: texto "Etapa 2 de 3", nome, `aria-valuenow/min/max`; `atual` fora do
   intervalo é limitado (0 → 1, 9 → total).
-- [ ] [CF-K2] `CelularRaioX` — Testes: 9 fotos decorativas (alt vazio), N marcadores, todo o bloco `aria-hidden`
+- [x] [CF-K2] `CelularRaioX` — Testes: 9 fotos decorativas (alt vazio), N marcadores, todo o bloco `aria-hidden`
   exceto a legenda; sem fotos não quebra (grade vazia).
-- [ ] [CF-K3] `CardsDor` — Testes: um card por frase, foto decorativa, frase em `figcaption`; lista vazia não
+- [x] [CF-K3] `CardsDor` — Testes: um card por frase, foto decorativa, frase em `figcaption`; lista vazia não
   renderiza a grade.
-- [ ] [CF-K4] `CardsEntrega` — Testes: número, título (h3) e texto por item; `destaque` muda a classe.
-- [ ] [CF-K5] `ListaFiltro` — Testes: título e itens; `variante="nao"` aplica a classe de negação; padrão `sim`.
-- [ ] [CF-K6] `PassosNumerados` com `rotulo` opcional — Testes: rótulo aparece quando existe; HTML sem rótulo igual ao
+- [x] [CF-K4] `CardsEntrega` — Testes: número, título (h3) e texto por item; `destaque` muda a classe.
+- [x] [CF-K5] `ListaFiltro` — Testes: título e itens; `variante="nao"` aplica a classe de negação; padrão `sim`.
+- [x] [CF-K6] `PassosNumerados` com `rotulo` opcional — Testes: rótulo aparece quando existe; HTML sem rótulo igual ao
   atual (golden de /metodo e /diagnostico intacto).
-- [ ] [CF-K7] Stories + `ComoUsar.mdx` + `npm run build-storybook` verde.
+- [x] [CF-K7] Stories + `ComoUsar.mdx` + `npm run build-storybook` verde.
 
 ### Formulário em etapas (lib + RaioXForm)
 - [ ] [CF-01] `ETAPAS` e `etapaDoCampo(campo)` em `lib/raioxForm.js` — Testes: nome/insta/tipo/estilo → 1;
