@@ -3,7 +3,7 @@
 exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 {
   "canonical": "https://haowgutooliveira.github.io/",
-  "description": "Agenda cheia e previsível com os clientes certos. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
+  "description": "Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.",
   "jsonld": [
     "{"@context":"https://schema.org","@type":"Organization","name":"Marketing na Pele","url":"https://haowgutooliveira.github.io/","sameAs":["https://instagram.com/mktnapele"],"description":"Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem."}",
   ],
@@ -21,7 +21,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
     </picture>
     <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">Marketing de performance para tatuagem</span>
       <h1 id="v-0">Agenda previsível com o cliente que <span class="traco">paga o que o seu trabalho vale.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-      <p class="lead">A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público provou que engaja. Sem palpite, sem postar por postar.</p>
+      <p class="lead">A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
     </div>
   </section>
@@ -173,8 +173,8 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
         <h2 id="v-1">O método Agenda por Evidência, em 3 passos</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
         <div class="corpo">
           <ol>
-            <li><strong>Auditamos o seu mercado.</strong> Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.</li>
-            <li><strong>Descobrimos o que já engajou.</strong> O que esse público curtiu, comentou e salvou, comprovado com dados.</li>
+            <li><strong>Entendemos o seu cliente ideal.</strong> O que o leva a escolher um tatuador e o que o faz desistir.</li>
+            <li><strong>Definimos o posicionamento.</strong> Estilo, cliente-alvo e a linguagem do seu perfil.</li>
             <li><strong>Desenhamos a jornada.</strong> Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.</li>
           </ol>
         </div>
@@ -219,7 +219,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
         <details class="faq">
           <summary>Funciona para body piercer e estúdio?</summary>
           <div class="faq__corpo">
-            <p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p>
+            <p>Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.</p>
           </div>
         </details>
       </div>
@@ -267,7 +267,7 @@ exports[`Golden das telas > HTML e metadados de /404 não mudam > main 1`] = `
 exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > head 1`] = `
 {
   "canonical": "https://haowgutooliveira.github.io/diagnostico/",
-  "description": "Auditoria dos perfis que já atraem o seu cliente ideal e um plano de posicionamento e conteúdo feito a partir dos dados.",
+  "description": "Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.",
   "jsonld": [],
   "robots": "index, follow",
   "title": "Diagnóstico de Território | Marketing na Pele",
@@ -284,7 +284,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
     <div class="modulo-stage__in container-larga">
       <!--v-if-->
       <h1 id="v-0">Pare de adivinhar o que postar. Veja o que o seu cliente ideal <span class="traco">já provou que quer.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-      <p class="lead">O Diagnóstico de Território audita de 5 a 8 perfis do seu estilo que já atraem o cliente que você quer, e entrega um plano de posicionamento e conteúdo feito a partir desses dados.</p>
+      <p class="lead">O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
         <!--v-if-->
       </div>
@@ -292,20 +292,20 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
   </section>
   <section class="secao">
     <div class="container">
-      <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</span></p>
+      <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por entender o cliente que você quer atender.</span></p>
       <div class="comparar">
         <div><span class="mono-dim">Raio-X do Posicionamento · gratuito</span><strong>Mostra onde está o problema.</strong>
           <ul>
             <li><span>—</span>3 achados sobre o posicionamento</li>
-            <li><span>—</span>Comparação com as suas referências</li>
+            <li><span>—</span>Quem é o cliente que escolhe o seu trabalho</li>
             <li><span>—</span>Conversa de 20 min</li>
             <li><span>—</span>Resposta em até 5 dias úteis</li>
           </ul>
         </div>
         <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
           <ul>
-            <li><span>→</span>Auditoria de 5 a 8 perfis de referência do seu estilo</li>
-            <li><span>→</span>Mapa do que o seu público-alvo já engajou</li>
+            <li><span>→</span>Leitura aprofundada do cliente que escolhe o seu trabalho</li>
+            <li><span>→</span>O que leva esse cliente a escolher você, e o que o faz desistir</li>
             <li><span>→</span>Plano de posicionamento e de conteúdo, por escrito</li>
             <li><span>→</span>Conversa de devolutiva para explicar cada ponto</li>
           </ul>
@@ -320,8 +320,8 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
         <div class="corpo">
           <p>Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
           <ul>
-            <li>Auditoria de 5 a 8 perfis de referência do seu estilo.</li>
-            <li>Mapa do que o seu público-alvo já engajou.</li>
+            <li>Leitura aprofundada do cliente que escolhe o seu trabalho.</li>
+            <li>O que leva esse cliente a escolher você, e o que o faz desistir.</li>
             <li>Plano de posicionamento e de conteúdo, por escrito.</li>
             <li>Conversa de devolutiva para explicar cada ponto.</li>
           </ul>
@@ -384,7 +384,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
 exports[`Golden das telas > HTML e metadados de /metodo não mudam > head 1`] = `
 {
   "canonical": "https://haowgutooliveira.github.io/metodo/",
-  "description": "Antes de criar um post, auditamos quem já atrai o seu cliente ideal e produzimos só o que o mercado já provou que engaja.",
+  "description": "Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.",
   "jsonld": [],
   "robots": "index, follow",
   "title": "Agenda por Evidência: o método | Marketing na Pele",
@@ -403,7 +403,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <h1 id="v-0">Agenda por Evidência
         <!--v-if-->
       </h1>
-      <p class="lead">Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.</p>
+      <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
         <!--v-if-->
       </div>
@@ -415,7 +415,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <div class="corpo">
         <p>Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas <strong>não diz para quem ele é</strong>. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.</p>
         <p>O efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga "é comigo". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.</p>
-        <p>A Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer.</p>
+        <p>A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.</p>
       </div>
     </div>
   </section>
@@ -425,8 +425,7 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
         <h2 id="v-2">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
         <div class="corpo">
           <ol>
-            <li><strong>Auditamos o mercado.</strong> Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.</li>
-            <li><strong>Identificamos o que engajou.</strong> O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.</li>
+            <li><strong>Entendemos o seu cliente ideal.</strong> O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.</li>
             <li><strong>Definimos a comunicação.</strong> Estilo, cliente-alvo e linguagem do seu perfil.</li>
             <li><strong>Desenhamos e implantamos a jornada.</strong> Seis etapas, do primeiro olhar à recomendação.</li>
           </ol>
