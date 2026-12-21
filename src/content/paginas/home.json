@@ -1,7 +1,7 @@
 {
   "seo": {
     "titulo": "Marketing na Pele | Marketing para tatuadores, body piercers e estúdios de tatuagem",
-    "descricao": "Agenda cheia e previsível com os clientes certos. Auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que o mercado já provou que funciona.",
+    "descricao": "Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.",
     "caminho": "/",
     "jsonld": ["organizacao"]
   },
@@ -13,7 +13,7 @@
         "titulo": "Agenda previsível com o cliente que",
         "destaque": "paga o que o seu trabalho vale.",
         "nivel": 1,
-        "apoio": "A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público provou que engaja. Sem palpite, sem postar por postar.",
+        "apoio": "A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.",
         "imagem": {
           "src": "/fotos/28.jpg",
           "alt": "Tatuador trabalhando no estúdio"
@@ -94,7 +94,7 @@
       "component": "ModuloTextoImagem",
       "data": {
         "titulo": "O método Agenda por Evidência, em 3 passos",
-        "texto": "1. **Auditamos o seu mercado.** Olhamos os concorrentes diretos, indiretos e as referências que já atendem o cliente que você quer.\n2. **Descobrimos o que já engajou.** O que esse público curtiu, comentou e salvou, comprovado com dados.\n3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.",
+        "texto": "1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir.\n2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.\n3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.",
         "imagem": {
           "src": "/fotos/04.jpg",
           "alt": "Tatuador com luvas pretas trabalhando"
@@ -129,7 +129,7 @@
           },
           {
             "pergunta": "Funciona para body piercer e estúdio?",
-            "resposta": "Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área."
+            "resposta": "Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender."
           }
         ]
       }
