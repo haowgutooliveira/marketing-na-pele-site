@@ -36,21 +36,18 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     expect(main.querySelector('.lead').textContent).toContain(
       'O Raio-X do Posicionamento mostra o que está acontecendo',
     )
-    expect(main.querySelector('.lead').textContent).toContain(`Resposta em até ${negocio.prazoRaioX}.`)
+    expect(main.querySelector('.raiox-numeros').textContent).toContain(negocio.prazoRaioX)
     expect(textoLimpo(main.querySelector('a[href="#form-raiox"]'))).toBe('Quero meu Raio-X do Posicionamento')
   })
-  it('os 3 motivos para pedir o Raio-X, com a conversa de 20 minutos no 03 (Fase 2b: porquê antes do quê)', async () => {
+  it('o que a pessoa recebe: 3 achados e a conversa de 20 minutos (nova UI, spec raio-x-nova-ui)', async () => {
     const w = await abrir('/raio-x')
-    expect(w.find('.beneficios').element.closest('aside').querySelector('h2').textContent).toBe(
-      'Por que pedir o seu Raio-X',
-    )
-    const itens = w.findAll('.beneficios li strong').map((s) => s.text())
+    const itens = w.findAll('.cards-entrega h3').map((s) => s.text())
     expect(itens).toEqual([
-      'Entender por que o cliente certo não te chama',
-      'Parar de adivinhar o que postar',
-      'Sair sabendo o que fazer primeiro',
+      'O que o seu perfil comunica hoje, e para quem',
+      'Quem é o cliente que escolhe o seu trabalho',
+      'O que mudar primeiro',
+      'Minutos de conversa com a gente',
     ])
-    expect(w.findAll('.beneficios li')[2].text()).toContain('conversa de 20 minutos')
   })
   it('FAQ com o "Por que é gratuito?" e o formulário presente', async () => {
     const w = await abrir('/raio-x')
@@ -79,12 +76,11 @@ describe('CF-02: prazo do Raio-X', () => {
 
 describe('CF-06 / CI-03: CTAs do artigo (pilar agenda)', () => {
   const ARTIGO = '/blog/agenda-cheia-tatuador'
-  it('a linha do topo vem logo depois do "Em 30 segundos" e rastreia topo-artigo', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): a linha do topo foi para a coluna lateral, ao lado do texto
+  it('a linha do topo fica na coluna lateral, antes do banner do meio, e rastreia topo-artigo', async () => {
     const w = await abrir(ARTIGO)
-    const resumo = document.querySelector('[data-teste="resumo"]')
-    const topo = document.querySelector('[data-teste="cta-topo"]')
+    const topo = document.querySelector('.artigo-lateral [data-teste="cta-topo"]')
     expect(topo).not.toBeNull()
-    expect(antes(resumo, topo)).toBe(true)
     expect(antes(topo, document.querySelector('[data-teste="cta-meio"]'))).toBe(true)
     expect(textoLimpo(topo)).toContain('Prefere que a gente olhe o seu perfil?')
     const link = w.find('[data-teste="cta-topo"] a')
@@ -103,26 +99,26 @@ describe('CF-06 / CI-03: CTAs do artigo (pilar agenda)', () => {
     expect(meio.find('.banner-cta__titulo').text()).toBe('A agenda oscila. O seu perfil pode estar explicando por quê.')
     expect(meio.find('a').text()).toBe('Ver o que o meu perfil comunica')
   })
-  it('o banner do fim tem o título novo e o botão do pilar', async () => {
+  it('o fim ("Depois da leitura") tem o título novo e o botão do pilar', async () => {
     const w = await abrir(ARTIGO)
     const fim = w.find('[data-teste="cta-fim"]')
-    expect(fim.find('.banner-cta__titulo').text()).toBe('Você leu o diagnóstico geral. Quer o do seu perfil?')
-    expect(fim.find('a').text()).toBe('Ver o que o meu perfil comunica')
+    expect(textoLimpo(fim.find('h2').element)).toBe('Você entendeu o problema. O próximo passo é ver no seu perfil.')
+    expect(fim.find('a.btn--primario').text()).toBe('Ver o que o meu perfil comunica')
   })
 })
 
 describe('CF-07 / CI-04: banner na listagem do blog', () => {
-  it('/blog: o banner fica entre o 3º e o 4º card, com posicao blog-lista e a nota do prazo', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): a faixa vem depois da lista, com título novo
+  it('/blog: o banner fica depois do último card, com posicao blog-lista e a nota do prazo', async () => {
     const w = await abrir('/blog')
     const banners = document.querySelectorAll('[data-teste="cta-lista"]')
     expect(banners).toHaveLength(1)
     const cards = [...document.querySelectorAll('main .grid-cards .card-artigo')]
     expect(cards.length).toBeGreaterThan(3)
-    expect(antes(cards[2], banners[0])).toBe(true)
-    expect(antes(banners[0], cards[3])).toBe(true)
+    expect(antes(cards.at(-1), banners[0])).toBe(true)
     const banner = w.find('[data-teste="cta-lista"]')
     expect(banner.find('.banner-cta__titulo').text()).toBe(
-      'Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil.',
+      'O artigo explica o problema. O Raio-X mostra onde ele está no seu perfil.',
     )
     expect(banner.find('.banner-cta__nota').text()).toBe(
       `Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`,
@@ -157,20 +153,15 @@ describe('CF-08: home', () => {
     )
     expect(stage.find('.btn--primario').text()).toBe('Pedir meu Raio-X do Posicionamento')
   })
-  it('a seção de artigos vem logo depois do hero, com 6 cards', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-06): os artigos desceram para depois do caminho, com 3 cards.
+  it('a seção de artigos vem depois do caminho, com 3 cards', async () => {
     await abrir('/')
-    const secoes = [...document.querySelector('main').querySelectorAll(':scope section, :scope > * > section')]
-    const stage = document.querySelector('main .modulo-stage')
-    const artigos = [...document.querySelectorAll('main section')].find((s) =>
-      s.textContent.includes('Marketing de performance para tatuagem, sem rodeio'),
-    )
-    expect(secoes.length).toBeGreaterThan(1)
+    const secoes = [...document.querySelectorAll('main section')]
+    const caminho = document.querySelector('main .secao-caminho')
+    const artigos = secoes.find((s) => s.textContent.includes('Para ler antes de decidir'))
     expect(artigos).toBeDefined()
-    const depoisDoStage = [...document.querySelectorAll('main section')].filter(
-      (s) => s !== stage && !stage.contains(s) && antes(stage, s),
-    )[0]
-    expect(depoisDoStage).toBe(artigos)
-    expect(artigos.querySelectorAll('.card-artigo')).toHaveLength(6)
+    expect(antes(caminho, artigos)).toBe(true)
+    expect(artigos.querySelectorAll('.card-artigo')).toHaveLength(3)
   })
   it('FAQ: "Vocês vão me vender alguma coisa?" cita a conversa de 20 minutos', async () => {
     const w = await abrir('/')
@@ -180,13 +171,13 @@ describe('CF-08: home', () => {
 })
 
 describe('CF-09: Diagnóstico de Território', () => {
-  it('H1, coluna gratuita e CTA', async () => {
+  it('H1, passo gratuito do Raio-X e CTA', async () => {
     const w = await abrir('/diagnostico')
     expect(textoLimpo(w.find('main h1').element)).toBe(
       'Pare de adivinhar o que postar. Veja o que o seu cliente ideal já provou que quer.',
     )
-    expect(w.text()).toContain('Raio-X do Posicionamento · gratuito')
-    expect(w.text()).toContain('Conversa de 20 min')
+    expect(w.text()).toContain('Gratuito · 5 dias úteis')
+    expect(w.text()).toContain('20 minutos')
     const ctas = w.findAll('main a').filter((a) => a.text() === 'Começar pelo Raio-X do Posicionamento')
     expect(ctas.length).toBeGreaterThanOrEqual(1)
     expect(w.text()).toContain('O valor é informado na conversa do Raio-X')
@@ -226,21 +217,23 @@ describe('CI-01: a chamada do concorrente não aparece no site', () => {
 // ---------------------------------------------------------------------------
 const CAUSA = 'não diz para quem ele é'
 
-describe('F2-CF-02: home com a seção da causa depois do mural', () => {
-  it('título, texto e posição entre o mural e o método', async () => {
+describe('F2-CF-02: home com a seção da causa depois das dores', () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-03): as dores viraram cards e o "método" deu lugar ao caminho.
+  it('título, texto e posição entre as dores e o caminho', async () => {
     await abrir('/')
     const secoes = [...document.querySelectorAll('main section')]
-    const mural = document.querySelector('main .mural').closest('section')
+    const dores = document.querySelector('main .secao-dores')
     const causa = secoes.find((s) => s.textContent.includes('É para quem o seu perfil fala.'))
-    const metodo = secoes.find((s) => s.textContent.includes('O método Agenda por Evidência'))
+    const caminho = document.querySelector('main .secao-caminho')
     expect(causa).toBeDefined()
     expect(causa.classList.contains('secao--escura')).toBe(true)
     expect(textoLimpo(causa.querySelector('h2'))).toBe('Não é o seu trabalho. É para quem o seu perfil fala.')
     expect(causa.textContent).toContain(CAUSA)
     expect(causa.textContent).toContain('O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.')
-    const depoisDoMural = secoes.filter((s) => antes(mural, s) && !mural.contains(s))[0]
-    expect(depoisDoMural).toBe(causa)
-    expect(antes(causa, metodo)).toBe(true)
+    expect(causa.textContent).not.toMatch(/\bbio\b|\bfeed\b/i)
+    const depoisDasDores = secoes.filter((s) => antes(dores, s) && !dores.contains(s))[0]
+    expect(depoisDasDores).toBe(causa)
+    expect(antes(causa, caminho)).toBe(true)
   })
   it('o botão leva ao Raio-X e rastreia posicao=causa', async () => {
     const w = await abrir('/')
@@ -263,9 +256,9 @@ describe('F2-CF-03: /raio-x cita a causa', () => {
   it('o apoio abre pelo porquê e não lista o que analisamos', async () => {
     const w = await abrir('/raio-x')
     const t = w.find('main .lead').text()
-    expect(t).toContain('O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem.')
-    expect(t).toContain('ele passa reto, ou chega pedindo desconto.')
-    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê.')
+    expect(t).toContain('Ele decide em segundos, antes de mandar a primeira mensagem.')
+    expect(t).toContain('ele passa reto ou chega pedindo desconto.')
+    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu perfil, e por quê.')
     expect(t).not.toMatch(/bio|feed|destaques/i)
   })
   it('FAQ "Por que postar mais não resolve?" logo depois de "Por que é gratuito?"', async () => {
@@ -286,16 +279,16 @@ describe('F2-CF-04: /metodo abre pela causa', () => {
       'A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.',
     )
   })
+  // Nova UI da /metodo (docs/specs/metodo-nova-ui.md, CF-03): a causa vem antes das fases ("Como funciona").
   it('o bloco "Por que postar mais não resolve" vem antes de "Como funciona"', async () => {
     await abrir('/metodo')
-    const h2 = [...document.querySelectorAll('main h2')]
-    const causa = h2.find((h) => h.textContent.trim() === 'Por que postar mais não resolve')
-    const como = h2.find((h) => h.textContent.trim() === 'Como funciona')
-    expect(causa).toBeDefined()
-    expect(antes(causa, como)).toBe(true)
-    const bloco = causa.closest('section')
-    expect(bloco.textContent).toContain(CAUSA)
-    expect(bloco.textContent).toContain('Agenda por Evidência')
+    const causa = document.querySelector('main .secao-causa')
+    const fases = document.querySelector('main .secao-fases')
+    expect(causa.querySelector('h2').textContent.trim()).toBe('Por que postar mais não resolve')
+    expect(fases.querySelector('.rotulo').textContent.trim()).toBe('Como funciona')
+    expect(antes(causa, fases)).toBe(true)
+    expect(causa.textContent).toContain(CAUSA)
+    expect(causa.textContent).toContain('Agenda por Evidência')
   })
 })
 
@@ -360,19 +353,20 @@ describe('F2b-CF-01: /raio-x sem o "como"', () => {
     const w = await abrir('/raio-x')
     const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
     expect(det.text()).toContain(FAQ_PIERCER)
-    expect(w.find('.hero-escuro').text()).toContain('Cliente certo')
+    expect(w.find('.hero-escuro').text()).toContain('O seu perfil, do jeito que o cliente vê')
     expect(w.find('.hero-escuro').text()).not.toContain('Referência')
   })
   it('os motivos explicam o resultado, em linguagem do cliente', async () => {
     const w = await abrir('/raio-x')
-    const t = w.find('.beneficios').text()
-    expect(t).toContain('Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.')
-    expect(t).toContain('quem é o cliente que escolhe o seu trabalho')
+    const t = w.find('.cards-entrega').text()
+    expect(t).toContain('O que o seu perfil comunica hoje, e para quem')
+    expect(t).toContain('Quem é o cliente que escolhe o seu trabalho')
   })
 })
 
 describe('F2b-CF-02: home sem o "como"', () => {
-  it('apoio do hero, H1 intacto e 3 passos novos', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-05): os 3 passos do método viraram o caminho em 3 passos.
+  it('apoio do hero, H1 intacto e o caminho em 3 passos', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage .lead').text()).toBe(
       'A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.',
@@ -380,12 +374,8 @@ describe('F2b-CF-02: home sem o "como"', () => {
     expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
       'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
     )
-    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
-    expect(passos).toEqual([
-      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir.',
-      'Definimos o posicionamento. Estilo, cliente-alvo e a linguagem do seu perfil.',
-      'Desenhamos a jornada. Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.',
-    ])
+    const passos = w.findAll('.cards-caminho__passo h3').map((h) => h.text())
+    expect(passos).toEqual(['Raio-X do Posicionamento', 'Diagnóstico de Território', 'Agenda por Evidência'])
   })
   it('FAQ do body piercer', async () => {
     const w = await abrir('/')
@@ -395,34 +385,31 @@ describe('F2b-CF-02: home sem o "como"', () => {
 })
 
 describe('F2b-CF-03: /metodo sem o "como"', () => {
-  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 passos novos', async () => {
+  // Nova UI da /metodo (docs/specs/metodo-nova-ui.md, CF-03 e CF-04): "Como funciona" virou as 3 fases.
+  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 fases', async () => {
     const w = await abrir('/metodo')
     const bloco = w.findAll('section').find((s) => s.text().includes('Por que postar mais não resolve'))
     expect(bloco.text()).toContain(
       'antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.',
     )
-    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
-    expect(passos).toEqual([
-      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.',
-      'Definimos a comunicação. Estilo, cliente-alvo e linguagem do seu perfil.',
-      'Desenhamos e implantamos a jornada. Seis etapas, do primeiro olhar à recomendação.',
+    expect(w.findAll('.secao-fases .cards-entrega__item h3').map((h) => h.text())).toEqual([
+      'Entender',
+      'Posicionar',
+      'Implantar',
     ])
   })
 })
 
 describe('F2b-CF-04: /diagnostico sem o "como"', () => {
-  it('apoio, frase e itens das duas colunas', async () => {
+  it('apoio, título do caminho e itens do documento', async () => {
     const w = await abrir('/diagnostico')
     expect(w.find('main .modulo-stage .lead').text()).toBe(
-      'O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
+      'Um plano de posicionamento e de conteúdo, por escrito, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
     )
-    expect(w.find('.frase-grande').text()).toContain('O nosso começa por entender o cliente que você quer atender.')
-    const itens = w.findAll('.comparar li').map((l) => l.text().replace(/^[—→·]/, ''))
-    expect(itens).toContain('Quem é o cliente que escolhe o seu trabalho')
-    expect(itens).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho')
-    expect(itens).toContain('O que leva esse cliente a escolher você, e o que o faz desistir')
-    const lista = w.findAll('.modulo-texto-imagem li').map((l) => l.text())
-    expect(lista).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho.')
+    expect(w.find('.secao-linha-passos h2').text()).toContain('O Diagnóstico mostra o caminho.')
+    const itens = w.findAll('.documento-plano li').map((l) => l.text())
+    expect(itens).toContain('01Quem é o seu cliente ideal')
+    expect(itens).toContain('02O que faz ele escolher você, ou desistir')
   })
 })
 
@@ -512,17 +499,12 @@ describe('F3-CF-01: nenhuma página fala em "à mão"', () => {
 })
 
 describe('F3-CF-02: para quem é o Raio-X', () => {
-  it('linha no aside, depois dos motivos', async () => {
+  it('seção "é / não é para você" antes do formulário (nova UI)', async () => {
     const w = await abrir('/raio-x')
-    const aside = w.find('aside').element
-    const p = [...aside.querySelectorAll('p')].find((x) =>
-      x.textContent.includes('Para quem já tem trabalho de qualidade e demanda'),
-    )
-    expect(p).toBeDefined()
-    expect(textoLimpo(p)).toBe(
-      'Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.',
-    )
-    expect(antes(aside.querySelector('.beneficios'), p)).toBe(true)
+    const secao = w.find('[data-secao="para-quem"]')
+    expect(secao.find('.lista-filtro--sim').text()).toContain('já tem trabalho de qualidade')
+    expect(secao.find('.lista-filtro--sim').text()).toContain('Já tem demanda')
+    expect(antes(secao.element, w.find('#form-raiox').element)).toBe(true)
   })
   it('FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?"', async () => {
     const w = await abrir('/raio-x')

@@ -23,9 +23,9 @@ describe('Home', () => {
     todosCtaVaoAoRaioX(w)
     semLinkMorto(w)
   })
-  it('mostra 6 artigos em destaque (Raio-X do Posicionamento, CF-08)', async () => {
+  it('mostra 3 artigos em destaque (nova UI da Home, CF-06)', async () => {
     const w = await abrir('/')
-    expect(w.findAll('main .card-artigo')).toHaveLength(6)
+    expect(w.findAll('main .card-artigo')).toHaveLength(3)
   })
   it('não renderiza blocos sem conteúdo (CI-11): sem depoimentos nem cases', async () => {
     const w = await abrir('/')
@@ -37,7 +37,7 @@ describe('Navegação consistente (WCAG 3.2.3)', () => {
   it('o menu principal tem a mesma ordem em todas as páginas', async () => {
     const ordem = async (p) => (await abrir(p)).findAll('nav[aria-label="Principal"] a').map((a) => a.text())
     const a = await ordem('/')
-    expect(a).toEqual(['Blog', 'Método', 'Diagnóstico'])
+    expect(a).toEqual(['Método', 'Diagnóstico', 'Blog'])
     expect(await ordem('/blog')).toEqual(a)
     expect(await ordem('/metodo')).toEqual(a)
   })
@@ -112,12 +112,14 @@ describe('Páginas institucionais', () => {
 })
 
 describe('Blog (CF-12)', () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): os chips viraram cartões de dor, com "Ver todos" primeiro
   it('lista os 7 artigos e os pilares que têm artigo', async () => {
     const w = await abrir('/blog')
     expect(w.findAll('main .card-artigo')).toHaveLength(7)
     const chips = w.findAll('[data-teste="pilares"] a').map((a) => a.attributes('href'))
-    expect(chips).toHaveLength(pilaresComArtigos(artigos).length)
-    expect(chips.every((h) => h.startsWith('/blog/pilar/'))).toBe(true)
+    expect(chips).toHaveLength(pilaresComArtigos(artigos).length + 1)
+    expect(chips[0]).toBe('/blog')
+    expect(chips.slice(1).every((h) => h.startsWith('/blog/pilar/'))).toBe(true)
   })
   it('página de pilar lista só os artigos do pilar', async () => {
     const w = await abrir('/blog/pilar/agenda')

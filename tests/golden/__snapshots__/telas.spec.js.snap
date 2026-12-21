@@ -14,7 +14,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 
 exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="modulo-stage" aria-labelledby="v-0">
+  <section class="modulo-stage modulo-stage--com-lateral" aria-labelledby="v-0">
     <picture>
       <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
@@ -23,12 +23,143 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       <h1 id="v-0">Agenda previsível com o cliente que <span class="traco">paga o que o seu trabalho vale.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
       <p class="lead">A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
+      <ul class="modulo-stage__selos">
+        <li>Só tatuadores, body piercers e estúdios</li>
+        <li>Sem virar influenciador</li>
+        <li>Começa grátis</li>
+      </ul>
+      <div class="modulo-stage__lateral">
+        <div class="agenda-comp agenda-comp--estado-1">
+          <div class="agenda-comp__topo">
+            <p class="agenda-comp__titulo">Sua agenda do mês</p>
+            <div class="agenda-comp__botoes" role="group" aria-label="Comparar: Sua agenda do mês"><button type="button" class="agenda-comp__botao" aria-pressed="true">Hoje</button><button type="button" class="agenda-comp__botao" aria-pressed="false">Com o perfil certo</button></div>
+          </div>
+          <div class="agenda-comp__grade" aria-hidden="true">
+            <div class="agenda-comp__linha agenda-comp__linha--dias"><span></span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+            <div class="agenda-comp__linha"><span>Sem 1</span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span></div>
+            <div class="agenda-comp__linha"><span>Sem 2</span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span></div>
+            <div class="agenda-comp__linha"><span>Sem 3</span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span></div>
+            <div class="agenda-comp__linha"><span>Sem 4</span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span></div>
+          </div>
+          <div class="agenda-comp__legenda" role="status"><strong>Semana cheia, semana vazia.</strong><span>Depende de indicação e de quem aparecer. Não dá para planejar o mês.</span></div>
+          <p class="agenda-comp__nota">Ilustração · não é um resultado prometido</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao-dores">
+    <div class="container">
+      <div class="cab-home">
+        <h2>Você já pensou <span class="cab-home__destaque">isso?</span></h2>
+        <p class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
+      </div>
+      <div class="cards-dor">
+        <figure class="cards-dor__card">
+          <picture>
+            <source type="image/avif" srcset="/_img/fotos/dor/taylen-hippoly-480.avif 480w, /_img/fotos/dor/taylen-hippoly-929.avif 929w" sizes="(min-width: 1000px) 300px, 50vw">
+            <source type="image/webp" srcset="/_img/fotos/dor/taylen-hippoly-480.webp 480w, /_img/fotos/dor/taylen-hippoly-929.webp 929w" sizes="(min-width: 1000px) 300px, 50vw"><img style="object-position: 50% 20%;" src="/fotos/dor/taylen-hippoly.jpg" alt="" width="700" height="933" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>“Dependo só de indicação.”</figcaption>
+        </figure>
+        <figure class="cards-dor__card">
+          <picture>
+            <source type="image/avif" srcset="/_img/fotos/dor/pavel-danilyuk-480.avif 480w, /_img/fotos/dor/pavel-danilyuk-960.avif 960w, /_img/fotos/dor/pavel-danilyuk-1400.avif 1400w" sizes="(min-width: 1000px) 300px, 50vw">
+            <source type="image/webp" srcset="/_img/fotos/dor/pavel-danilyuk-480.webp 480w, /_img/fotos/dor/pavel-danilyuk-960.webp 960w, /_img/fotos/dor/pavel-danilyuk-1400.webp 1400w" sizes="(min-width: 1000px) 300px, 50vw"><img style="object-position: 60% 50%;" src="/fotos/dor/pavel-danilyuk.jpg" alt="" width="700" height="933" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>“Minha agenda tá vazia essa semana.”</figcaption>
+        </figure>
+        <figure class="cards-dor__card">
+          <picture>
+            <source type="image/avif" srcset="/_img/fotos/dor/miguel-rodrigu-480.avif 480w, /_img/fotos/dor/miguel-rodrigu-933.avif 933w" sizes="(min-width: 1000px) 300px, 50vw">
+            <source type="image/webp" srcset="/_img/fotos/dor/miguel-rodrigu-480.webp 480w, /_img/fotos/dor/miguel-rodrigu-933.webp 933w" sizes="(min-width: 1000px) 300px, 50vw"><img style="object-position: 50% 35%;" src="/fotos/dor/miguel-rodrigu.jpg" alt="" width="700" height="933" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>“Cliente me pediu desconto de novo.”</figcaption>
+        </figure>
+        <figure class="cards-dor__card">
+          <picture>
+            <source type="image/avif" srcset="/_img/fotos/dor/cottonbro-5319-480.avif 480w, /_img/fotos/dor/cottonbro-5319-933.avif 933w" sizes="(min-width: 1000px) 300px, 50vw">
+            <source type="image/webp" srcset="/_img/fotos/dor/cottonbro-5319-480.webp 480w, /_img/fotos/dor/cottonbro-5319-933.webp 933w" sizes="(min-width: 1000px) 300px, 50vw"><img style="object-position: 50% 25%;" src="/fotos/dor/cottonbro-5319.jpg" alt="" width="700" height="933" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>“Posto todo dia e a agenda não enche.”</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--escura secao-causa">
+    <div class="container secao-causa__grade">
+      <div><span class="rotulo rotulo--amarelo rotulo--escuro">O porquê</span>
+        <h2>Não é o seu trabalho. É para quem o seu perfil fala.</h2>
+        <p class="lead">O seu Instagram mostra bom trabalho, mas não diz para quem ele é. Aí ele atrai qualquer um, inclusive quem pede desconto, e quem paga o que o trabalho vale não encontra nada que diga “é comigo”. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.</p>
+        <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver para quem o meu perfil fala</a></div>
+      </div>
+      <ul class="secao-causa__itens">
+        <li class="secao-causa__item"><strong aria-hidden="true">01</strong><span>O cliente decide em segundos se manda mensagem.</span></li>
+        <li class="secao-causa__item"><strong aria-hidden="true">02</strong><span>Ele escolhe antes do primeiro “oi”. O orçamento só confirma.</span></li>
+        <li class="secao-causa__item"><strong aria-hidden="true">03</strong><span>Mais posts no mesmo perfil trazem mais contatos do mesmo tipo.</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="secao secao-diferenciais">
+    <div class="container">
+      <div class="cab-home">
+        <div><span class="rotulo">Por que a gente</span>
+          <h2>Não é agência genérica. É marketing feito para tatuagem.</h2>
+        </div>
+        <p class="lead">Se você já tentou gestor de tráfego, curso de posicionamento ou postar todo dia, sabe que o problema não era esforço.</p>
+      </div>
+      <div class="cards-entrega">
+        <article class="cards-entrega__item"><span class="cards-entrega__n" aria-hidden="true">01</span>
+          <h3>Só tatuagem</h3>
+          <p>Tatuadores, body piercers e estúdios. A gente conhece o cliente que escolhe um tatuador, e o que o faz desistir.</p>
+        </article>
+        <article class="cards-entrega__item"><span class="cards-entrega__n" aria-hidden="true">02</span>
+          <h3>Dados do seu mercado, não palpite</h3>
+          <p>Antes de qualquer post, a gente lê os dados do seu mercado para entender quem é o seu cliente ideal. O conteúdo vem depois.</p>
+        </article>
+        <article class="cards-entrega__item cards-entrega__item--destaque"><span class="cards-entrega__n" aria-hidden="true">03</span>
+          <h3>Do primeiro olhar ao cliente que volta</h3>
+          <p>Não para no post. Vai até a agenda marcada, a próxima sessão e a indicação.</p>
+        </article>
+      </div>
+      <div class="lista-filtro lista-filtro--nao">
+        <p class="lista-filtro__titulo">O que a gente não faz</p>
+        <ul>
+          <li>Pacote de posts genérico</li>
+          <li>Pedir para você virar influenciador ou expor a sua vida</li>
+          <li>Prometer resultado antes de conhecer o seu caso</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--azul secao-caminho">
+    <div class="container"><span class="rotulo rotulo--amarelo">Como funciona trabalhar com a gente</span>
+      <h2>Três passos. Você decide em cada um.</h2>
+      <ol class="cards-caminho">
+        <li class="cards-caminho__passo cards-caminho__passo--destaque"><span class="cards-caminho__selo">Você começa aqui</span><span class="cards-caminho__meta">01 · Gratuito · 5 dias úteis</span>
+          <h3>Raio-X do Posicionamento</h3>
+          <p>3 achados sobre o que o seu perfil comunica hoje, e para quem, mais 20 minutos de conversa.</p>
+          <div class="cards-caminho__acao"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a></div>
+        </li>
+        <li class="cards-caminho__passo">
+          <!--v-if--><span class="cards-caminho__meta">02 · Pago · 10 dias úteis</span>
+          <h3>Diagnóstico de Território</h3>
+          <p>Plano de posicionamento e de conteúdo por escrito, feito a partir de quem é o seu cliente ideal. Se fizer sentido depois do Raio-X.</p>
+          <div class="cards-caminho__acao"><a href="/diagnostico" class="cards-caminho__link">Ver o Diagnóstico →</a></div>
+        </li>
+        <li class="cards-caminho__passo">
+          <!--v-if--><span class="cards-caminho__meta">03 · Projeto sob proposta</span>
+          <h3>Agenda por Evidência</h3>
+          <p>A gente implanta a jornada do seu cliente: atrair, ativar, converter, receita, recorrência e recomendação.</p>
+          <div class="cards-caminho__acao"><a href="/metodo" class="cards-caminho__link">Entender o método →</a></div>
+        </li>
+      </ol>
+      <p class="secao-caminho__nota">Não há obrigação de seguir de um passo para o outro. Se não fizer sentido, você fica com os 3 achados.</p>
     </div>
   </section>
   <section class="secao">
     <div class="container">
       <div class="cab-secao">
-        <h2 style="margin: 0px;">Marketing de performance para tatuagem, sem rodeio</h2><a href="/blog" class="">Ver todos os artigos →</a>
+        <h2 style="margin: 0px;">Para ler antes de decidir</h2><a href="/blog" class="">Ver todos os artigos →</a>
       </div>
       <div class="grid-cards">
         <article class="card-artigo">
@@ -67,124 +198,6 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
           <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos, e o que fazer com cada um.</p>
           <p class="meta">14 min de leitura</p>
         </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/32-480.avif 480w, /_img/fotos/32-960.avif 960w, /_img/fotos/32-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/32-480.webp 480w, /_img/fotos/32-960.webp 960w, /_img/fotos/32-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/32.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Cliente certo e preço</p>
-          <h3><a href="/blog/cliente-certo-tatuagem" class="">Como atrair os clientes certos para o seu estúdio de tatuagem</a></h3>
-          <p>Como atrair os clientes certos na tatuagem não é sobre ter mais seguidores, mas sobre criar filtros passivos que qualificam antes do primeiro contato. Entenda o mecanismo.</p>
-          <p class="meta">13 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/22-480.avif 480w, /_img/fotos/22-960.avif 960w, /_img/fotos/22-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/22-480.webp 480w, /_img/fotos/22-960.webp 960w, /_img/fotos/22-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/22.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Autoridade e posicionamento</p>
-          <h3><a href="/blog/tatuador-nichado" class="">Tatuador nichado: por que ter estilo definido fecha mais do que ser generalista</a></h3>
-          <p>Tatuador nichado fecha mais não porque tem mais seguidores, mas porque atrai um tipo diferente de cliente. Entenda o mecanismo e como escolher seu nicho sem fazer a aposta errada.</p>
-          <p class="meta">14 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/40-480.avif 480w, /_img/fotos/40-960.avif 960w, /_img/fotos/40-1440.avif 1440w, /_img/fotos/40-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/40-480.webp 480w, /_img/fotos/40-960.webp 960w, /_img/fotos/40-1440.webp 1440w, /_img/fotos/40-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/40.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
-          <h3><a href="/blog/agenda-vazia-tatuador" class="">Agenda vazia em julho: por que o tatuador cheio em janeiro perde clientes no inverno (e como sair desse ciclo)</a></h3>
-          <p>Agenda vazia em julho não é azar, é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com Agenda cheia e previsível do que oscila todo ano.</p>
-          <p class="meta">16 min de leitura</p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="secao secao-mural">
-    <div class="container">
-      <h2>Você já pensou <span style="color: var(--azul);">isso?</span></h2>
-      <p class="lead">Se alguma frase é sua, o problema provavelmente não é o seu trabalho.</p>
-      <div class="mural">
-        <div class="mural__pilha" aria-hidden="true">
-          <figure class="mural__polaroide mural__polaroide--topo" style="--r: -7deg; --x: -9%; --y: 4%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/taylen-hippoly-480.avif 480w, /_img/fotos/dor/taylen-hippoly-929.avif 929w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/taylen-hippoly-480.webp 480w, /_img/fotos/dor/taylen-hippoly-929.webp 929w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 20%;" src="/fotos/dor/taylen-hippoly.jpg" alt="" width="600" height="750" loading="eager" decoding="async">
-            </picture>
-          </figure>
-          <figure class="mural__polaroide" style="--r: 5deg; --x: 8%; --y: -5%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/pavel-danilyuk-480.avif 480w, /_img/fotos/dor/pavel-danilyuk-960.avif 960w, /_img/fotos/dor/pavel-danilyuk-1400.avif 1400w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/pavel-danilyuk-480.webp 480w, /_img/fotos/dor/pavel-danilyuk-960.webp 960w, /_img/fotos/dor/pavel-danilyuk-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 60% 50%;" src="/fotos/dor/pavel-danilyuk.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-          <figure class="mural__polaroide" style="--r: -3deg; --x: -4%; --y: 7%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/chuck-2738466-480.avif 480w, /_img/fotos/dor/chuck-2738466-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/chuck-2738466-480.webp 480w, /_img/fotos/dor/chuck-2738466-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 30%;" src="/fotos/dor/chuck-2738466.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-          <figure class="mural__polaroide" style="--r: 8deg; --x: 10%; --y: 3%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/miguel-rodrigu-480.avif 480w, /_img/fotos/dor/miguel-rodrigu-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/miguel-rodrigu-480.webp 480w, /_img/fotos/dor/miguel-rodrigu-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 35%;" src="/fotos/dor/miguel-rodrigu.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-          <figure class="mural__polaroide" style="--r: -9deg; --x: -8%; --y: -4%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/cottonbro-5319-480.avif 480w, /_img/fotos/dor/cottonbro-5319-933.avif 933w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/cottonbro-5319-480.webp 480w, /_img/fotos/dor/cottonbro-5319-933.webp 933w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 25%;" src="/fotos/dor/cottonbro-5319.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-          <figure class="mural__polaroide" style="--r: 3deg; --x: 3%; --y: 6%;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/dor/ralph-rabago-3-480.avif 480w, /_img/fotos/dor/ralph-rabago-3-788.avif 788w" sizes="(min-width: 900px) 30vw, 70vw">
-              <source type="image/webp" srcset="/_img/fotos/dor/ralph-rabago-3-480.webp 480w, /_img/fotos/dor/ralph-rabago-3-788.webp 788w" sizes="(min-width: 900px) 30vw, 70vw"><img style="object-position: 50% 40%;" src="/fotos/dor/ralph-rabago-3.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-        </div>
-        <ul class="mural__frases">
-          <li class="mural__frase mural__frase--esq mural__frase--1" aria-current="true"><button type="button">"Dependo só de indicação."</button></li>
-          <li class="mural__frase mural__frase--esq mural__frase--2"><button type="button">"Minha agenda tá vazia essa semana."</button></li>
-          <li class="mural__frase mural__frase--esq mural__frase--3"><button type="button">"O Instagram não tá mostrando meu trabalho."</button></li>
-          <li class="mural__frase mural__frase--dir mural__frase--4"><button type="button">"Cliente me pediu desconto de novo."</button></li>
-          <li class="mural__frase mural__frase--dir mural__frase--5"><button type="button">"Posto todo dia e a agenda não enche."</button></li>
-          <li class="mural__frase mural__frase--dir mural__frase--6"><button type="button">"Quero cobrar mais, mas tenho medo de perder cliente."</button></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="secao secao--escura">
-    <div class="container">
-      <h2>Não é o seu trabalho. É para quem o seu perfil fala.</h2>
-      <p class="lead" style="max-width: 58ch;">O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver para quem o meu perfil fala</a></div>
-    </div>
-  </section>
-  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
-    <div class="modulo-texto-imagem__in container-larga">
-      <div class="modulo-texto-imagem__texto">
-        <h2 id="v-1">O método Agenda por Evidência, em 3 passos</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
-        <div class="corpo">
-          <ol>
-            <li><strong>Entendemos o seu cliente ideal.</strong> O que o leva a escolher um tatuador e o que o faz desistir.</li>
-            <li><strong>Definimos o posicionamento.</strong> Estilo, cliente-alvo e a linguagem do seu perfil.</li>
-            <li><strong>Desenhamos a jornada.</strong> Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.</li>
-          </ol>
-        </div>
-        <p class="modulo-texto-imagem__link"><a href="/metodo" class="btn btn--secundario">Entender o método</a></p>
-      </div>
-      <div class="modulo-texto-imagem__foto">
-        <picture>
-          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
-        </picture>
       </div>
     </div>
   </section>
@@ -276,71 +289,125 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > head 1
 
 exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="modulo-stage" aria-labelledby="v-0">
+  <section class="modulo-stage modulo-stage--com-lateral" aria-labelledby="v-0">
     <picture>
       <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
-    <div class="modulo-stage__in container-larga">
-      <!--v-if-->
+    <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">Diagnóstico de Território</span>
       <h1 id="v-0">Pare de adivinhar o que postar. Veja o que o seu cliente ideal <span class="traco">já provou que quer.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-      <p class="lead">O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
-        <!--v-if-->
+      <p class="lead">Um plano de posicionamento e de conteúdo, por escrito, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a><a aria-current="page" href="/diagnostico#duvidas" class="router-link-active router-link-exact-active btn btn--secundario">Ver para que serve o plano</a></div>
+      <ul class="modulo-stage__selos">
+        <li>Por escrito, em 10 dias úteis</li>
+        <li>Explicado em conversa</li>
+        <li>O plano é seu</li>
+      </ul>
+      <div class="modulo-stage__lateral">
+        <div class="documento-plano"><span class="documento-plano__folha documento-plano__folha--2" aria-hidden="true"></span><span class="documento-plano__folha documento-plano__folha--1" aria-hidden="true"></span>
+          <div class="documento-plano__capa">
+            <div class="documento-plano__topo"><span class="documento-plano__barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="documento-plano__selo">Entrega em 10 dias úteis</span></div>
+            <p class="documento-plano__para">Preparado para: o seu estúdio</p>
+            <p class="documento-plano__titulo">Diagnóstico de Território</p>
+            <div class="documento-plano__sumario"><span class="documento-plano__rotulo">Sumário</span>
+              <ol>
+                <li><b>01</b><span>Quem é o seu cliente ideal</span></li>
+                <li><b>02</b><span>O que faz ele escolher você, ou desistir</span></li>
+                <li><b>03</b><span>Plano de posicionamento e de conteúdo</span></li>
+                <li><b>04</b><span>Conversa de devolutiva</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="secao">
+  <section id="duvidas" class="secao secao-duvidas">
     <div class="container">
-      <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por entender o cliente que você quer atender.</span></p>
-      <div class="comparar">
-        <div><span class="mono-dim">Raio-X do Posicionamento · gratuito</span><strong>Mostra onde está o problema.</strong>
-          <ul>
-            <li><span>·</span>3 achados sobre o posicionamento</li>
-            <li><span>·</span>Quem é o cliente que escolhe o seu trabalho</li>
-            <li><span>·</span>Conversa de 20 min</li>
-            <li><span>·</span>Resposta em até 5 dias úteis</li>
-          </ul>
+      <div class="cab-home">
+        <div><span class="rotulo">Para que serve</span>
+          <h2>Qual destas dúvidas é a sua hoje?</h2>
         </div>
-        <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
-          <ul>
-            <li><span>→</span>Leitura aprofundada do cliente que escolhe o seu trabalho</li>
-            <li><span>→</span>O que leva esse cliente a escolher você, e o que o faz desistir</li>
-            <li><span>→</span>Plano de posicionamento e de conteúdo, por escrito</li>
-            <li><span>→</span>Conversa de devolutiva para explicar cada ponto</li>
-          </ul>
+        <p class="lead">Toque em uma. Mostramos em que parte do plano está a resposta.</p>
+      </div>
+      <div class="duvidas-escolha">
+        <div class="duvidas-escolha__opcoes" role="group" aria-label="Qual destas dúvidas é a sua hoje?"><button type="button" class="duvidas-escolha__opcao" aria-pressed="true"><span><b class="duvidas-escolha__ordem">01</b>“Chega muita gente que só quer saber o preço.”</span><span class="duvidas-escolha__seta" aria-hidden="true">→</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">02</b>“Pedem orçamento e depois somem.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">03</b>“Não sei o que postar esta semana.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">04</b>“Tem mês cheio e mês vazio.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">05</b>“Já tentei de tudo e não sei o que funciona.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button></div>
+        <div class="duvidas-escolha__painel" role="status"><span class="duvidas-escolha__rotulo">A resposta está em</span>
+          <p class="duvidas-escolha__ref-atual"><strong class="duvidas-escolha__n">01</strong><strong class="duvidas-escolha__secao">Quem é o seu cliente ideal</strong></p>
+          <p class="duvidas-escolha__resposta">Fica claro quem é o cliente que paga o que o seu trabalho vale, e como o seu perfil fala com ele.</p>
+          <div class="duvidas-escolha__trilha" aria-hidden="true"><i class="duvidas-escolha__trilha--ativa"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
         </div>
       </div>
     </div>
   </section>
-  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
-    <div class="modulo-texto-imagem__in container-larga">
-      <div class="modulo-texto-imagem__texto">
-        <h2 id="v-1">O que você recebe</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
-        <div class="corpo">
-          <p>Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
-          <ul>
-            <li>Leitura aprofundada do cliente que escolhe o seu trabalho.</li>
-            <li>O que leva esse cliente a escolher você, e o que o faz desistir.</li>
-            <li>Plano de posicionamento e de conteúdo, por escrito.</li>
-            <li>Conversa de devolutiva para explicar cada ponto.</li>
-          </ul>
-        </div>
-        <!--v-if-->
-      </div>
-      <div class="modulo-texto-imagem__foto">
-        <picture>
-          <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-  </section>
-  <section class="secao secao--escura">
+  <section class="secao secao-linha-passos">
     <div class="container">
-      <h2>Prazo e valor</h2>
-      <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na conversa do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
-      <!--v-if-->
+      <div class="cab-home">
+        <div><span class="rotulo">Como chega até aqui</span>
+          <h2>O Raio-X mostra onde está o problema. <span class="secao-linha-passos__destaque">O Diagnóstico mostra o caminho.</span></h2>
+        </div>
+        <p class="lead">Por isso ele vem depois do Raio-X: é lá que a gente entende o seu caso.</p>
+      </div>
+      <ol class="linha-passos">
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">1</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">Gratuito · 5 dias úteis</span>
+          <h3>Raio-X do Posicionamento</h3>
+          <p>3 achados sobre o que o seu perfil comunica hoje, e para quem.</p>
+        </li>
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">2</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">20 minutos</span>
+          <h3>Conversa sobre o seu caso</h3>
+          <p>Explicamos os achados e, se fizer sentido, apresentamos o Diagnóstico e o valor.</p>
+        </li>
+        <li class="linha-passos__item linha-passos__item--aqui"><span class="linha-passos__marca"><b class="linha-passos__n">3</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__aqui">Você está aqui</span><span class="linha-passos__rotulo">10 dias úteis</span>
+          <h3>Diagnóstico de Território</h3>
+          <p>O plano de posicionamento e de conteúdo, por escrito.</p>
+        </li>
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">4</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">Você decide</span>
+          <h3>Devolutiva e próximo passo</h3>
+          <p>Explicamos cada ponto. Executar com a gente, no projeto Agenda por Evidência, ou com quem você quiser.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao secao--escura secao-para-quem">
+    <div class="container"><span class="rotulo rotulo--amarelo rotulo--escuro">Para quem é</span>
+      <h2>Vale a pena se o seu trabalho já é bom.</h2>
+      <div class="secao-para-quem__listas">
+        <div class="lista-filtro lista-filtro--sim">
+          <p class="lista-filtro__titulo">É para você se</p>
+          <ul>
+            <li>Você tem trabalho de qualidade e demanda, mas a agenda é irregular</li>
+            <li>Você quer saber o que postar com base no cliente, e não no palpite</li>
+            <li>Você quer atrair quem paga o que o seu trabalho vale</li>
+          </ul>
+        </div>
+        <div class="lista-filtro lista-filtro--nao">
+          <p class="lista-filtro__titulo">Ainda não é para você se</p>
+          <ul>
+            <li>Você espera número de clientes garantido antes de qualquer análise</li>
+            <li>Você quer só impulsionar post, sem mudar nada no perfil</li>
+            <li>Você ainda não tem trabalho para mostrar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--azul secao-fases">
+    <div class="container"><span class="rotulo rotulo--amarelo">Sem letra miúda</span>
+      <h2>Prazo, valor e liberdade.</h2>
+      <div class="cards-entrega">
+        <article class="cards-entrega__item">
+          <h3>Prazo: 10 dias úteis</h3>
+          <p>Contados a partir da confirmação.</p>
+        </article>
+        <article class="cards-entrega__item">
+          <h3>Valor: informado na conversa</h3>
+          <p>Na conversa do Raio-X. Se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
+        </article>
+        <article class="cards-entrega__item cards-entrega__item--destaque">
+          <h3>O plano é seu</h3>
+          <p>Você decide como e com quem executar.</p>
+        </article>
+      </div>
     </div>
   </section>
   <section class="secao">
@@ -365,6 +432,24 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
             <p>O plano é seu. Você decide como e com quem executar.</p>
           </div>
         </details>
+        <details class="faq">
+          <summary>O meu mercado é diferente. O plano serve para mim?</summary>
+          <div class="faq__corpo">
+            <p>Ele é feito para o seu caso: parte do cliente que você quer atender, e não de uma fórmula pronta.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Consigo executar o plano sozinho?</summary>
+          <div class="faq__corpo">
+            <p>Sim. Ele vem por escrito e explicado na conversa de devolutiva. Se preferir, o projeto Agenda por Evidência executa com você.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Vocês prometem resultado?</summary>
+          <div class="faq__corpo">
+            <p>Não prometemos número de clientes. O Diagnóstico entrega clareza sobre o que fazer, e por quê.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -373,8 +458,8 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <source type="image/avif" srcset="/_img/fotos/18-480.avif 480w, /_img/fotos/18-960.avif 960w, /_img/fotos/18-1068.avif 1068w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/18-480.webp 480w, /_img/fotos/18-960.webp 960w, /_img/fotos/18-1068.webp 1068w" sizes="100vw"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
     </picture>
-    <div class="container">
-      <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X do Posicionamento.</span></h2>
+    <div class="container"><span class="rotulo rotulo--amarelo rotulo--escuro">Passo 1 de 4</span>
+      <h2>O plano começa pelo <span style="color: var(--amarelo);">Raio-X do Posicionamento.</span></h2>
       <p>Gratuito. 3 achados sobre o que o seu perfil comunica, e para quem, mais 20 minutos de conversa.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
     </div>
   </section>
@@ -393,65 +478,204 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > head 1`] = 
 
 exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="modulo-stage" aria-labelledby="v-0">
+  <section class="modulo-stage modulo-stage--com-lateral" aria-labelledby="v-0">
     <picture>
       <source type="image/avif" srcset="/_img/fotos/20-480.avif 480w, /_img/fotos/20-960.avif 960w, /_img/fotos/20-1440.avif 1440w, /_img/fotos/20-1600.avif 1600w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/20-480.webp 480w, /_img/fotos/20-960.webp 960w, /_img/fotos/20-1440.webp 1440w, /_img/fotos/20-1600.webp 1600w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/20.jpg" alt="Tatuador preparando o equipamento" width="1600" height="1067" loading="eager" decoding="async" fetchpriority="high">
     </picture>
-    <div class="modulo-stage__in container-larga">
-      <!--v-if-->
-      <h1 id="v-0">Agenda por Evidência
-        <!--v-if-->
-      </h1>
+    <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">O método da Marketing na Pele</span>
+      <h1 id="v-0">Agenda por <span class="traco">Evidência<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
       <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
-        <!--v-if-->
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a><a aria-current="page" href="/metodo#jornada" class="router-link-active router-link-exact-active btn btn--secundario">Ver a jornada completa</a></div>
+      <div class="modulo-stage__lateral">
+        <ol class="pilha-camadas">
+          <li class="pilha-camadas__item"><strong class="pilha-camadas__n" aria-hidden="true">01</strong><span><strong class="pilha-camadas__titulo">Quem é o seu cliente ideal</strong><span class="pilha-camadas__texto">e o que faz ele escolher um tatuador</span></span></li>
+          <li class="pilha-camadas__item"><strong class="pilha-camadas__n" aria-hidden="true">02</strong><span><strong class="pilha-camadas__titulo">Como o seu perfil fala com ele</strong><span class="pilha-camadas__texto">estilo, cliente-alvo e linguagem</span></span></li>
+          <li class="pilha-camadas__item pilha-camadas__item--destaque"><strong class="pilha-camadas__n" aria-hidden="true">03</strong><span><strong class="pilha-camadas__titulo">A jornada até a agenda</strong><span class="pilha-camadas__texto">do primeiro olhar à recomendação</span></span></li>
+        </ol>
       </div>
     </div>
   </section>
-  <section class="secao modulo-texto" aria-labelledby="v-1">
+  <section class="secao">
     <div class="container">
-      <h2 id="v-1">Por que postar mais não resolve</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
-      <div class="corpo">
-        <p>Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas <strong>não diz para quem ele é</strong>. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.</p>
-        <p>O efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga "é comigo". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.</p>
-        <p>A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.</p>
-      </div>
-    </div>
-  </section>
-  <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-2">
-    <div class="modulo-texto-imagem__in container-larga">
-      <div class="modulo-texto-imagem__texto">
-        <h2 id="v-2">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
-        <div class="corpo">
-          <ol>
-            <li><strong>Entendemos o seu cliente ideal.</strong> O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.</li>
-            <li><strong>Definimos a comunicação.</strong> Estilo, cliente-alvo e linguagem do seu perfil.</li>
-            <li><strong>Desenhamos e implantamos a jornada.</strong> Seis etapas, do primeiro olhar à recomendação.</li>
-          </ol>
+      <p class="frase-grande">A maioria começa pelo post. <span>A gente começa pelo cliente.</span></p>
+      <div class="comparar">
+        <div><span class="mono-dim">Marketing comum</span><strong>Começa pelo post.</strong>
+          <ul>
+            <li><span>·</span>Posta mais</li>
+            <li><span>·</span>Espera o algoritmo ajudar</li>
+            <li><span>·</span>Atende quem aparecer</li>
+            <li><span>·</span>Negocia o preço</li>
+          </ul>
         </div>
-        <!--v-if-->
-      </div>
-      <div class="modulo-texto-imagem__foto">
-        <picture>
-          <source type="image/avif" srcset="/_img/fotos/04-480.avif 480w, /_img/fotos/04-960.avif 960w, /_img/fotos/04-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/04-480.webp 480w, /_img/fotos/04-960.webp 960w, /_img/fotos/04-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/04.jpg" alt="Tatuador com luvas pretas trabalhando" width="1067" height="1600" loading="lazy" decoding="async">
-        </picture>
+        <div class="comparar--azul"><span class="mono-dim">Agenda por Evidência</span><strong>Começa pelo cliente.</strong>
+          <ul>
+            <li><span>→</span>Entende quem é o seu cliente ideal</li>
+            <li><span>→</span>Posiciona o perfil para ele</li>
+            <li><span>→</span>Atrai quem escolhe o seu trabalho</li>
+            <li><span>→</span>Agenda com previsibilidade</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
-  <section class="secao secao--escura">
+  <section class="secao secao--escura secao-causa">
+    <div class="container secao-causa__grade">
+      <div><span class="rotulo rotulo--amarelo rotulo--escuro">O porquê</span>
+        <h2>Por que postar mais não resolve</h2>
+        <p class="lead">Um perfil pode mostrar bom trabalho, mas não diz para quem ele é. Aí quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga “é comigo”. Mais posts num perfil assim trazem mais contatos do mesmo tipo.</p>
+        <p class="secao-causa__fecho">A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.</p>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+    </div>
+  </section>
+  <section class="secao secao--azul secao-fases">
+    <div class="container"><span class="rotulo rotulo--amarelo">Como funciona</span>
+      <h2>Três fases. Cada uma entrega algo seu.</h2>
+      <div class="cards-entrega">
+        <article class="cards-entrega__item"><span class="cards-entrega__n" aria-hidden="true">01</span>
+          <h3>Entender</h3>
+          <p>Quem é o seu cliente ideal, o que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.</p>
+          <p class="cards-entrega__entrega"><strong>Você recebe:</strong> o diagnóstico por escrito, em 10 dias úteis.</p>
+        </article>
+        <article class="cards-entrega__item"><span class="cards-entrega__n" aria-hidden="true">02</span>
+          <h3>Posicionar</h3>
+          <p>Estilo, cliente-alvo e a linguagem do seu perfil, para quem paga o que o trabalho vale se reconhecer nele.</p>
+          <p class="cards-entrega__entrega"><strong>Você recebe:</strong> o plano de posicionamento e de conteúdo, feito com dados do seu mercado.</p>
+        </article>
+        <article class="cards-entrega__item cards-entrega__item--destaque"><span class="cards-entrega__n" aria-hidden="true">03</span>
+          <h3>Implantar</h3>
+          <p>A jornada do cliente funcionando, em seis etapas, do primeiro olhar à recomendação.</p>
+          <p class="cards-entrega__entrega"><strong>Você recebe:</strong> a jornada implantada e um relatório todo mês.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="jornada" class="secao secao--escura secao-jornada">
     <div class="container">
-      <h2>A jornada do cliente</h2>
-      <ol class="jornada">
-        <li><span class="jornada__n">01 →</span><strong>Atrair</strong><span>Os clientes certos encontram o seu trabalho.</span></li>
-        <li><span class="jornada__n">02 →</span><strong>Ativar</strong><span>O perfil ajuda a decidir antes do primeiro "oi".</span></li>
-        <li><span class="jornada__n">03 →</span><strong>Converter</strong><span>Do orçamento ao sinal pago e à agenda marcada.</span></li>
-        <li><span class="jornada__n">04 →</span><strong>Receita</strong><span>Mais valor por cliente, com preço posicionado.</span></li>
-        <li><span class="jornada__n">05 →</span><strong>Recorrência</strong><span>O cliente volta para a próxima peça.</span></li>
-        <li><span class="jornada__n">06 →</span><strong>Recomendação</strong><span>Quem gostou indica, de forma estruturada.</span></li>
+      <div class="cab-home">
+        <div><span class="rotulo rotulo--amarelo rotulo--escuro">A jornada do cliente</span>
+          <h2>Do primeiro olhar à indicação.</h2>
+        </div>
+        <p class="lead">Toque em cada etapa para ver o que muda para o seu cliente, e na sua agenda.</p>
+      </div>
+      <div class="jornada-abas">
+        <div class="jornada-abas__abas" role="tablist" aria-label="Do primeiro olhar à indicação."><button id="v-1-aba-0" type="button" role="tab" class="jornada-abas__aba" aria-selected="true" aria-controls="v-1-painel" tabindex="0"><span class="jornada-abas__n">01</span><strong>Atrair</strong></button><button id="v-1-aba-1" type="button" role="tab" class="jornada-abas__aba" aria-selected="false" aria-controls="v-1-painel" tabindex="-1"><span class="jornada-abas__n">02</span><strong>Ativar</strong></button><button id="v-1-aba-2" type="button" role="tab" class="jornada-abas__aba" aria-selected="false" aria-controls="v-1-painel" tabindex="-1"><span class="jornada-abas__n">03</span><strong>Converter</strong></button><button id="v-1-aba-3" type="button" role="tab" class="jornada-abas__aba" aria-selected="false" aria-controls="v-1-painel" tabindex="-1"><span class="jornada-abas__n">04</span><strong>Receita</strong></button><button id="v-1-aba-4" type="button" role="tab" class="jornada-abas__aba" aria-selected="false" aria-controls="v-1-painel" tabindex="-1"><span class="jornada-abas__n">05</span><strong>Recorrência</strong></button><button id="v-1-aba-5" type="button" role="tab" class="jornada-abas__aba" aria-selected="false" aria-controls="v-1-painel" tabindex="-1"><span class="jornada-abas__n">06</span><strong>Recomendação</strong></button></div>
+        <div id="v-1-painel" class="jornada-abas__painel" role="tabpanel" aria-labelledby="v-1-aba-0">
+          <p class="jornada-abas__titulo"><span class="jornada-abas__n" aria-hidden="true">01</span>Atrair</p>
+          <div class="jornada-abas__bloco"><span class="jornada-abas__rotulo">Para o seu cliente</span>
+            <p>Encontra o seu trabalho e se reconhece nele.</p>
+          </div>
+          <div class="jornada-abas__bloco jornada-abas__bloco--escuro"><span class="jornada-abas__rotulo">Na sua agenda</span>
+            <p>Chegam mais contatos de quem já gosta do seu estilo.</p>
+          </div>
+          <div class="jornada-abas__barra" aria-hidden="true"><span class="jornada-abas__barra--ativa"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao-diferenciais">
+    <div class="container">
+      <div class="cab-home">
+        <div><span class="rotulo">Compromissos</span>
+          <h2>O que a gente garante. E o que não promete.</h2>
+        </div>
+        <p class="lead">Resultado depende do seu caso. O processo, não: ele é igual para todo cliente.</p>
+      </div>
+      <div class="cards-entrega">
+        <article class="cards-entrega__item">
+          <h3>Diagnóstico em 10 dias úteis</h3>
+          <p>Por escrito, antes de qualquer post novo.</p>
+        </article>
+        <article class="cards-entrega__item">
+          <h3>Relatório todo mês</h3>
+          <p>O que foi feito e o que mudou na sua agenda.</p>
+        </article>
+        <article class="cards-entrega__item">
+          <h3>Contrato mensal, sem multa</h3>
+          <p>Para sair, basta avisar com 30 dias.</p>
+        </article>
+        <article class="cards-entrega__item cards-entrega__item--destaque">
+          <h3>Não prometemos número de clientes</h3>
+          <p>Não antes de conhecer o seu caso.</p>
+        </article>
+      </div>
+      <!--v-if-->
+    </div>
+  </section>
+  <section class="secao secao-caminho--claro secao-caminho">
+    <div class="container"><span class="rotulo">Por onde começar</span>
+      <h2>Por onde começar</h2>
+      <ol class="cards-caminho">
+        <li class="cards-caminho__passo cards-caminho__passo--destaque"><span class="cards-caminho__selo">Você começa aqui</span><span class="cards-caminho__meta">01 · Gratuito · 5 dias úteis</span>
+          <h3>Raio-X do Posicionamento</h3>
+          <p>3 achados sobre o que o seu perfil comunica hoje, e para quem, mais 20 minutos de conversa.</p>
+          <div class="cards-caminho__acao"><a href="/raio-x" class="btn btn--primario">Pedir o meu Raio-X</a></div>
+        </li>
+        <li class="cards-caminho__passo">
+          <!--v-if--><span class="cards-caminho__meta">02 · Pago · 10 dias úteis</span>
+          <h3>Diagnóstico de Território</h3>
+          <p>A fase “Entender” feita a fundo, com o plano por escrito. Se fizer sentido depois do Raio-X.</p>
+          <div class="cards-caminho__acao"><a href="/diagnostico" class="cards-caminho__link">Ver o Diagnóstico →</a></div>
+        </li>
+        <li class="cards-caminho__passo">
+          <!--v-if--><span class="cards-caminho__meta">03 · Projeto sob proposta</span>
+          <h3>Agenda por Evidência</h3>
+          <p>As três fases completas, com a jornada implantada e o relatório mensal.</p>
+          <div class="cards-caminho__acao"><a href="/diagnostico" class="cards-caminho__link">Ver o Diagnóstico e o projeto →</a></div>
+        </li>
       </ol>
-      <p style="margin-top: 40px;"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a></p>
+      <!--v-if-->
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container faq-grid">
+      <h2>Dúvidas sobre o método</h2>
+      <div>
+        <details class="faq">
+          <summary>Vou ter que postar todo dia?</summary>
+          <div class="faq__corpo">
+            <p>Não. O foco não é volume, é o seu perfil falar com o cliente certo. A frequência sai do plano, não de uma regra.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>O meu mercado é diferente. Funciona na minha cidade?</summary>
+          <div class="faq__corpo">
+            <p>É por isso que o método começa pelos dados do seu mercado, e não por uma fórmula pronta.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Vou ter que virar influenciador?</summary>
+          <div class="faq__corpo">
+            <p>Não. O que vende é o seu trabalho mostrado para quem ele é. Você não precisa expor a sua vida.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Já tentei anúncio e não funcionou. Por que agora seria diferente?</summary>
+          <div class="faq__corpo">
+            <p>Anúncio amplia o que o perfil já comunica. Se o perfil não fala com o cliente certo, o anúncio leva mais gente errada até ele. Quando fizer sentido, ele entra depois do posicionamento.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Em quanto tempo vejo resultado?</summary>
+          <div class="faq__corpo">
+            <p>Não prometemos prazo de resultado antes de conhecer o seu caso. O diagnóstico sai em 10 dias úteis, e o relatório de cada mês mostra a evolução.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-final">
+    <picture>
+      <source type="image/avif" srcset="/_img/fotos/35-480.avif 480w, /_img/fotos/35-960.avif 960w, /_img/fotos/35-1440.avif 1440w, /_img/fotos/35-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/_img/fotos/35-480.webp 480w, /_img/fotos/35-960.webp 960w, /_img/fotos/35-1440.webp 1440w, /_img/fotos/35-1600.webp 1600w" sizes="100vw"><img src="/fotos/35.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
+    <div class="container">
+      <h2>Veja o método aplicado no seu perfil.
+        <!--v-if-->
+      </h2>
+      <p>Comece pelo Raio-X do Posicionamento: gratuito, com 3 achados sobre o que o seu perfil comunica, e para quem.</p><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a>
     </div>
   </section>
 </main>"

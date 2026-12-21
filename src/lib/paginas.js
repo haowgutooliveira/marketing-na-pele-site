@@ -82,8 +82,125 @@ export const MODULOS = {
       botao: campo('objeto'),
     },
   },
+  // módulos da Home nova (docs/specs/home-nova-ui.md)
+  SecaoHeroAgenda: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      selos: campo('lista'),
+      agenda: campo('objeto', true),
+    },
+  },
+  SecaoDores: {
+    campos: {
+      titulo: campo('texto', true),
+      destaque: campo('texto', true),
+      lead: campo('texto', true),
+      frases: campo('lista', true),
+    },
+  },
+  SecaoCausa: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      texto: campo('texto', true),
+      cta: campo('objeto'),
+      itens: campo('lista'),
+      fecho: campo('texto'),
+    },
+  },
+  SecaoDiferenciais: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      itens: campo('lista', true),
+      sem: campo('objeto'),
+    },
+  },
+  SecaoCaminho: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      passos: campo('lista', true),
+      nota: campo('texto'),
+      fundo: campo('texto'),
+    },
+  },
+  // módulos da /metodo nova (docs/specs/metodo-nova-ui.md)
+  SecaoHeroCamadas: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      camadas: campo('lista', true),
+    },
+  },
+  SecaoFases: {
+    campos: { rotulo: campo('texto'), titulo: campo('texto', true), itens: campo('lista', true) },
+  },
+  SecaoJornadaAbas: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      etapas: campo('lista', true),
+    },
+  },
+  // módulos da /diagnostico nova (docs/specs/diagnostico-nova-ui.md)
+  SecaoHeroDocumento: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      selos: campo('lista'),
+      documento: campo('objeto', true),
+    },
+  },
+  SecaoDuvidas: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      duvidas: campo('lista', true),
+    },
+  },
+  SecaoLinhaPassos: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      destaque: campo('texto'),
+      lead: campo('texto'),
+      passos: campo('lista', true),
+    },
+  },
+  SecaoParaQuem: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      sim: campo('objeto', true),
+      nao: campo('objeto', true),
+    },
+  },
   SecaoCtaFinal: {
     campos: {
+      rotulo: campo('texto'),
       foto: campo('texto', true),
       titulo: campo('texto', true),
       destaque: campo('texto'),

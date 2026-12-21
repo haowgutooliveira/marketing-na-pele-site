@@ -9,6 +9,9 @@ import {
   DORES,
   FATURAMENTOS,
   foraDoPerfil,
+  ETAPAS,
+  etapaDoCampo,
+  validarEtapa,
 } from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
@@ -18,6 +21,7 @@ import { configPlaces } from '../lib/places.js'
 import CidadeAutocomplete from './CidadeAutocomplete.vue'
 import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
+import ProgressoEtapas from './base/ProgressoEtapas.vue'
 
 const props = defineProps({
   origem: { type: String, default: '' },
@@ -60,6 +64,26 @@ const erroRef = ref('')
 const cheio = computed(() => f.referencias.length >= MAX_REFERENCIAS)
 const erroRefVisivel = computed(() => erroRef.value || erros.value.referencias || '')
 const erros = ref({})
+const etapa = ref(1)
+// Leva à etapa n e foca o campo pedido (ou o primeiro da etapa) depois que ela aparece.
+async function irPara(n, campo) {
+  etapa.value = Math.min(Math.max(n, 1), ETAPAS.length)
+  await nextTick()
+  if (campo) document.getElementById(`rx-${campo}`)?.focus()
+}
+async function avancar() {
+  if (etapa.value === 2 && refTexto.value.trim()) confirmarRef()
+  const r = validarEtapa(f, etapa.value, { exigirLista: listaAtiva.value })
+  erros.value = r.erros
+  if (!r.ok)
+    return irPara(
+      etapa.value,
+      ETAPAS[etapa.value - 1].campos.find((c) => r.erros[c]),
+    )
+  irPara(etapa.value + 1, ETAPAS[etapa.value].campos[0])
+}
+const voltar = () => irPara(etapa.value - 1)
+defineExpose({ irPara })
 const envio = ref(null)
 const salvando = ref(false)
 const falha = ref('') // '' | 'erro' | 'duplicado'
@@ -141,11 +165,10 @@ async function enviar() {
   const r = validar(f, { exigirLista: listaAtiva.value })
   erros.value = r.erros
   if (!r.ok) {
-    await nextTick()
     const primeiro = campos.find((c) => r.erros[c])
-    document.getElementById(`rx-${primeiro}`)?.focus()
-    return
+    return irPara(etapaDoCampo(primeiro), primeiro)
   }
+  etapa.value = ETAPAS.length
   if (f.website) {
     // bot: mostra o sucesso sem gravar nem medir
     envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
@@ -202,175 +225,182 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
       @input="aoEditar"
       @change="aoEditar"
     >
-      <ol class="form__etapas" aria-label="Etapas"
-        ><li>01 Preencha</li
-        ><li>02 Envie pelo WhatsApp</li
-        ><li>03 Receba o Raio-X</li></ol
-      >
-      <div class="form__linha">
-        <div class="campo">
-          <label for="rx-nome">Seu nome</label>
-          <input
-            id="rx-nome"
-            maxlength="120"
-            v-model="f.nome"
-            autocomplete="name"
-            :aria-invalid="erros.nome ? 'true' : undefined"
-            :aria-describedby="descreve('nome')"
-          />
-          <p v-if="erros.nome" id="erro-nome" class="erro">{{ erros.nome }}</p>
-        </div>
-        <div class="campo">
-          <label for="rx-insta">Seu @ no Instagram</label>
-          <input
-            id="rx-insta"
-            v-model="f.insta"
-            placeholder="@seuperfil"
-            autocapitalize="none"
-            :aria-invalid="erros.insta ? 'true' : undefined"
-            :aria-describedby="descreve('insta')"
-          />
-          <p v-if="erros.insta" id="erro-insta" class="erro">{{ erros.insta }}</p>
-        </div>
-      </div>
-      <div class="form__linha">
-        <div class="campo">
-          <label for="rx-tipo">Você é</label>
-          <select
-            id="rx-tipo"
-            v-model="f.tipo"
-            :aria-invalid="erros.tipo ? 'true' : undefined"
-            :aria-describedby="descreve('tipo')"
-          >
-            <option value="">Selecione</option>
-            <option v-for="t in TIPOS" :key="t">{{ t }}</option>
-          </select>
-          <p v-if="erros.tipo" id="erro-tipo" class="erro">{{ erros.tipo }}</p>
-        </div>
-        <div class="campo">
-          <label for="rx-estilo">Seu estilo principal</label>
-          <input
-            id="rx-estilo"
-            maxlength="120"
-            v-model="f.estilo"
-            placeholder="fineline, realismo, blackwork..."
-            :aria-invalid="erros.estilo ? 'true' : undefined"
-            :aria-describedby="descreve('estilo')"
-          />
-          <p v-if="erros.estilo" id="erro-estilo" class="erro">{{ erros.estilo }}</p>
-        </div>
-      </div>
-      <div class="campo">
-        <label for="rx-referencias">Perfis do seu mercado (de 3 a {{ MAX_REFERENCIAS }})</label>
-        <p id="dica-ref" class="dica"
-          >Tatuadores ou estúdios que você acompanha. Digite o @ e aperte Enter, espaço, vírgula ou ponto e vírgula.</p
-        >
-        <div class="chips-ref" :class="{ 'chips-ref--erro': erroRefVisivel }">
-          <div v-for="(r, i) in f.referencias" :key="r" class="chip" data-teste="chip">
-            <span>{{ r }}</span>
-            <button type="button" :aria-label="`Remover ${r}`" @click="removerRef(i)">×</button>
+      <ProgressoEtapas :atual="etapa" :total="ETAPAS.length" :nome="ETAPAS[etapa - 1].nome" />
+      <fieldset v-show="etapa === 1" class="form__etapa"
+        ><legend class="form__legenda">{{ ETAPAS[0].nome }}</legend>
+        <div class="form__linha">
+          <div class="campo">
+            <label for="rx-nome">Seu nome</label>
+            <input
+              id="rx-nome"
+              maxlength="120"
+              v-model="f.nome"
+              autocomplete="name"
+              :aria-invalid="erros.nome ? 'true' : undefined"
+              :aria-describedby="descreve('nome')"
+            />
+            <p v-if="erros.nome" id="erro-nome" class="erro">{{ erros.nome }}</p>
           </div>
-          <input
-            id="rx-referencias"
-            v-model="refTexto"
-            :disabled="cheio"
-            :placeholder="cheio ? 'Limite atingido' : '@perfil'"
-            autocapitalize="none"
-            autocomplete="off"
-            :aria-invalid="erroRefVisivel ? 'true' : undefined"
-            :aria-describedby="erroRefVisivel ? 'erro-referencias dica-ref' : 'dica-ref'"
-            @keydown="aoTeclarRef"
-            @paste="$nextTick(confirmarRef)"
-            @input="aoDigitarRef"
-          />
-          <button
-            type="button"
-            class="chips-ref__add"
-            data-teste="adicionar-ref"
-            :disabled="cheio"
-            @click="confirmarRef"
-            >Adicionar</button
+          <div class="campo">
+            <label for="rx-insta">Seu @ no Instagram</label>
+            <input
+              id="rx-insta"
+              v-model="f.insta"
+              placeholder="@seuperfil"
+              autocapitalize="none"
+              :aria-invalid="erros.insta ? 'true' : undefined"
+              :aria-describedby="descreve('insta')"
+            />
+            <p v-if="erros.insta" id="erro-insta" class="erro">{{ erros.insta }}</p>
+          </div>
+        </div>
+        <div class="form__linha">
+          <div class="campo">
+            <label for="rx-tipo">Você é</label>
+            <select
+              id="rx-tipo"
+              v-model="f.tipo"
+              :aria-invalid="erros.tipo ? 'true' : undefined"
+              :aria-describedby="descreve('tipo')"
+            >
+              <option value="">Selecione</option>
+              <option v-for="t in TIPOS" :key="t">{{ t }}</option>
+            </select>
+            <p v-if="erros.tipo" id="erro-tipo" class="erro">{{ erros.tipo }}</p>
+          </div>
+          <div class="campo">
+            <label for="rx-estilo">Seu estilo principal</label>
+            <input
+              id="rx-estilo"
+              maxlength="120"
+              v-model="f.estilo"
+              placeholder="fineline, realismo, blackwork..."
+              :aria-invalid="erros.estilo ? 'true' : undefined"
+              :aria-describedby="descreve('estilo')"
+            />
+            <p v-if="erros.estilo" id="erro-estilo" class="erro">{{ erros.estilo }}</p>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset v-show="etapa === 2" class="form__etapa"
+        ><legend class="form__legenda">{{ ETAPAS[1].nome }}</legend>
+        <div class="campo">
+          <label for="rx-referencias">Perfis do seu mercado (de 3 a {{ MAX_REFERENCIAS }})</label>
+          <p id="dica-ref" class="dica"
+            >Tatuadores ou estúdios que você acompanha. Digite o @ e aperte Enter, espaço, vírgula ou ponto e
+            vírgula.</p
           >
+          <div class="chips-ref" :class="{ 'chips-ref--erro': erroRefVisivel }">
+            <div v-for="(r, i) in f.referencias" :key="r" class="chip" data-teste="chip">
+              <span>{{ r }}</span>
+              <button type="button" :aria-label="`Remover ${r}`" @click="removerRef(i)">×</button>
+            </div>
+            <input
+              id="rx-referencias"
+              v-model="refTexto"
+              :disabled="cheio"
+              :placeholder="cheio ? 'Limite atingido' : '@perfil'"
+              autocapitalize="none"
+              autocomplete="off"
+              :aria-invalid="erroRefVisivel ? 'true' : undefined"
+              :aria-describedby="erroRefVisivel ? 'erro-referencias dica-ref' : 'dica-ref'"
+              @keydown="aoTeclarRef"
+              @paste="$nextTick(confirmarRef)"
+              @input="aoDigitarRef"
+            />
+            <button
+              type="button"
+              class="chips-ref__add"
+              data-teste="adicionar-ref"
+              :disabled="cheio"
+              @click="confirmarRef"
+              >Adicionar</button
+            >
+          </div>
+          <p data-teste="contador" class="dica">{{ f.referencias.length }} de {{ MAX_REFERENCIAS }} perfis</p>
+          <p v-if="cheio" data-teste="status-ref" role="status" class="dica"
+            >Você chegou ao limite de {{ MAX_REFERENCIAS }} perfis. Remova um para trocar.</p
+          >
+          <p v-if="erroRefVisivel" id="erro-referencias" role="alert" class="erro">{{ erroRefVisivel }}</p>
         </div>
-        <p data-teste="contador" class="dica">{{ f.referencias.length }} de {{ MAX_REFERENCIAS }} perfis</p>
-        <p v-if="cheio" data-teste="status-ref" role="status" class="dica"
-          >Você chegou ao limite de {{ MAX_REFERENCIAS }} perfis. Remova um para trocar.</p
-        >
-        <p v-if="erroRefVisivel" id="erro-referencias" role="alert" class="erro">{{ erroRefVisivel }}</p>
-      </div>
-      <div class="form__linha">
-        <div class="campo">
-          <label for="rx-cidade">Cidade e estado</label>
-          <CidadeAutocomplete
-            id="rx-cidade"
-            v-model="f.cidade"
-            :places="props.places"
-            maxlength="120"
-            autocomplete="address-level2"
-            :aria-invalid="erros.cidade ? 'true' : undefined"
-            :aria-describedby="descreve('cidade')"
-            @update:local="f.local = $event"
-            @indisponivel="listaAtiva = false"
-          />
-          <p v-if="erros.cidade" id="erro-cidade" class="erro">{{ erros.cidade }}</p>
+        <div class="form__linha">
+          <div class="campo">
+            <label for="rx-cidade">Cidade e estado</label>
+            <CidadeAutocomplete
+              id="rx-cidade"
+              v-model="f.cidade"
+              :places="props.places"
+              maxlength="120"
+              autocomplete="address-level2"
+              :aria-invalid="erros.cidade ? 'true' : undefined"
+              :aria-describedby="descreve('cidade')"
+              @update:local="f.local = $event"
+              @indisponivel="listaAtiva = false"
+            />
+            <p v-if="erros.cidade" id="erro-cidade" class="erro">{{ erros.cidade }}</p>
+          </div>
+          <div class="campo">
+            <label for="rx-faturamento">Faturamento mensal</label>
+            <select
+              id="rx-faturamento"
+              v-model="f.faturamento"
+              :aria-invalid="erros.faturamento ? 'true' : undefined"
+              :aria-describedby="descreve('faturamento')"
+            >
+              <option value="">Selecione</option>
+              <option v-for="x in FATURAMENTOS" :key="x">{{ x }}</option>
+            </select>
+            <p v-if="erros.faturamento" id="erro-faturamento" class="erro">{{ erros.faturamento }}</p>
+          </div>
         </div>
         <div class="campo">
-          <label for="rx-faturamento">Faturamento mensal</label>
+          <label for="rx-dor">O que mais incomoda hoje</label>
           <select
-            id="rx-faturamento"
-            v-model="f.faturamento"
-            :aria-invalid="erros.faturamento ? 'true' : undefined"
-            :aria-describedby="descreve('faturamento')"
+            id="rx-dor"
+            v-model="f.dor"
+            :aria-invalid="erros.dor ? 'true' : undefined"
+            :aria-describedby="descreve('dor')"
           >
             <option value="">Selecione</option>
-            <option v-for="x in FATURAMENTOS" :key="x">{{ x }}</option>
+            <option v-for="d in DORES" :key="d">{{ d }}</option>
           </select>
-          <p v-if="erros.faturamento" id="erro-faturamento" class="erro">{{ erros.faturamento }}</p>
+          <p v-if="erros.dor" id="erro-dor" class="erro">{{ erros.dor }}</p>
         </div>
-      </div>
-      <div class="campo">
-        <label for="rx-dor">O que mais incomoda hoje</label>
-        <select
-          id="rx-dor"
-          v-model="f.dor"
-          :aria-invalid="erros.dor ? 'true' : undefined"
-          :aria-describedby="descreve('dor')"
-        >
-          <option value="">Selecione</option>
-          <option v-for="d in DORES" :key="d">{{ d }}</option>
-        </select>
-        <p v-if="erros.dor" id="erro-dor" class="erro">{{ erros.dor }}</p>
-      </div>
-      <div class="campo">
-        <label for="rx-telefone">WhatsApp (com DDD)</label>
-        <input
-          id="rx-telefone"
-          :value="f.telefone"
-          type="tel"
-          inputmode="tel"
-          placeholder="(11) 9 9999 9999"
-          autocomplete="tel"
-          :aria-invalid="erros.telefone ? 'true' : undefined"
-          :aria-describedby="descreve('telefone') || 'dica-telefone'"
-          @input="aoDigitarTelefone"
-        />
-        <p id="dica-telefone" class="dica">Usamos só para enviar o seu Raio-X.</p>
-        <p v-if="erros.telefone" id="erro-telefone" class="erro">{{ erros.telefone }}</p>
-      </div>
-      <div class="campo campo--check">
-        <input
-          id="rx-consentimento"
-          v-model="f.consentimento"
-          type="checkbox"
-          :aria-invalid="erros.consentimento ? 'true' : undefined"
-          :aria-describedby="descreve('consentimento')"
-        />
-        <label for="rx-consentimento"
-          >Concordo em compartilhar esses dados com a Marketing na Pele para receber o Raio-X e para contato sobre ele.
-          Posso pedir a exclusão a qualquer momento. <RouterLink to="/privacidade">Privacidade</RouterLink></label
-        >
-      </div>
-      <p v-if="erros.consentimento" id="erro-consentimento" class="erro">{{ erros.consentimento }}</p>
+      </fieldset>
+      <fieldset v-show="etapa === 3" class="form__etapa"
+        ><legend class="form__legenda">{{ ETAPAS[2].nome }}</legend>
+        <div class="campo">
+          <label for="rx-telefone">WhatsApp (com DDD)</label>
+          <input
+            id="rx-telefone"
+            :value="f.telefone"
+            type="tel"
+            inputmode="tel"
+            placeholder="(11) 9 9999 9999"
+            autocomplete="tel"
+            :aria-invalid="erros.telefone ? 'true' : undefined"
+            :aria-describedby="descreve('telefone') || 'dica-telefone'"
+            @input="aoDigitarTelefone"
+          />
+          <p id="dica-telefone" class="dica">Usamos só para enviar o seu Raio-X.</p>
+          <p v-if="erros.telefone" id="erro-telefone" class="erro">{{ erros.telefone }}</p>
+        </div>
+        <div class="campo campo--check">
+          <input
+            id="rx-consentimento"
+            v-model="f.consentimento"
+            type="checkbox"
+            :aria-invalid="erros.consentimento ? 'true' : undefined"
+            :aria-describedby="descreve('consentimento')"
+          />
+          <label for="rx-consentimento"
+            >Concordo em compartilhar esses dados com a Marketing na Pele para receber o Raio-X e para contato sobre
+            ele. Posso pedir a exclusão a qualquer momento.
+            <RouterLink to="/privacidade">Privacidade</RouterLink></label
+          >
+        </div>
+        <p v-if="erros.consentimento" id="erro-consentimento" class="erro">{{ erros.consentimento }}</p>
+      </fieldset>
       <div class="campo-hp" aria-hidden="true">
         <label for="rx-confirma-x">Não preencha este campo</label>
         <input
@@ -397,9 +427,15 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
         >
         <BaseButton :href="canalContato" target="_blank" rel="noopener">Falar com a gente</BaseButton>
       </BaseAlert>
-      <BaseButton type="submit" :desabilitado="salvando">{{
-        salvando ? 'Enviando...' : 'Quero meu Raio-X'
-      }}</BaseButton>
+      <div class="form__nav">
+        <BaseButton v-if="etapa > 1" variante="secundario" class="btn--sem-seta" data-teste="voltar" @click="voltar"
+          >Voltar</BaseButton
+        >
+        <BaseButton v-if="etapa < ETAPAS.length" data-teste="continuar" @click="avancar">Continuar</BaseButton>
+        <BaseButton v-show="etapa === ETAPAS.length" type="submit" :desabilitado="salvando">{{
+          salvando ? 'Enviando...' : 'Quero meu Raio-X'
+        }}</BaseButton>
+      </div>
     </form>
 
     <section v-if="triagem" class="sucesso" data-teste="triagem" aria-labelledby="titulo-triagem">

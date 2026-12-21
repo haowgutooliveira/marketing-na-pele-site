@@ -45,24 +45,26 @@ describe('CF-22 cabeçalho e rodapé', () => {
 
 describe('CF-25 Home', () => {
   // Layout do template (decisão de 11/12/2026): o Stage substitui o hero com pilha de polaroides e a palavra "NA PELE".
-  it('Stage do template, mural de 6 frases, 3 passos e FAQ', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md): dores em 4 cards e o caminho em 3 passos no lugar do mural e do método.
+  it('Stage do template, 4 cards de dor, caminho em 3 passos e FAQ', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage h1').text()).toBe(
       'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
     )
     expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
     expect(w.find('main .modulo-stage h1 .traco').text()).toBe('paga o que o seu trabalho vale.')
-    expect(w.findAll('.mural__frase')).toHaveLength(6)
-    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
+    expect(w.findAll('.cards-dor__card')).toHaveLength(4)
+    expect(w.findAll('.cards-caminho__passo')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
   })
 })
 
 describe('CF-26 Blog e Pilar', () => {
-  it('H1 Blog, destaque + cards, todos os 7 artigos e CTA de fim', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): H1 de promessa e o mais recente no hero
+  it('H1 do blog, mais recente no hero + cards, todos os 7 artigos e CTA da lista', async () => {
     const w = await abrir('/blog')
-    expect(w.find('h1').text()).toBe('Blog')
-    expect(w.find('.destaque').exists()).toBe(true)
+    expect(w.find('h1').text()).toContain('cliente certo.')
+    expect(w.find('.modulo-stage .card-artigo__selo').exists()).toBe(true)
     expect(w.findAll('main .card-artigo')).toHaveLength(artigos.length)
     expect(w.find('.banner-cta a').attributes('href')).toMatch(/^\/raio-x/)
   })
@@ -78,10 +80,10 @@ describe('CF-27 Artigo', () => {
     const w = await abrir(`/blog/${a.slug}`)
     expect(w.findAll('h1')).toHaveLength(1)
     expect(w.find('.artigo-hero nav[aria-label]').exists()).toBe(true)
-    expect(w.find('.artigo-capa img').attributes('alt').length).toBeGreaterThan(8)
+    expect(w.find('.artigo-hero .hero-escuro__lateral img').attributes('alt').length).toBeGreaterThan(8)
     expect(w.find('[data-teste="resumo"]').text()).toContain('Em 30 segundos')
     expect(w.find('.toc').exists()).toBe(true)
-    const ctas = w.findAll('.banner-cta a')
+    const ctas = w.findAll('.banner-cta a, [data-teste="cta-fim"] a.btn--primario')
     expect(ctas.length).toBe(2)
     for (const c of ctas) expect(c.attributes('href')).toBe(`/raio-x?de=${a.slug}`)
     expect(w.find('aside[aria-label="Sobre o autor"] img').exists()).toBe(true)
@@ -94,19 +96,19 @@ describe('CF-28 Raio-X', () => {
     const w = await abrir('/raio-x')
     expect(w.find('.hero-escuro a[href="#form-raiox"]').exists()).toBe(true)
     expect(w.find('#form-raiox form').exists()).toBe(true)
-    expect(w.find('.form__etapas').text()).toMatch(/Preencha.*WhatsApp.*Receba/)
-    expect(w.findAll('.beneficios li')).toHaveLength(3)
+    expect(w.find('#form-raiox [role="progressbar"]').exists()).toBe(true)
+    expect(w.findAll('.cards-entrega article')).toHaveLength(4)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
   })
 })
 
 describe('CF-29 a CF-31 Método, Diagnóstico e Sobre', () => {
-  it('Método: 3 passos e jornada de 6 etapas', async () => {
+  // Nova UI da /metodo (docs/specs/metodo-nova-ui.md): 3 fases com "Você recebe" e a jornada em 6 abas.
+  it('Método: 3 fases e jornada de 6 etapas', async () => {
     const w = await abrir('/metodo')
     expect(w.find('h1').text()).toBe('Agenda por Evidência')
-    // layout do template: os passos ficam na lista do TextImage "Como funciona"
-    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
-    expect(w.findAll('.jornada li')).toHaveLength(6)
+    expect(w.findAll('.secao-fases .cards-entrega__item')).toHaveLength(3)
+    expect(w.findAll('.secao-jornada [role="tab"]')).toHaveLength(6)
   })
   it('Diagnóstico: valor só na conversa do Raio-X, sem preço', async () => {
     const w = await abrir('/diagnostico')

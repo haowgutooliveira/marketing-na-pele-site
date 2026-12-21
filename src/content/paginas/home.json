@@ -7,7 +7,7 @@
   },
   "components": [
     {
-      "component": "ModuloStage",
+      "component": "SecaoHeroAgenda",
       "data": {
         "rotulo": "Marketing de performance para tatuagem",
         "titulo": "Agenda previsível com o cliente que",
@@ -25,85 +25,176 @@
         "link": {
           "texto": "Ver como funciona",
           "para": "/metodo"
+        },
+        "selos": ["Só tatuadores, body piercers e estúdios", "Sem virar influenciador", "Começa grátis"],
+        "agenda": {
+          "titulo": "Sua agenda do mês",
+          "estados": [
+            {
+              "rotulo": "Hoje",
+              "titulo": "Semana cheia, semana vazia.",
+              "texto": "Depende de indicação e de quem aparecer. Não dá para planejar o mês.",
+              "semanas": [
+                [1, 1, 1, 1, 1, 1],
+                [0, 1, 0, 0, 0, 0],
+                [1, 1, 0, 1, 1, 1],
+                [0, 0, 0, 0, 1, 0]
+              ]
+            },
+            {
+              "rotulo": "Com o perfil certo",
+              "titulo": "Semanas no mesmo ritmo.",
+              "texto": "Dá para planejar o mês, com quem escolheu o seu trabalho.",
+              "semanas": [
+                [1, 1, 0, 1, 1, 1],
+                [1, 0, 1, 1, 1, 1],
+                [1, 1, 1, 0, 1, 1],
+                [1, 1, 0, 1, 1, 1]
+              ]
+            }
+          ],
+          "nota": "Ilustração · não é um resultado prometido"
         }
       }
     },
     {
-      "component": "SecaoArtigosDestaque",
-      "data": {
-        "titulo": "Marketing de performance para tatuagem, sem rodeio",
-        "link": {
-          "texto": "Ver todos os artigos →",
-          "para": "/blog"
-        },
-        "quantidade": 6
-      }
-    },
-    {
-      "component": "SecaoMural",
+      "component": "SecaoDores",
       "data": {
         "titulo": "Você já pensou",
         "destaque": "isso?",
         "lead": "Se alguma frase é sua, o problema provavelmente não é o seu trabalho.",
         "frases": [
           {
-            "frase": "\"Dependo só de indicação.\"",
+            "frase": "“Dependo só de indicação.”",
             "src": "/fotos/dor/taylen-hippoly.jpg",
             "pos": "50% 20%"
           },
           {
-            "frase": "\"Minha agenda tá vazia essa semana.\"",
+            "frase": "“Minha agenda tá vazia essa semana.”",
             "src": "/fotos/dor/pavel-danilyuk.jpg",
             "pos": "60% 50%"
           },
           {
-            "frase": "\"O Instagram não tá mostrando meu trabalho.\"",
-            "src": "/fotos/dor/chuck-2738466.jpg",
-            "pos": "50% 30%"
-          },
-          {
-            "frase": "\"Cliente me pediu desconto de novo.\"",
+            "frase": "“Cliente me pediu desconto de novo.”",
             "src": "/fotos/dor/miguel-rodrigu.jpg",
             "pos": "50% 35%"
           },
           {
-            "frase": "\"Posto todo dia e a agenda não enche.\"",
+            "frase": "“Posto todo dia e a agenda não enche.”",
             "src": "/fotos/dor/cottonbro-5319.jpg",
             "pos": "50% 25%"
-          },
-          {
-            "frase": "\"Quero cobrar mais, mas tenho medo de perder cliente.\"",
-            "src": "/fotos/dor/ralph-rabago-3.jpg",
-            "pos": "50% 40%"
           }
         ]
       }
     },
     {
-      "component": "SecaoTextoEscuro",
+      "component": "SecaoCausa",
       "data": {
+        "rotulo": "O porquê",
         "titulo": "Não é o seu trabalho. É para quem o seu perfil fala.",
-        "texto": "O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.",
+        "texto": "O seu Instagram mostra bom trabalho, mas não diz para quem ele é. Aí ele atrai qualquer um, inclusive quem pede desconto, e quem paga o que o trabalho vale não encontra nada que diga “é comigo”. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.",
         "cta": {
           "texto": "Ver para quem o meu perfil fala",
           "posicao": "causa"
+        },
+        "itens": [
+          {
+            "numero": "01",
+            "texto": "O cliente decide em segundos se manda mensagem."
+          },
+          {
+            "numero": "02",
+            "texto": "Ele escolhe antes do primeiro “oi”. O orçamento só confirma."
+          },
+          {
+            "numero": "03",
+            "texto": "Mais posts no mesmo perfil trazem mais contatos do mesmo tipo."
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoDiferenciais",
+      "data": {
+        "rotulo": "Por que a gente",
+        "titulo": "Não é agência genérica. É marketing feito para tatuagem.",
+        "lead": "Se você já tentou gestor de tráfego, curso de posicionamento ou postar todo dia, sabe que o problema não era esforço.",
+        "itens": [
+          {
+            "numero": "01",
+            "titulo": "Só tatuagem",
+            "texto": "Tatuadores, body piercers e estúdios. A gente conhece o cliente que escolhe um tatuador, e o que o faz desistir."
+          },
+          {
+            "numero": "02",
+            "titulo": "Dados do seu mercado, não palpite",
+            "texto": "Antes de qualquer post, a gente lê os dados do seu mercado para entender quem é o seu cliente ideal. O conteúdo vem depois."
+          },
+          {
+            "numero": "03",
+            "titulo": "Do primeiro olhar ao cliente que volta",
+            "texto": "Não para no post. Vai até a agenda marcada, a próxima sessão e a indicação.",
+            "destaque": true
+          }
+        ],
+        "sem": {
+          "titulo": "O que a gente não faz",
+          "itens": [
+            "Pacote de posts genérico",
+            "Pedir para você virar influenciador ou expor a sua vida",
+            "Prometer resultado antes de conhecer o seu caso"
+          ]
         }
       }
     },
     {
-      "component": "ModuloTextoImagem",
+      "component": "SecaoCaminho",
       "data": {
-        "titulo": "O método Agenda por Evidência, em 3 passos",
-        "texto": "1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir.\n2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.\n3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.",
-        "imagem": {
-          "src": "/fotos/04.jpg",
-          "alt": "Tatuador com luvas pretas trabalhando"
-        },
-        "lado": "esquerda",
+        "rotulo": "Como funciona trabalhar com a gente",
+        "titulo": "Três passos. Você decide em cada um.",
+        "passos": [
+          {
+            "selo": "Você começa aqui",
+            "meta": "01 · Gratuito · {{negocio.prazoRaioX}}",
+            "titulo": "Raio-X do Posicionamento",
+            "texto": "3 achados sobre o que o seu perfil comunica hoje, e para quem, mais 20 minutos de conversa.",
+            "destaque": true,
+            "cta": {
+              "texto": "Pedir o meu Raio-X",
+              "posicao": "caminho"
+            }
+          },
+          {
+            "meta": "02 · Pago · {{negocio.prazoDiagnostico}}",
+            "titulo": "Diagnóstico de Território",
+            "texto": "Plano de posicionamento e de conteúdo por escrito, feito a partir de quem é o seu cliente ideal. Se fizer sentido depois do Raio-X.",
+            "link": {
+              "texto": "Ver o Diagnóstico →",
+              "para": "/diagnostico"
+            }
+          },
+          {
+            "meta": "03 · Projeto sob proposta",
+            "titulo": "Agenda por Evidência",
+            "texto": "A gente implanta a jornada do seu cliente: atrair, ativar, converter, receita, recorrência e recomendação.",
+            "link": {
+              "texto": "Entender o método →",
+              "para": "/metodo"
+            }
+          }
+        ],
+        "nota": "Não há obrigação de seguir de um passo para o outro. Se não fizer sentido, você fica com os 3 achados."
+      }
+    },
+    {
+      "component": "SecaoArtigosDestaque",
+      "data": {
+        "titulo": "Para ler antes de decidir",
         "link": {
-          "texto": "Entender o método",
-          "para": "/metodo"
-        }
+          "texto": "Ver todos os artigos →",
+          "para": "/blog"
+        },
+        "quantidade": 3
       }
     },
     {

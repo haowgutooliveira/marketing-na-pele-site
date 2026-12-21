@@ -6,9 +6,9 @@
   },
   "components": [
     {
-      "component": "ModuloStage",
+      "component": "SecaoHeroCamadas",
       "data": {
-        "titulo": "Agenda por Evidência",
+        "titulo": "Agenda por",
         "nivel": 1,
         "apoio": "A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.",
         "imagem": {
@@ -18,60 +18,238 @@
         "cta": {
           "texto": "Ver isso aplicado no meu perfil",
           "posicao": "topo"
-        }
-      }
-    },
-    {
-      "component": "ModuloTextoCompleto",
-      "data": {
-        "titulo": "Por que postar mais não resolve",
-        "texto": "Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.\n\nO efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga \"é comigo\". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.\n\nA Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você."
-      }
-    },
-    {
-      "component": "ModuloTextoImagem",
-      "data": {
-        "titulo": "Como funciona",
-        "texto": "1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.\n2. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.\n3. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.",
-        "imagem": {
-          "src": "/fotos/04.jpg",
-          "alt": "Tatuador com luvas pretas trabalhando"
         },
-        "lado": "direita"
+        "destaque": "Evidência",
+        "rotulo": "O método da Marketing na Pele",
+        "link": {
+          "texto": "Ver a jornada completa",
+          "para": "/metodo#jornada"
+        },
+        "camadas": [
+          {
+            "numero": "01",
+            "titulo": "Quem é o seu cliente ideal",
+            "texto": "e o que faz ele escolher um tatuador"
+          },
+          {
+            "numero": "02",
+            "titulo": "Como o seu perfil fala com ele",
+            "texto": "estilo, cliente-alvo e linguagem"
+          },
+          {
+            "numero": "03",
+            "titulo": "A jornada até a agenda",
+            "texto": "do primeiro olhar à recomendação",
+            "destaque": true
+          }
+        ]
       }
     },
     {
-      "component": "SecaoJornada",
+      "component": "SecaoComparar",
       "data": {
-        "titulo": "A jornada do cliente",
+        "frase": "A maioria começa pelo post.",
+        "fraseDestaque": "A gente começa pelo cliente.",
+        "colunas": [
+          {
+            "rotulo": "Marketing comum",
+            "titulo": "Começa pelo post.",
+            "simbolo": "·",
+            "itens": ["Posta mais", "Espera o algoritmo ajudar", "Atende quem aparecer", "Negocia o preço"]
+          },
+          {
+            "rotulo": "Agenda por Evidência",
+            "titulo": "Começa pelo cliente.",
+            "simbolo": "→",
+            "destaque": true,
+            "itens": [
+              "Entende quem é o seu cliente ideal",
+              "Posiciona o perfil para ele",
+              "Atrai quem escolhe o seu trabalho",
+              "Agenda com previsibilidade"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoCausa",
+      "data": {
+        "rotulo": "O porquê",
+        "titulo": "Por que postar mais não resolve",
+        "texto": "Um perfil pode mostrar bom trabalho, mas não diz para quem ele é. Aí quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga “é comigo”. Mais posts num perfil assim trazem mais contatos do mesmo tipo.",
+        "fecho": "A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você."
+      }
+    },
+    {
+      "component": "SecaoFases",
+      "data": {
+        "rotulo": "Como funciona",
+        "titulo": "Três fases. Cada uma entrega algo seu.",
+        "itens": [
+          {
+            "numero": "01",
+            "titulo": "Entender",
+            "texto": "Quem é o seu cliente ideal, o que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.",
+            "entrega": "o diagnóstico por escrito, em {{negocio.prazoDiagnostico}}."
+          },
+          {
+            "numero": "02",
+            "titulo": "Posicionar",
+            "texto": "Estilo, cliente-alvo e a linguagem do seu perfil, para quem paga o que o trabalho vale se reconhecer nele.",
+            "entrega": "o plano de posicionamento e de conteúdo, feito com dados do seu mercado."
+          },
+          {
+            "numero": "03",
+            "titulo": "Implantar",
+            "texto": "A jornada do cliente funcionando, em seis etapas, do primeiro olhar à recomendação.",
+            "entrega": "a jornada implantada e um relatório todo mês.",
+            "destaque": true
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoJornadaAbas",
+      "data": {
+        "rotulo": "A jornada do cliente",
+        "titulo": "Do primeiro olhar à indicação.",
+        "lead": "Toque em cada etapa para ver o que muda para o seu cliente, e na sua agenda.",
         "etapas": [
           {
             "nome": "Atrair",
-            "texto": "Os clientes certos encontram o seu trabalho."
+            "cliente": "Encontra o seu trabalho e se reconhece nele.",
+            "agenda": "Chegam mais contatos de quem já gosta do seu estilo."
           },
           {
             "nome": "Ativar",
-            "texto": "O perfil ajuda a decidir antes do primeiro \"oi\"."
+            "cliente": "Decide antes do primeiro “oi”: entende o que você faz e para quem.",
+            "agenda": "Menos curioso, mais conversa que vira orçamento."
           },
           {
             "nome": "Converter",
-            "texto": "Do orçamento ao sinal pago e à agenda marcada."
+            "cliente": "Vai do orçamento ao sinal pago sem sumir no meio do caminho.",
+            "agenda": "Mais orçamentos viram horário marcado."
           },
           {
             "nome": "Receita",
-            "texto": "Mais valor por cliente, com preço posicionado."
+            "cliente": "Entende por que o seu trabalho vale o que custa.",
+            "agenda": "Menos pedido de desconto, preço posicionado."
           },
           {
             "nome": "Recorrência",
-            "texto": "O cliente volta para a próxima peça."
+            "cliente": "Volta para a próxima peça.",
+            "agenda": "Parte da agenda já vem de quem conhece você."
           },
           {
             "nome": "Recomendação",
-            "texto": "Quem gostou indica, de forma estruturada."
+            "cliente": "Indica você para quem tem o mesmo perfil.",
+            "agenda": "Indicação deixa de ser sorte e vira parte do sistema."
           }
-        ],
+        ]
+      }
+    },
+    {
+      "component": "SecaoDiferenciais",
+      "data": {
+        "rotulo": "Compromissos",
+        "titulo": "O que a gente garante. E o que não promete.",
+        "lead": "Resultado depende do seu caso. O processo, não: ele é igual para todo cliente.",
+        "itens": [
+          {
+            "titulo": "Diagnóstico em {{negocio.prazoDiagnostico}}",
+            "texto": "Por escrito, antes de qualquer post novo."
+          },
+          {
+            "titulo": "Relatório todo mês",
+            "texto": "O que foi feito e o que mudou na sua agenda."
+          },
+          {
+            "titulo": "Contrato mensal, sem multa",
+            "texto": "Para sair, basta avisar com 30 dias."
+          },
+          {
+            "titulo": "Não prometemos número de clientes",
+            "texto": "Não antes de conhecer o seu caso.",
+            "destaque": true
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoCaminho",
+      "data": {
+        "rotulo": "Por onde começar",
+        "titulo": "Por onde começar",
+        "fundo": "claro",
+        "passos": [
+          {
+            "selo": "Você começa aqui",
+            "meta": "01 · Gratuito · {{negocio.prazoRaioX}}",
+            "titulo": "Raio-X do Posicionamento",
+            "texto": "3 achados sobre o que o seu perfil comunica hoje, e para quem, mais 20 minutos de conversa.",
+            "destaque": true,
+            "cta": {
+              "texto": "Pedir o meu Raio-X",
+              "posicao": "caminho"
+            }
+          },
+          {
+            "meta": "02 · Pago · {{negocio.prazoDiagnostico}}",
+            "titulo": "Diagnóstico de Território",
+            "texto": "A fase “Entender” feita a fundo, com o plano por escrito. Se fizer sentido depois do Raio-X.",
+            "link": {
+              "texto": "Ver o Diagnóstico →",
+              "para": "/diagnostico"
+            }
+          },
+          {
+            "meta": "03 · Projeto sob proposta",
+            "titulo": "Agenda por Evidência",
+            "texto": "As três fases completas, com a jornada implantada e o relatório mensal.",
+            "link": {
+              "texto": "Ver o Diagnóstico e o projeto →",
+              "para": "/diagnostico"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoFaq",
+      "data": {
+        "titulo": "Dúvidas sobre o método",
+        "perguntas": [
+          {
+            "pergunta": "Vou ter que postar todo dia?",
+            "resposta": "Não. O foco não é volume, é o seu perfil falar com o cliente certo. A frequência sai do plano, não de uma regra."
+          },
+          {
+            "pergunta": "O meu mercado é diferente. Funciona na minha cidade?",
+            "resposta": "É por isso que o método começa pelos dados do seu mercado, e não por uma fórmula pronta."
+          },
+          {
+            "pergunta": "Vou ter que virar influenciador?",
+            "resposta": "Não. O que vende é o seu trabalho mostrado para quem ele é. Você não precisa expor a sua vida."
+          },
+          {
+            "pergunta": "Já tentei anúncio e não funcionou. Por que agora seria diferente?",
+            "resposta": "Anúncio amplia o que o perfil já comunica. Se o perfil não fala com o cliente certo, o anúncio leva mais gente errada até ele. Quando fizer sentido, ele entra depois do posicionamento."
+          },
+          {
+            "pergunta": "Em quanto tempo vejo resultado?",
+            "resposta": "Não prometemos prazo de resultado antes de conhecer o seu caso. O diagnóstico sai em {{negocio.prazoDiagnostico}}, e o relatório de cada mês mostra a evolução."
+          }
+        ]
+      }
+    },
+    {
+      "component": "SecaoCtaFinal",
+      "data": {
+        "foto": "/fotos/35.jpg",
+        "titulo": "Veja o método aplicado no seu perfil.",
+        "texto": "Comece pelo Raio-X do Posicionamento: gratuito, com 3 achados sobre o que o seu perfil comunica, e para quem.",
         "cta": {
-          "texto": "Ver isso aplicado no meu perfil",
           "posicao": "fim"
         }
       }

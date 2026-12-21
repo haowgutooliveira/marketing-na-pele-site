@@ -27,3 +27,12 @@ export const ComNota = {
     posicao: 'blog-lista',
   },
 }
+export const ComRotuloEItens = {
+  args: {
+    rotulo: 'Pausa rápida',
+    titulo: 'A agenda oscila. O seu perfil pode estar explicando por quê.',
+    texto: 'Ver o que o meu perfil comunica',
+    itens: ['3 achados sobre o seu perfil', '20 minutos de conversa', 'Gratuito, em até 5 dias úteis'],
+    posicao: 'meio',
+  },
+}

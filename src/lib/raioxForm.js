@@ -98,3 +98,18 @@ export function validar(entrada = {}, { exigirLista = false } = {}) {
   if (!entrada.consentimento) erros.consentimento = 'Marque a autorização para podermos enviar o seu Raio-X.'
   return { ok: Object.keys(erros).length === 0, erros, dados }
 }
+
+// Formulário em 3 etapas (spec raio-x-nova-ui). A ordem dos campos segue a de `validar`.
+export const ETAPAS = [
+  { nome: 'Seu perfil', campos: ['nome', 'insta', 'tipo', 'estilo'] },
+  { nome: 'Seu mercado', campos: ['cidade', 'referencias', 'faturamento', 'dor'] },
+  { nome: 'Contato', campos: ['telefone', 'consentimento'] },
+]
+export const etapaDoCampo = (campo) => ETAPAS.findIndex((e) => e.campos.includes(campo)) + 1
+
+// Só os erros dos campos da etapa n (as regras são as mesmas de `validar`).
+export function validarEtapa(entrada = {}, n, opcoes = {}) {
+  const { erros } = validar(entrada, opcoes)
+  const daEtapa = Object.fromEntries(Object.entries(erros).filter(([c]) => etapaDoCampo(c) === n))
+  return { ok: Object.keys(daEtapa).length === 0, erros: daEtapa }
+}
