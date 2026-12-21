@@ -475,6 +475,30 @@ main:focus { outline: none; }
   .modulo-stage--com-lateral .modulo-stage__in > * { grid-column: 1; justify-self: start; }
   .modulo-stage--com-lateral .modulo-stage__in > .modulo-stage__lateral { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin-top: 0; }
 }
+/* Home nova (docs/specs/home-nova-ui.md): cabeçalho de seção, causa, diferenciais e caminho */
+.cab-home { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 40px; }
+.cab-home h2 { max-width: 18ch; margin-bottom: 0; }
+.cab-home .rotulo { margin-bottom: 18px; }
+.cab-home .lead { max-width: 40ch; margin: 0; color: var(--suave); }
+.cab-home__destaque { color: var(--azul); }
+.secao-causa__grade { display: grid; gap: clamp(40px, 6vw, 96px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
+.secao-causa .rotulo { margin-bottom: 24px; }
+.secao-causa .lead { max-width: 50ch; }
+.secao-causa__itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.secao-causa__item { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; padding: 22px; border: 1px solid #3a3733; border-radius: 6px; color: var(--claro-escuro); }
+.secao-causa__item strong { font: 900 4rem/.85 var(--display); font-stretch: 68%; color: var(--amarelo); }
+.secao-diferenciais { background: var(--claro); }
+.secao-diferenciais .cards-entrega__item { border: 2px solid var(--tinta); }
+.secao-diferenciais .lista-filtro { margin-top: 32px; }
+.secao-diferenciais .lista-filtro__titulo { color: var(--suave); }
+.secao-diferenciais .lista-filtro ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.secao-diferenciais .lista-filtro--nao li { position: relative; padding-left: 44px; background: var(--papel); color: var(--tinta); }
+.secao-diferenciais .lista-filtro--nao li::before { content: '✕'; position: absolute; left: 18px; color: var(--erro); font-weight: 700; }
+.secao-caminho h2 { max-width: 18ch; margin: 18px 0 48px; }
+.secao-caminho .cards-caminho__link { font-weight: 700; }
+.secao-caminho .cards-caminho__passo--destaque .btn--primario { background: var(--tinta); color: var(--branco); }
+.secao-caminho .cards-caminho__passo--destaque .btn--primario:hover { background: var(--tinta); color: var(--branco); box-shadow: 8px 8px 0 var(--azul); }
+.secao-caminho__nota { margin: 32px 0 0; color: #e6eaff; font-size: 1rem; }
 .lista-filtro--nao li { background: transparent; border: 1px solid #3a3733; }
 .passos-num span.passo__rotulo { display: block; margin-bottom: 6px; font: 500 .8rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
 

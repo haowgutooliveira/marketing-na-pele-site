@@ -45,15 +45,16 @@ describe('CF-22 cabeçalho e rodapé', () => {
 
 describe('CF-25 Home', () => {
   // Layout do template (decisão de 11/12/2026): o Stage substitui o hero com pilha de polaroides e a palavra "NA PELE".
-  it('Stage do template, mural de 6 frases, 3 passos e FAQ', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md): dores em 4 cards e o caminho em 3 passos no lugar do mural e do método.
+  it('Stage do template, 4 cards de dor, caminho em 3 passos e FAQ', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage h1').text()).toBe(
       'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
     )
     expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
     expect(w.find('main .modulo-stage h1 .traco').text()).toBe('paga o que o seu trabalho vale.')
-    expect(w.findAll('.mural__frase')).toHaveLength(6)
-    expect(w.findAll('.modulo-texto-imagem ol li')).toHaveLength(3)
+    expect(w.findAll('.cards-dor__card')).toHaveLength(4)
+    expect(w.findAll('.cards-caminho__passo')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
   })
 })

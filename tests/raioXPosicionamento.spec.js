@@ -154,20 +154,15 @@ describe('CF-08: home', () => {
     )
     expect(stage.find('.btn--primario').text()).toBe('Pedir meu Raio-X do Posicionamento')
   })
-  it('a seção de artigos vem logo depois do hero, com 6 cards', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-06): os artigos desceram para depois do caminho, com 3 cards.
+  it('a seção de artigos vem depois do caminho, com 3 cards', async () => {
     await abrir('/')
-    const secoes = [...document.querySelector('main').querySelectorAll(':scope section, :scope > * > section')]
-    const stage = document.querySelector('main .modulo-stage')
-    const artigos = [...document.querySelectorAll('main section')].find((s) =>
-      s.textContent.includes('Marketing de performance para tatuagem, sem rodeio'),
-    )
-    expect(secoes.length).toBeGreaterThan(1)
+    const secoes = [...document.querySelectorAll('main section')]
+    const caminho = document.querySelector('main .secao-caminho')
+    const artigos = secoes.find((s) => s.textContent.includes('Para ler antes de decidir'))
     expect(artigos).toBeDefined()
-    const depoisDoStage = [...document.querySelectorAll('main section')].filter(
-      (s) => s !== stage && !stage.contains(s) && antes(stage, s),
-    )[0]
-    expect(depoisDoStage).toBe(artigos)
-    expect(artigos.querySelectorAll('.card-artigo')).toHaveLength(6)
+    expect(antes(caminho, artigos)).toBe(true)
+    expect(artigos.querySelectorAll('.card-artigo')).toHaveLength(3)
   })
   it('FAQ: "Vocês vão me vender alguma coisa?" cita a conversa de 20 minutos', async () => {
     const w = await abrir('/')
@@ -223,21 +218,23 @@ describe('CI-01: a chamada do concorrente não aparece no site', () => {
 // ---------------------------------------------------------------------------
 const CAUSA = 'não diz para quem ele é'
 
-describe('F2-CF-02: home com a seção da causa depois do mural', () => {
-  it('título, texto e posição entre o mural e o método', async () => {
+describe('F2-CF-02: home com a seção da causa depois das dores', () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-03): as dores viraram cards e o "método" deu lugar ao caminho.
+  it('título, texto e posição entre as dores e o caminho', async () => {
     await abrir('/')
     const secoes = [...document.querySelectorAll('main section')]
-    const mural = document.querySelector('main .mural').closest('section')
+    const dores = document.querySelector('main .secao-dores')
     const causa = secoes.find((s) => s.textContent.includes('É para quem o seu perfil fala.'))
-    const metodo = secoes.find((s) => s.textContent.includes('O método Agenda por Evidência'))
+    const caminho = document.querySelector('main .secao-caminho')
     expect(causa).toBeDefined()
     expect(causa.classList.contains('secao--escura')).toBe(true)
     expect(textoLimpo(causa.querySelector('h2'))).toBe('Não é o seu trabalho. É para quem o seu perfil fala.')
     expect(causa.textContent).toContain(CAUSA)
     expect(causa.textContent).toContain('O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.')
-    const depoisDoMural = secoes.filter((s) => antes(mural, s) && !mural.contains(s))[0]
-    expect(depoisDoMural).toBe(causa)
-    expect(antes(causa, metodo)).toBe(true)
+    expect(causa.textContent).not.toMatch(/\bbio\b|\bfeed\b/i)
+    const depoisDasDores = secoes.filter((s) => antes(dores, s) && !dores.contains(s))[0]
+    expect(depoisDasDores).toBe(causa)
+    expect(antes(causa, caminho)).toBe(true)
   })
   it('o botão leva ao Raio-X e rastreia posicao=causa', async () => {
     const w = await abrir('/')
@@ -369,7 +366,8 @@ describe('F2b-CF-01: /raio-x sem o "como"', () => {
 })
 
 describe('F2b-CF-02: home sem o "como"', () => {
-  it('apoio do hero, H1 intacto e 3 passos novos', async () => {
+  // Nova UI da Home (docs/specs/home-nova-ui.md, CF-05): os 3 passos do método viraram o caminho em 3 passos.
+  it('apoio do hero, H1 intacto e o caminho em 3 passos', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage .lead').text()).toBe(
       'A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.',
@@ -377,12 +375,8 @@ describe('F2b-CF-02: home sem o "como"', () => {
     expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
       'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
     )
-    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
-    expect(passos).toEqual([
-      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir.',
-      'Definimos o posicionamento. Estilo, cliente-alvo e a linguagem do seu perfil.',
-      'Desenhamos a jornada. Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.',
-    ])
+    const passos = w.findAll('.cards-caminho__passo h3').map((h) => h.text())
+    expect(passos).toEqual(['Raio-X do Posicionamento', 'Diagnóstico de Território', 'Agenda por Evidência'])
   })
   it('FAQ do body piercer', async () => {
     const w = await abrir('/')

@@ -82,6 +82,55 @@ export const MODULOS = {
       botao: campo('objeto'),
     },
   },
+  // módulos da Home nova (docs/specs/home-nova-ui.md)
+  SecaoHeroAgenda: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      selos: campo('lista'),
+      agenda: campo('objeto', true),
+    },
+  },
+  SecaoDores: {
+    campos: {
+      titulo: campo('texto', true),
+      destaque: campo('texto', true),
+      lead: campo('texto', true),
+      frases: campo('lista', true),
+    },
+  },
+  SecaoCausa: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      texto: campo('texto', true),
+      cta: campo('objeto'),
+      itens: campo('lista'),
+    },
+  },
+  SecaoDiferenciais: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      itens: campo('lista', true),
+      sem: campo('objeto'),
+    },
+  },
+  SecaoCaminho: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      passos: campo('lista', true),
+      nota: campo('texto'),
+    },
+  },
   SecaoCtaFinal: {
     campos: {
       foto: campo('texto', true),

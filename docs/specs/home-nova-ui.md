@@ -47,29 +47,29 @@ logo depois, mural, causa, "método em 3 passos", FAQ e CTA. A /auditoria-UX da 
 - Reutilizados: CardsDor, CardsEntrega, ListaFiltro, SecaoArtigosDestaque, SecaoFaq, SecaoCtaFinal, CtaButton.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-K1] `AgendaComparativa` — Testes: começa no 1º estado (botão com `aria-pressed="true"`, legenda e células
+- [x] [CF-K1] `AgendaComparativa` — Testes: começa no 1º estado (botão com `aria-pressed="true"`, legenda e células
   marcadas do estado 1); clicar no 2º troca `aria-pressed`, a legenda e as células; grade `aria-hidden`.
-- [ ] [CF-K2] `CardsCaminho` — Testes: `ol` com um `li` por passo, selo só no passo que tem, classe de destaque,
+- [x] [CF-K2] `CardsCaminho` — Testes: `ol` com um `li` por passo, selo só no passo que tem, classe de destaque,
   slot `acao` recebe o passo e o índice.
-- [ ] [CF-K3] `ModuloStage` com `selos` e lateral — Testes: renderiza `ul` de selos e `.modulo-stage__lateral` com o
+- [x] [CF-K3] `ModuloStage` com `selos` e lateral — Testes: renderiza `ul` de selos e `.modulo-stage__lateral` com o
   conteúdo do slot e a classe `modulo-stage--com-lateral`; sem eles o HTML é idêntico ao de antes.
-- [ ] [CF-01] Hero da Home — Testes: H1, rótulo, apoio e botão de hoje; 3 selos; cartão "Sua agenda do mês" com os
+- [x] [CF-01] Hero da Home — Testes: H1, rótulo, apoio e botão de hoje; 3 selos; cartão "Sua agenda do mês" com os
   2 estados e a nota "Ilustração · não é um resultado prometido"; foto de fundo mantida.
-- [ ] [CF-02] Dores — Testes: seção "Você já pensou isso?" logo depois do hero, com 4 `.cards-dor__card`.
-- [ ] [CF-03] Causa — Testes: depois das dores; H2 de hoje; contém "não diz para quem ele é" e a frase do Raio-X;
+- [x] [CF-02] Dores — Testes: seção "Você já pensou isso?" logo depois do hero, com 4 `.cards-dor__card`.
+- [x] [CF-03] Causa — Testes: depois das dores; H2 de hoje; contém "não diz para quem ele é" e a frase do Raio-X;
   3 itens numerados; CTA "Ver para quem o meu perfil fala" com `posicao=causa`.
-- [ ] [CF-04] Por que a gente — Testes: H2 "Não é agência genérica. É marketing feito para tatuagem."; 3 cards; lista
+- [x] [CF-04] Por que a gente — Testes: H2 "Não é agência genérica. É marketing feito para tatuagem."; 3 cards; lista
   "nao" com 3 itens.
-- [ ] [CF-05] Caminho — Testes: 3 passos na ordem Raio-X → Diagnóstico → Agenda por Evidência; prazos vindos de
+- [x] [CF-05] Caminho — Testes: 3 passos na ordem Raio-X → Diagnóstico → Agenda por Evidência; prazos vindos de
   `negocio`; só o 1º tem o selo "Você começa aqui" e o CTA ao /raio-x (`posicao=caminho`); links para /diagnostico e
   /metodo; nota "Não há obrigação".
-- [ ] [CF-06] Artigos depois do caminho — Testes: "Para ler antes de decidir" com 3 cards, depois do caminho e antes
+- [x] [CF-06] Artigos depois do caminho — Testes: "Para ler antes de decidir" com 3 cards, depois do caminho e antes
   do FAQ.
-- [ ] [CF-07] Ordem das seções — Testes: hero, dores, causa, diferenciais, caminho, artigos, FAQ, CTA final; os
+- [x] [CF-07] Ordem das seções — Testes: hero, dores, causa, diferenciais, caminho, artigos, FAQ, CTA final; os
   testes antigos da Home e o golden de "/" atualizados de propósito.
-- [ ] [CI-01] Copy proibida — Testes: a Home renderizada não contém bio/feed, "auditamos", "engajamento",
+- [x] [CI-01] Copy proibida — Testes: a Home renderizada não contém bio/feed, "auditamos", "engajamento",
   "referências", "lotar", "R$", "à mão", "nossa equipe".
-- [ ] [CI-02] Movimento reduzido — Testes: o CSS desliga a transição da agenda em `prefers-reduced-motion`.
-- [ ] [CI-03] Conteúdo inválido — Testes: `validarPagina` recusa `SecaoCaminho` sem `passos` e `SecaoHeroAgenda` sem
+- [x] [CI-02] Movimento reduzido — Testes: o CSS desliga a transição da agenda em `prefers-reduced-motion`.
+- [x] [CI-03] Conteúdo inválido — Testes: `validarPagina` recusa `SecaoCaminho` sem `passos` e `SecaoHeroAgenda` sem
   `agenda`, apontando o campo.
-- [ ] [CI-04] Acessibilidade — Testes: o axe da Home continua sem violações; um só H1.
+- [x] [CI-04] Acessibilidade — Testes: o axe da Home continua sem violações; um só H1.
