@@ -7,3 +7,4 @@ dist
 coverage
 storybook-static
 public/_img
+public/og

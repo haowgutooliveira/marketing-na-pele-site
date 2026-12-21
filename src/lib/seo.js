@@ -5,6 +5,9 @@ export const montarUrl = ({ site, base }, caminho) => {
   return `${site}${base}${p}/`
 }
 
+// Imagem de compartilhamento (gerada por scripts/og.js em public/og/): URL absoluta, como os robôs das redes exigem.
+export const urlImagemOg = ({ site, base }, nome = 'padrao') => `${site}${base}/og/${nome}.jpg`
+
 export const schemaOrganizacao = (cfg) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -23,6 +26,7 @@ export const schemaArtigo = (a, cfg) => ({
   author: { '@type': 'Person', name: 'Guto Oliveira' },
   publisher: { '@type': 'Organization', name: negocio.nome },
   mainEntityOfPage: montarUrl(cfg, `/blog/${a.slug}`),
+  ...(a.imagem ? { image: a.imagem } : {}),
 })
 
 export const schemaFaq = (faq = []) =>

@@ -29,8 +29,8 @@ export const ComRotulo = {
   args: {
     nivel: 1,
     rotulo: 'Marketing de performance para tatuagem',
-    titulo: 'Agenda previsível com o cliente que',
-    destaque: 'paga o que o seu trabalho vale.',
+    titulo: 'Agenda Cheia e Previsível com o Cliente que',
+    destaque: 'Paga o que o Seu Trabalho Vale.',
   },
 }
 

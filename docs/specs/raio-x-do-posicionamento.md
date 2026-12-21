@@ -13,7 +13,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 
 ## Fluxo do usuário
 1. O visitante chega pelo Google em um artigo do blog.
-2. Ele vê três CTAs, com copy de acordo com o pilar do artigo: uma linha discreta logo depois do "Em 30 segundos", um banner no meio do texto e outro no fim.
+2. Ele vê três CTAs, com copy de acordo com o pilar do artigo: uma linha discreta logo depois do "Resumo em 30 segundos", um banner no meio do texto e outro no fim.
 3. Ao clicar, abre `/raio-x?de=<slug>`, a mesma rota de hoje.
 4. O formulário é o mesmo (mesmos campos e validação). Ele grava o lead no Supabase e abre o WhatsApp com a mensagem "Oi! Quero meu Raio-X do Posicionamento."
 5. Na listagem `/blog` e nas páginas de pilar, um banner entra depois da 1ª fileira (3 cards).
@@ -25,7 +25,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 - **Prazo:** 5 dias úteis. Muda o valor de `negocio.prazoRaioX`, e o marcador continua o mesmo.
 - **Formulário:** igual ao atual (campos, regras, Supabase e Google Places). Mudam só os textos: o botão e a mensagem do WhatsApp.
 - **Medição:** os eventos continuam `iniciar_raio_x`, `enviar_raio_x` e `clique_cta`, e o `clique_cta` ganha os valores de `posicao` `topo-artigo` e `blog-lista`.
-- **CTAs do blog:** (a) uma linha discreta com link depois do "Em 30 segundos"; (b) banners no meio e no fim, com título e botão por pilar; (c) um banner na `/blog` e nas páginas de pilar, depois da 1ª fileira.
+- **CTAs do blog:** (a) uma linha discreta com link depois do "Resumo em 30 segundos"; (b) banners no meio e no fim, com título e botão por pilar; (c) um banner na `/blog` e nas páginas de pilar, depois da 1ª fileira.
 - **Home:** a copy é ajustada para "marketing de performance para tatuagem", e a seção de artigos sobe e mostra 6 artigos.
 - **Diagnóstico:** a página é reescrita (a coluna gratuita passa a ser o Raio-X do Posicionamento), com copy feita pelas skills Beto Altenhofen e Boduch.
 - **Copy:** todo texto novo foi gerado com as skills Beto Altenhofen (Copy Camp) e Robert Boduch (headlines), sem prometer agenda cheia nem resultado.
@@ -56,7 +56,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 
 ### Home
 - **Rótulo:** Marketing de performance para tatuagem
-- **H1:** Agenda previsível com o cliente que **paga o que o seu trabalho vale.**
+- **H1:** Agenda Cheia e Previsível com o Cliente que **Paga o que o Seu Trabalho Vale.**
 - **Apoio:** A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público provou que engaja. Sem palpite, sem postar por postar.
 - **CTA hero:** Pedir meu Raio-X do Posicionamento · link secundário "Ver como funciona"
 - **Seção de artigos (logo depois do hero, 6 cards):** "Marketing de performance para tatuagem, sem rodeio" · link "Ver todos os artigos →"
@@ -176,7 +176,7 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 
 ## Fora do escopo (registrado)
 - SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
-- Artigos ("Em 30 segundos" com a causa): próxima spec.
+- Artigos ("Resumo em 30 segundos" com a causa): próxima spec.
 
 ---
 
@@ -201,7 +201,7 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
 ## Copy proposta (v3)
 
 ### `/raio-x`
-- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
+- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem Paga o que o Seu Trabalho Vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
 - **Título do bloco lateral:** *O que você recebe* → **Por que pedir o seu Raio-X**
 - **Os 3 itens, como motivos:**
   1. **Entender por que o cliente certo não te chama** / Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.
@@ -217,7 +217,7 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
   2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.
   3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.
 - **FAQ "Funciona para body piercer e estúdio?":** igual ao `/raio-x`.
-- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.
+- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.
 
 ### `/metodo`
 - **Apoio do topo:** A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.

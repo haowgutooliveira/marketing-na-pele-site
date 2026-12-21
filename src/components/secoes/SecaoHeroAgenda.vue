@@ -1,6 +1,6 @@
 <script setup>
-// Abertura da Home: o ModuloStage (foto de fundo, título, apoio, CTA e selos) com a AgendaComparativa na coluna
-// lateral (módulo de seção de src/lib/paginas.js).
+// Abertura da Home: o ModuloStage (foto de fundo, título, apoio, CTA e selos). A promessa ocupa a largura toda;
+// a AgendaComparativa na coluna lateral é opcional e a Home não a usa mais (módulo de seção de src/lib/paginas.js).
 import { computed } from 'vue'
 import ModuloStage from '../base/ModuloStage.vue'
 import AgendaComparativa from '../base/AgendaComparativa.vue'
@@ -15,7 +15,7 @@ const props = defineProps({
   cta: { type: Object, default: null },
   link: { type: Object, default: null },
   selos: { type: Array, default: () => [] },
-  agenda: { type: Object, required: true }, // props da AgendaComparativa: { titulo, estados, nota? }
+  agenda: { type: Object, default: null }, // props da AgendaComparativa: { titulo, estados, nota? }
 })
 const stage = computed(() => {
   const { agenda, ...resto } = props // eslint-disable-line no-unused-vars
@@ -24,5 +24,6 @@ const stage = computed(() => {
 </script>
 
 <template>
-  <ModuloStage v-bind="stage"><AgendaComparativa v-bind="agenda" /></ModuloStage>
+  <ModuloStage v-if="agenda" v-bind="stage" class="hero-home"><AgendaComparativa v-bind="agenda" /></ModuloStage>
+  <ModuloStage v-else v-bind="stage" class="hero-home" />
 </template>

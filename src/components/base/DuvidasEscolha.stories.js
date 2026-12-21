@@ -22,7 +22,7 @@ export const CincoDuvidas = {
       {
         texto: 'Chega muita gente que só quer saber o preço.',
         secao: 'Quem é o seu cliente ideal',
-        resposta: 'Fica claro quem paga o que o seu trabalho vale.',
+        resposta: 'Fica claro quem Paga o que o Seu Trabalho Vale.',
       },
       {
         texto: 'Pedem orçamento e depois somem.',

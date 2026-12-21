@@ -49,10 +49,10 @@ describe('CF-25 Home', () => {
   it('Stage do template, 4 cards de dor, caminho em 3 passos e FAQ', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage h1').text()).toBe(
-      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
     expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
-    expect(w.find('main .modulo-stage h1 .traco').text()).toBe('paga o que o seu trabalho vale.')
+    expect(w.find('main .modulo-stage h1 .traco').text()).toBe('Paga o que o Seu Trabalho Vale.')
     expect(w.findAll('.cards-dor__card')).toHaveLength(4)
     expect(w.findAll('.cards-caminho__passo')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
@@ -81,7 +81,7 @@ describe('CF-27 Artigo', () => {
     expect(w.findAll('h1')).toHaveLength(1)
     expect(w.find('.artigo-hero nav[aria-label]').exists()).toBe(true)
     expect(w.find('.artigo-hero .hero-escuro__lateral img').attributes('alt').length).toBeGreaterThan(8)
-    expect(w.find('[data-teste="resumo"]').text()).toContain('Em 30 segundos')
+    expect(w.find('[data-teste="resumo"]').text()).toContain('Resumo em 30 segundos')
     expect(w.find('.toc').exists()).toBe(true)
     const ctas = w.findAll('.banner-cta a, [data-teste="cta-fim"] a.btn--primario')
     expect(ctas.length).toBe(2)

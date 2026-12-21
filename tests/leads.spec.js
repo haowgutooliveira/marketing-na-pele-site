@@ -132,6 +132,10 @@ describe('salvarLead (CF-02, CI-02, CI-04, CI-07)', () => {
 })
 
 describe('configSupabase (CI-06)', () => {
+  it('CI-07: no ambiente de teste não lê o Supabase do .env (setup zera as variáveis)', () => {
+    expect(configSupabase()).toBeNull()
+  })
+
   it('lê URL e chave das variáveis VITE_SUPABASE_*', () => {
     expect(configSupabase({ VITE_SUPABASE_URL: 'https://abc.supabase.co', VITE_SUPABASE_ANON_KEY: 'k' })).toEqual({
       url: 'https://abc.supabase.co',

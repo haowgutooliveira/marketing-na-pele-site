@@ -32,7 +32,7 @@ A /auditoria-UX (nota laranja ao lado das pranchetas) apontou:
 1. Hero escuro: trilha "Blog / tema" (sem repetir o título), H1, autor, data e minutos; a capa fica ao lado do texto.
 2. Coluna lateral (fixa no desktop): barra "Você leu N%", sumário com o tópico atual e o convite curto ao Raio-X
    (`cta-topo`, `posicao: topo-artigo`).
-3. Texto: "Em 30 segundos", corpo, "Pausa rápida" no meio (faixa azul com a pergunta do tema e o que a pessoa recebe,
+3. Texto: "Resumo em 30 segundos", corpo, "Pausa rápida" no meio (faixa azul com a pergunta do tema e o que a pessoa recebe,
    `posicao: meio`) e o autor.
 4. "Depois da leitura" (`cta-fim`): a escada em 4 passos com "Você está aqui" na leitura (Ler e entender, Raio-X,
    Diagnóstico de Território, Agenda por Evidência) e o botão do tema (`posicao: fim`).

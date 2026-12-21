@@ -25,7 +25,11 @@
           "texto": "Ver para que serve o plano",
           "para": "/diagnostico#duvidas"
         },
-        "selos": ["Por escrito, em {{negocio.prazoDiagnostico}}", "Explicado em conversa", "O plano é seu"],
+        "selos": [
+          "Por escrito, em {{negocio.prazoDiagnostico}}",
+          "Explicado em conversa",
+          "O plano é seu"
+        ],
         "documento": {
           "selo": "Entrega em {{negocio.prazoDiagnostico}}",
           "para": "Preparado para: o seu estúdio",
@@ -61,7 +65,7 @@
           {
             "texto": "Chega muita gente que só quer saber o preço.",
             "secao": "Quem é o seu cliente ideal",
-            "resposta": "Fica claro quem é o cliente que paga o que o seu trabalho vale, e como o seu perfil fala com ele."
+            "resposta": "Fica claro quem é o cliente que Paga o que o Seu Trabalho Vale, e como o seu perfil fala com ele."
           },
           {
             "texto": "Pedem orçamento e depois somem.",
@@ -128,7 +132,7 @@
           "itens": [
             "Você tem trabalho de qualidade e demanda, mas a agenda é irregular",
             "Você quer saber o que postar com base no cliente, e não no palpite",
-            "Você quer atrair quem paga o que o seu trabalho vale"
+            "Você quer atrair quem Paga o que o Seu Trabalho Vale"
           ]
         },
         "nao": {

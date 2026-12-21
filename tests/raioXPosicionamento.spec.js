@@ -131,13 +131,13 @@ describe('CF-07 / CI-04: banner na listagem do blog', () => {
     expect(document.querySelectorAll('main .banner-cta')).toHaveLength(1)
   })
   for (const pilar of ['agenda', 'autoridade-e-posicionamento']) {
-    it(`/blog/pilar/${pilar} (3 artigos ou menos): o banner aparece uma vez, depois da lista`, async () => {
+    it(`/blog/pilar/${pilar} (página de tema): o banner aparece uma vez, depois da lista`, async () => {
       await abrir(`/blog/pilar/${pilar}`)
       const banners = document.querySelectorAll('main .banner-cta')
       expect(banners).toHaveLength(1)
       expect(banners[0].matches('[data-teste="cta-lista"]')).toBe(true)
       const cards = [...document.querySelectorAll('main #tema .card-artigo')] // a hero fixa também tem um cartão
-      expect(cards.length).toBeLessThanOrEqual(3)
+      expect(cards.length).toBeGreaterThan(0)
       expect(antes(cards.at(-1), banners[0])).toBe(true)
     })
   }
@@ -149,7 +149,7 @@ describe('CF-08: home', () => {
     const stage = w.find('main .modulo-stage')
     expect(stage.find('.rotulo').text()).toBe('Marketing de performance para tatuagem')
     expect(textoLimpo(stage.find('h1').element)).toBe(
-      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
     expect(stage.find('.btn--primario').text()).toBe('Pedir meu Raio-X do Posicionamento')
   })
@@ -247,7 +247,7 @@ describe('F2-CF-02: home com a seção da causa depois das dores', () => {
   it('o hero da home não muda', async () => {
     const w = await abrir('/')
     expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
-      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
   })
 })
@@ -372,7 +372,7 @@ describe('F2b-CF-02: home sem o "como"', () => {
       'A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.',
     )
     expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
-      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
     const passos = w.findAll('.cards-caminho__passo h3').map((h) => h.text())
     expect(passos).toEqual(['Raio-X do Posicionamento', 'Diagnóstico de Território', 'Agenda por Evidência'])
@@ -417,7 +417,7 @@ describe('F2b-CF-05: SEO e botão do pilar', () => {
   it('descrições de SEO da home, /metodo e /diagnostico', async () => {
     await abrir('/')
     expect(descricao()).toBe(
-      'Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Marketing de performance para tatuadores, body piercers e estúdios. Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
     document.head.innerHTML = ''
     await abrir('/metodo')

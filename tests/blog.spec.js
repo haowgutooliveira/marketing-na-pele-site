@@ -66,3 +66,45 @@ describe('lerArtigo (CF-05)', () => {
     expect(() => lerArtigo('# só texto')).toThrow(/frontmatter/i)
   })
 })
+
+describe('mídia no artigo: imagem, vídeo e link interno', () => {
+  const base = `---
+titulo: T
+slug: t
+---
+Texto.
+
+![Mãos tatuadas em fundo escuro](/fotos/17.jpg "Legenda da foto")
+
+::youtube[eYZrkWYhWVQ] Vídeo sobre o mercado de tatuagem
+
+Veja [outro artigo](/blog/tatuador-nichado) e [um site](https://exemplo.com).
+`
+  const { html } = lerArtigo(base)
+  it('imagem vira figure com picture AVIF/WebP, alt e legenda, sem <p> em volta', () => {
+    expect(html).toContain('<figure class="artigo-foto"><picture>')
+    expect(html).toContain('type="image/avif"')
+    expect(html).toContain('alt="Mãos tatuadas em fundo escuro"')
+    expect(html).toContain('<figcaption>Legenda da foto</figcaption>')
+    expect(html).not.toMatch(/<p>\s*<figure/)
+  })
+  it('SVG (infográfico) recebe a classe própria, sem recorte', () => {
+    const { html: h } = lerArtigo('---\nslug: x\n---\n![Infográfico](/infograficos/a.svg "Legenda")\n')
+    expect(h).toContain('class="artigo-foto artigo-foto--info"')
+  })
+  it('recusa imagem sem texto alternativo', () => {
+    expect(() => lerArtigo('---\nslug: x\n---\n![](/fotos/17.jpg)\n')).toThrow(/alternativo/)
+  })
+  it('vídeo vira iframe youtube-nocookie lazy, com título e legenda', () => {
+    expect(html).toContain('src="https://www.youtube-nocookie.com/embed/eYZrkWYhWVQ"')
+    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('<figcaption>Vídeo sobre o mercado de tatuagem</figcaption>')
+  })
+  it('recusa ID de vídeo inválido (evita injeção)', () => {
+    expect(() => lerArtigo('---\nslug: x\n---\n::youtube[a"><script>] x\n')).toThrow(/inválido/)
+  })
+  it('link interno ganha base e barra final; externo fica como está', () => {
+    expect(html).toContain('href="/blog/tatuador-nichado/"')
+    expect(html).toContain('href="https://exemplo.com"')
+  })
+})

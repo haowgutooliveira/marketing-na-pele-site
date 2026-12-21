@@ -3,7 +3,7 @@
 exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 {
   "canonical": "https://haowgutooliveira.github.io/",
-  "description": "Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.",
+  "description": "Marketing de performance para tatuadores, body piercers e estúdios. Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.",
   "jsonld": [
     "{"@context":"https://schema.org","@type":"Organization","name":"Marketing na Pele","url":"https://haowgutooliveira.github.io/","sameAs":["https://instagram.com/mktnapele"],"description":"Marketing de performance Para tatuadores, body piercers e estúdios de tatuagem de tatuagem."}",
   ],
@@ -14,13 +14,13 @@ exports[`Golden das telas > HTML e metadados de / não mudam > head 1`] = `
 
 exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="modulo-stage modulo-stage--com-lateral" aria-labelledby="v-0">
+  <section class="modulo-stage hero-home" aria-labelledby="v-0">
     <picture>
       <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
     <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">Marketing de performance para tatuagem</span>
-      <h1 id="v-0">Agenda previsível com o cliente que <span class="traco">paga o que o seu trabalho vale.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
+      <h1 id="v-0">Agenda Cheia e Previsível com o Cliente que <span class="traco">Paga o que o Seu Trabalho Vale.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
       <p class="lead">A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Pedir meu Raio-X do Posicionamento</a><a href="/metodo" class="btn btn--secundario">Ver como funciona</a></div>
       <ul class="modulo-stage__selos">
@@ -28,23 +28,6 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
         <li>Sem virar influenciador</li>
         <li>Começa grátis</li>
       </ul>
-      <div class="modulo-stage__lateral">
-        <div class="agenda-comp agenda-comp--estado-1">
-          <div class="agenda-comp__topo">
-            <p class="agenda-comp__titulo">Sua agenda do mês</p>
-            <div class="agenda-comp__botoes" role="group" aria-label="Comparar: Sua agenda do mês"><button type="button" class="agenda-comp__botao" aria-pressed="true">Hoje</button><button type="button" class="agenda-comp__botao" aria-pressed="false">Com o perfil certo</button></div>
-          </div>
-          <div class="agenda-comp__grade" aria-hidden="true">
-            <div class="agenda-comp__linha agenda-comp__linha--dias"><span></span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
-            <div class="agenda-comp__linha"><span>Sem 1</span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span></div>
-            <div class="agenda-comp__linha"><span>Sem 2</span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span></div>
-            <div class="agenda-comp__linha"><span>Sem 3</span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span></div>
-            <div class="agenda-comp__linha"><span>Sem 4</span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia"></span><span class="agenda-comp__dia agenda-comp__dia--marcado"></span><span class="agenda-comp__dia"></span></div>
-          </div>
-          <div class="agenda-comp__legenda" role="status"><strong>Semana cheia, semana vazia.</strong><span>Depende de indicação e de quem aparecer. Não dá para planejar o mês.</span></div>
-          <p class="agenda-comp__nota">Ilustração · não é um resultado prometido</p>
-        </div>
-      </div>
     </div>
   </section>
   <section class="secao secao-dores">
@@ -165,6 +148,30 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
         <article class="card-artigo">
           <div class="foto" style="aspect-ratio: 4/3;">
             <picture>
+              <source type="image/avif" srcset="/_img/fotos/artigo/bio-instagram-tatuador-capa-480.avif 480w, /_img/fotos/artigo/bio-instagram-tatuador-capa-960.avif 960w, /_img/fotos/artigo/bio-instagram-tatuador-capa-1066.avif 1066w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/artigo/bio-instagram-tatuador-capa-480.webp 480w, /_img/fotos/artigo/bio-instagram-tatuador-capa-960.webp 960w, /_img/fotos/artigo/bio-instagram-tatuador-capa-1066.webp 1066w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/artigo/bio-instagram-tatuador-capa.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Instagram que converte</p>
+          <h3><a href="/blog/bio-instagram-tatuador" class="">Bio do Instagram para tatuador: o que ela diz antes do feed</a></h3>
+          <p>A bio do Instagram do tatuador é lida antes de qualquer post e decide quem manda Direct. Veja o que ela precisa dizer, exemplos comparados e como montar a sua.</p>
+          <p class="meta">16 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
+              <source type="image/avif" srcset="/_img/fotos/artigo/faturamento-tatuador-capa-480.avif 480w, /_img/fotos/artigo/faturamento-tatuador-capa-960.avif 960w, /_img/fotos/artigo/faturamento-tatuador-capa-1440.avif 1440w, /_img/fotos/artigo/faturamento-tatuador-capa-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/webp" srcset="/_img/fotos/artigo/faturamento-tatuador-capa-480.webp 480w, /_img/fotos/artigo/faturamento-tatuador-capa-960.webp 960w, /_img/fotos/artigo/faturamento-tatuador-capa-1440.webp 1440w, /_img/fotos/artigo/faturamento-tatuador-capa-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/artigo/faturamento-tatuador-capa.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
+          <h3><a href="/blog/faturamento-tatuador" class="">Faturamento do tatuador: o que separa quem cresce todo ano de quem oscila</a></h3>
+          <p>O faturamento do tatuador oscila porque o mês fraco é previsível e a reação chega tarde. Veja o que quem cresce todo ano decide nos meses fortes, antes de precisar.</p>
+          <p class="meta">17 min de leitura</p>
+        </article>
+        <article class="card-artigo">
+          <div class="foto" style="aspect-ratio: 4/3;">
+            <picture>
               <source type="image/avif" srcset="/_img/fotos/17-480.avif 480w, /_img/fotos/17-960.avif 960w, /_img/fotos/17-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
               <source type="image/webp" srcset="/_img/fotos/17-480.webp 480w, /_img/fotos/17-960.webp 960w, /_img/fotos/17-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/17.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
             </picture>
@@ -172,30 +179,6 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
           <p class="card-artigo__pilar">Agenda cheia e previsível</p>
           <h3><a href="/blog/como-nao-depender-de-indicacao-tatuador" class="">Como não depender de indicação: o que um mês silencioso faz ao seu faturamento</a></h3>
           <p>Como não depender de indicação como tatuador começa por entender o que acontece ao seu faturamento quando um mês de boca a boca some. Leia o diagnóstico completo.</p>
-          <p class="meta">14 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/01-480.avif 480w, /_img/fotos/01-960.avif 960w, /_img/fotos/01-1067.avif 1067w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/01-480.webp 480w, /_img/fotos/01-960.webp 960w, /_img/fotos/01-1067.webp 1067w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/01.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Cliente certo e preço</p>
-          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem, e por que a conta não é o seu problema</a></h3>
-          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula, é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
-          <p class="meta">15 min de leitura</p>
-        </article>
-        <article class="card-artigo">
-          <div class="foto" style="aspect-ratio: 4/3;">
-            <picture>
-              <source type="image/avif" srcset="/_img/fotos/39-480.avif 480w, /_img/fotos/39-960.avif 960w, /_img/fotos/39-1440.avif 1440w, /_img/fotos/39-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw">
-              <source type="image/webp" srcset="/_img/fotos/39-480.webp 480w, /_img/fotos/39-960.webp 960w, /_img/fotos/39-1440.webp 1440w, /_img/fotos/39-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img style="object-position: 50% 50%;" src="/fotos/39.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="card-artigo__pilar">Agenda cheia e previsível</p>
-          <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
-          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos, e o que fazer com cada um.</p>
           <p class="meta">14 min de leitura</p>
         </article>
       </div>
@@ -334,7 +317,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
         <div class="duvidas-escolha__opcoes" role="group" aria-label="Qual destas dúvidas é a sua hoje?"><button type="button" class="duvidas-escolha__opcao" aria-pressed="true"><span><b class="duvidas-escolha__ordem">01</b>“Chega muita gente que só quer saber o preço.”</span><span class="duvidas-escolha__seta" aria-hidden="true">→</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">02</b>“Pedem orçamento e depois somem.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">03</b>“Não sei o que postar esta semana.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">04</b>“Tem mês cheio e mês vazio.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span><b class="duvidas-escolha__ordem">05</b>“Já tentei de tudo e não sei o que funciona.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button></div>
         <div class="duvidas-escolha__painel" role="status"><span class="duvidas-escolha__rotulo">A resposta está em</span>
           <p class="duvidas-escolha__ref-atual"><strong class="duvidas-escolha__n">01</strong><strong class="duvidas-escolha__secao">Quem é o seu cliente ideal</strong></p>
-          <p class="duvidas-escolha__resposta">Fica claro quem é o cliente que paga o que o seu trabalho vale, e como o seu perfil fala com ele.</p>
+          <p class="duvidas-escolha__resposta">Fica claro quem é o cliente que Paga o que o Seu Trabalho Vale, e como o seu perfil fala com ele.</p>
           <div class="duvidas-escolha__trilha" aria-hidden="true"><i class="duvidas-escolha__trilha--ativa"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
         </div>
       </div>
@@ -377,7 +360,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
           <ul>
             <li>Você tem trabalho de qualidade e demanda, mas a agenda é irregular</li>
             <li>Você quer saber o que postar com base no cliente, e não no palpite</li>
-            <li>Você quer atrair quem paga o que o seu trabalho vale</li>
+            <li>Você quer atrair quem Paga o que o Seu Trabalho Vale</li>
           </ul>
         </div>
         <div class="lista-filtro lista-filtro--nao">
