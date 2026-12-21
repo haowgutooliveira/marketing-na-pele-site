@@ -276,9 +276,9 @@ Status: **APROVADO em 2026-12-21** (decisões abaixo, dadas pelo Guto)
 - **Fora de escopo:** criar ou hospedar o e-book; automatizar o envio; mexer na planilha ou no Supabase (não há mudança de schema: a faixa já é salva).
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [F3-CF-01] Sem "feito à mão": rótulo, notas dos banners (blog, pilar), FAQ, SEO do `/raio-x` e exemplo da story. Testes: textos novos; guarda "à mão" nas páginas `/`, `/raio-x`, `/blog`, pilar e `/obrigado`.
-- [ ] [F3-CF-02] Para quem é o Raio-X. Testes: linha no aside; FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?".
-- [ ] [F3-CF-03] Triagem na lib: `foraDoPerfil(faturamento)` verdadeiro só para `FATURAMENTOS[0]`. Testes unitários.
-- [ ] [F3-CF-04] Tela de agradecimento da triagem. Testes: lead salvo com a faixa; tela diferente (sem `ol`, sem WhatsApp, sem "Raio-X"/e-book); formulário some; evento `enviar_raio_x_triagem` e não `enviar_raio_x`.
-- [ ] [F3-CI-01] Faixas acima seguem o fluxo de hoje (tela com 3 passos e `enviar_raio_x`). Triagem sem Supabase configurado e com falha no salvamento (mostra o erro, não o agradecimento). Honeypot continua sem gravar nem medir.
-- [ ] [F3-CI-02] Goldens (`/raio-x` não tem) e a11y. `/` e outros sem mudança de HTML.
+- [x] [F3-CF-01] Sem "feito à mão": rótulo, notas dos banners (blog, pilar), FAQ, SEO do `/raio-x` e exemplo da story. Testes: textos novos; guarda "à mão" nas páginas `/`, `/raio-x`, `/blog`, pilar e `/obrigado`.
+- [x] [F3-CF-02] Para quem é o Raio-X. Testes: linha no aside; FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?".
+- [x] [F3-CF-03] Triagem na lib: `foraDoPerfil(faturamento)` verdadeiro só para `FATURAMENTOS[0]`. Testes unitários.
+- [x] [F3-CF-04] Tela de agradecimento da triagem. Testes: lead salvo com a faixa; tela diferente (sem `ol`, sem WhatsApp, sem "Raio-X"/e-book); formulário some; evento `enviar_raio_x_triagem` e não `enviar_raio_x`.
+- [x] [F3-CI-01] Faixas acima seguem o fluxo de hoje (tela com 3 passos e `enviar_raio_x`). Triagem sem Supabase configurado e com falha no salvamento (mostra o erro, não o agradecimento). Honeypot continua sem gravar nem medir.
+- [x] [F3-CI-02] Goldens (`/raio-x` não tem) e a11y. `/` e outros sem mudança de HTML.
