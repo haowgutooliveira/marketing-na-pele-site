@@ -60,6 +60,8 @@ describe('RaioXForm: caminho feliz (CF-08)', () => {
     expect(w.find('[data-teste="sucesso"]').exists()).toBe(true)
     expect(w.findAll('[data-teste="sucesso"] ol li')).toHaveLength(3)
     expect(w.text()).toContain('5 dias úteis')
+    expect(w.find('[data-teste="sucesso"] ol li:first-child').text()).toBe('Envie a mensagem abaixo para a gente.')
+    expect(w.find('[data-teste="sucesso"]').text()).not.toContain('Guto')
     expect(w.find('[data-teste="sucesso"] ol li:last-child').text()).toBe(
       'Você recebe os 3 achados e marcamos uma conversa de 20 minutos.',
     )

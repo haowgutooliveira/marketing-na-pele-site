@@ -214,3 +214,111 @@ describe('CI-01: a chamada do concorrente não aparece no site', () => {
     }
   })
 })
+
+// ---------------------------------------------------------------------------
+// Fase 2: copy de posicionamento ("para quem o seu perfil fala")
+// ---------------------------------------------------------------------------
+const CAUSA = 'não diz para quem ele é'
+
+describe('F2-CF-02: home com a seção da causa depois do mural', () => {
+  it('título, texto e posição entre o mural e o método', async () => {
+    await abrir('/')
+    const secoes = [...document.querySelectorAll('main section')]
+    const mural = document.querySelector('main .mural').closest('section')
+    const causa = secoes.find((s) => s.textContent.includes('É para quem o seu perfil fala.'))
+    const metodo = secoes.find((s) => s.textContent.includes('O método Agenda por Evidência'))
+    expect(causa).toBeDefined()
+    expect(causa.classList.contains('secao--escura')).toBe(true)
+    expect(textoLimpo(causa.querySelector('h2'))).toBe('Não é o seu trabalho. É para quem o seu perfil fala.')
+    expect(causa.textContent).toContain(CAUSA)
+    expect(causa.textContent).toContain('O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.')
+    const depoisDoMural = secoes.filter((s) => antes(mural, s) && !mural.contains(s))[0]
+    expect(depoisDoMural).toBe(causa)
+    expect(antes(causa, metodo)).toBe(true)
+  })
+  it('o botão leva ao Raio-X e rastreia posicao=causa', async () => {
+    const w = await abrir('/')
+    const sec = w.findAll('main section').find((s) => s.text().includes('É para quem o seu perfil fala.'))
+    const a = sec.find('a')
+    expect(a.text()).toBe('Ver para quem o meu perfil fala')
+    expect(a.attributes('href')).toBe('/raio-x')
+    await a.trigger('click')
+    expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'causa', origem: '' })
+  })
+  it('o hero da home não muda', async () => {
+    const w = await abrir('/')
+    expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
+      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+  })
+})
+
+describe('F2-CF-03: /raio-x cita a causa', () => {
+  it('o apoio fala em descobrir para quem o perfil está falando', async () => {
+    const w = await abrir('/raio-x')
+    expect(w.find('main .lead').text()).toContain('para descobrir para quem o seu perfil está falando hoje')
+  })
+  it('FAQ "Por que postar mais não resolve?" logo depois de "Por que é gratuito?"', async () => {
+    const w = await abrir('/raio-x')
+    const titulos = w.findAll('summary').map((s) => s.text())
+    const i = titulos.indexOf('Por que é gratuito?')
+    expect(i).toBeGreaterThanOrEqual(0)
+    expect(titulos[i + 1]).toBe('Por que postar mais não resolve?')
+    const det = w.findAll('details').find((d) => d.text().includes('Por que postar mais não resolve?'))
+    expect(det.text()).toContain(CAUSA)
+  })
+})
+
+describe('F2-CF-04: /metodo abre pela causa', () => {
+  it('o apoio do topo é a P.U.V. de contraste', async () => {
+    const w = await abrir('/metodo')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.',
+    )
+  })
+  it('o bloco "Por que postar mais não resolve" vem antes de "Como funciona"', async () => {
+    await abrir('/metodo')
+    const h2 = [...document.querySelectorAll('main h2')]
+    const causa = h2.find((h) => h.textContent.trim() === 'Por que postar mais não resolve')
+    const como = h2.find((h) => h.textContent.trim() === 'Como funciona')
+    expect(causa).toBeDefined()
+    expect(antes(causa, como)).toBe(true)
+    const bloco = causa.closest('section')
+    expect(bloco.textContent).toContain(CAUSA)
+    expect(bloco.textContent).toContain('Agenda por Evidência')
+  })
+})
+
+describe('F2-CI-01: guarda de termos (afirmações de risco sobre nós mesmos)', () => {
+  const PROIBIDOS = [
+    /\b(o|a) únic[oa] (agência|método)\b/i,
+    /\bsomos (os |as |a |o )?(primeir|pioneir|únic)/i,
+    /\b(ajudamos|vamos|garantimos)( você| te)? a lotar\b/i,
+    /\blotamos\b/i,
+    /\bnossa equipe\b/i,
+    /\bnossos especialistas\b/i,
+    /tattoofamily/i,
+    /\baprendiz\b/i,
+    /sem destinatário/i,
+  ]
+  it('nenhum arquivo do site faz essas afirmações', () => {
+    const achados = FONTES.flatMap((f) => {
+      const t = readFileSync(f, 'utf8')
+      return PROIBIDOS.filter((r) => r.test(t)).map((r) => `${f}: ${r}`)
+    })
+    expect(achados).toEqual([])
+  })
+  it('o uso crítico em artigo continua permitido', () => {
+    const t = 'Cursos prometem "lotar a agenda em 60 dias". Você não precisa ser pioneiro para posicionar.'
+    expect(PROIBIDOS.filter((r) => r.test(t))).toEqual([])
+  })
+})
+
+describe('F2-CI-02: voz plural nas páginas de captação', () => {
+  for (const r of ['/raio-x', '/obrigado']) {
+    it(`${r} não fala em nome do Guto`, async () => {
+      const w = await abrir(r)
+      expect(w.find('main').text()).not.toContain('Guto')
+    })
+  }
+})

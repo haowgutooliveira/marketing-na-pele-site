@@ -48,6 +48,28 @@ describe('SecaoTextoEscuro (CF-16)', () => {
     expect(w.find('h2').text()).toBe('Prazo e valor')
     expect(w.find('p.lead').text()).toBe('Em 10 dias úteis.')
   })
+  it('sem cta não renderiza botão (o Diagnóstico não muda)', async () => {
+    await montar(SecaoTextoEscuro, { titulo: 'Prazo e valor', texto: 'Em 10 dias úteis.' })
+    expect(w.find('a').exists()).toBe(false)
+    expect(w.find('.acoes').exists()).toBe(false)
+  })
+  it('com cta mostra o botão do Raio-X e rastreia a posição (Fase 2, F2-CF-01)', async () => {
+    window.dataLayer = []
+    await montar(SecaoTextoEscuro, {
+      titulo: 'T',
+      texto: 'X',
+      cta: { texto: 'Ver para quem o meu perfil fala', posicao: 'causa' },
+    })
+    const a = w.find('.acoes a')
+    expect(a.text()).toBe('Ver para quem o meu perfil fala')
+    expect(a.attributes('href')).toBe('/raio-x')
+    await a.trigger('click')
+    expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'causa', origem: '' })
+  })
+  it('cta sem texto usa o texto padrão do CtaButton', async () => {
+    await montar(SecaoTextoEscuro, { titulo: 'T', texto: 'X', cta: { posicao: 'causa' } })
+    expect(w.find('.acoes a').text()).toBe('Pedir meu Raio-X do Posicionamento')
+  })
 })
 
 describe('SecaoFaq (CF-16)', () => {

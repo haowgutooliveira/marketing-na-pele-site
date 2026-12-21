@@ -118,3 +118,62 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 ## Premissas
 1. A frase de escassez no FAQ ("atendemos um número limitado de perfis por semana") é verdadeira. Se não for, sai.
 2. O CRM (`marketing-na-pele-crm`) não muda.
+
+---
+
+# Fase 2: copy de posicionamento ("para quem o seu perfil fala")
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento` (retomada a partir da `main`, depois dos PRs #16 e #17)
+Status: **APROVADO em 2026-12-21**, com o ajuste de linguagem abaixo
+
+## Contexto
+A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao site um **mecanismo do problema** com nome próprio, para que a Marketing na Pele não soe como mais uma agência que promete agenda cheia. Base: `Marketing na Pele/Oferta/POSICIONAMENTO-MECANISMO-PUV.md` (skill CopyFlow `02-posicionamento-puv`, adaptada).
+
+- **Causa (problema):** o perfil mostra bom trabalho, mas **não diz para quem ele é**. Internamente chamamos de "perfil sem destinatário", mas **esse termo não vai ao ar**: o Guto não tem certeza de que o ICP entende. No site, a causa é dita em linguagem simples, e o nome próprio que aparece é o **Raio-X do Posicionamento**.
+- **Solução:** *Agenda por Evidência* (sem mudança).
+- **P.U.V.:** "Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja."
+
+## Decisões (entrevista de 2026-12-21)
+- **Voz:** plural coerente em todo o site. Nunca "nossa equipe" nem especialistas sem nome. O byline "Por Guto Oliveira" e o AuthorBox continuam (autoria do artigo).
+- **Não citar a @tattoofamily.studio** nem "aprendiz". **Sem Raio-X de exemplo.**
+- **Hero da home não muda** (mudou no PR #16). A P.U.V. de contraste vai para o `/metodo`.
+- **Home:** seção nova da causa **depois do mural**, em faixa escura (`SecaoTextoEscuro`), com CTA.
+- **Kit:** `SecaoTextoEscuro` ganha a prop opcional `cta` (`{ texto?, posicao? }`, via `CtaButton`), também aceita no JSON. Sem `cta`, o HTML é o mesmo de hoje (o Diagnóstico não muda).
+- **`/metodo`:** apoio do topo vira a P.U.V.; bloco novo (`ModuloTextoCompleto`) "Por que postar mais não resolve" **antes** de "Como funciona".
+- **Termos proibidos (guarda):** só afirmações de risco sobre nós mesmos. "Agenda cheia" continua permitida (nome do pilar e o FAQ "Vocês prometem agenda cheia?"). Uso crítico em artigo ("cursos prometem lotar a agenda") é permitido.
+- **Sem promessa de frequência sem prova:** nada de "a maioria dos perfis" ou "em X perfis analisados" até existirem Raio-X feitos.
+
+## Copy proposta (aprovar junto com a spec)
+
+### Home: seção da causa (depois do mural)
+- **Título:** Não é o seu trabalho. É para quem o seu perfil fala.
+- **Texto:** O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.
+- **Botão:** Ver para quem o meu perfil fala (`posicao: causa`)
+
+### `/raio-x`
+- **Apoio (muda só o trecho do meio):** Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques **para descobrir para quem o seu perfil está falando hoje**, comparamos com os perfis que você admira e mostramos 3 achados sobre o que está atraindo ou afastando o cliente certo. Depois, uma conversa de 20 minutos para explicar cada um. Resposta em até {{prazoRaioX}}.
+- **FAQ nova (depois de "Por que é gratuito?"):** *Por que postar mais não resolve?* Porque o problema pode estar antes do post: um perfil que mostra bom trabalho, mas não diz para quem ele é. Mais posts de um perfil assim trazem mais contatos do mesmo tipo. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.
+
+### `/metodo`
+- **Apoio do topo:** Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.
+- **Bloco novo, "Por que postar mais não resolve":**
+  Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.
+  O efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga "é comigo". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.
+  A Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer.
+
+### Voz
+- **Sucesso do formulário:** "Envie a mensagem abaixo para o Guto." → "Envie a mensagem abaixo para a gente."
+- **AuthorBox:** "...a ter uma Agenda cheia e previsível com os clientes certos." → "...a ter uma agenda previsível com o cliente certo."
+
+## Tarefas (fatiadas em TDD)
+- [ ] [F2-CF-01] `SecaoTextoEscuro` com `cta` opcional (componente + validador do JSON). Testes: com `cta`, renderiza o botão com o texto e a posição e dispara `clique_cta`; sem `cta`, nenhum botão (HTML do Diagnóstico igual ao golden).
+- [ ] [F2-CF-02] Home com a seção da causa depois do mural. Testes: título e texto da spec; a seção vem logo depois do mural e antes do método; botão "Ver para quem o meu perfil fala" leva a `/raio-x` com `posicao=causa`; o hero não muda.
+- [ ] [F2-CF-03] `/raio-x`. Testes: apoio contém "para quem o seu perfil está falando hoje"; FAQ "Por que postar mais não resolve?" vem logo depois de "Por que é gratuito?" e cita "não diz para quem ele é".
+- [ ] [F2-CF-04] `/metodo`. Testes: apoio do topo é a P.U.V.; bloco "Por que postar mais não resolve" vem antes de "Como funciona" e cita "não diz para quem ele é" e "Agenda por Evidência".
+- [ ] [F2-CF-05] Voz. Testes: o sucesso do formulário diz "para a gente" e não cita "Guto"; o AuthorBox não tem "Agenda cheia" e tem "agenda previsível com o cliente certo"; o byline "Por Guto Oliveira" continua no artigo.
+- [ ] [F2-CI-01] Guarda de termos. Testes: varredura de `src/` (sem `__tests__`) e `index.html` sem: "o único/a única" + agência/método; "somos os primeiros/pioneiros/únicos"; "ajudamos/vamos/garantimos ... lotar"; "nossa equipe"; "nossos especialistas"; "tattoofamily"; "aprendiz"; e o termo interno "sem destinatário" (não vai ao ar). O uso crítico dos artigos continua passando.
+- [ ] [F2-CI-02] Voz plural nas páginas de captação. Testes: `/raio-x` e `/obrigado` renderizados não citam "Guto" (o byline do artigo é fora de captação).
+- [ ] [F2-CI-03] Goldens e a11y. Testes: snapshots de `/` e `/metodo` atualizados com justificativa no commit; `/diagnostico` **sem** mudança; axe sem violações em `/`, `/raio-x` e `/metodo`.
+
+## Fora do escopo (registrado)
+- SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
+- Artigos ("Em 30 segundos" com a causa): próxima spec.
