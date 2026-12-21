@@ -196,7 +196,7 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
 - **Escopo:** `/raio-x`, home, `/metodo`, `/diagnostico`, SEOs (home, `/metodo`, `/diagnostico`) e o botão do pilar "autoridade".
 - **Mantém:** plural coerente; "feito à mão" (spec da Fase 1); o nome **Agenda por Evidência**; os H1 já aprovados.
 - **A P.U.V. "mostramos o processo" da Fase 2 está aposentada.**
-- **Formulário: sem mudança por ora** (rótulo "Perfis de referência para analisarmos" é decisão pendente). O rótulo e a página de privacidade (descrevem o dado coletado) ficam fora dos testes-guarda.
+- **Formulário (Fase 2c, aprovada em 2026-12-21):** rótulo "Perfis do seu mercado (de 3 a 8)"; dica "Tatuadores ou estúdios que você acompanha. Digite o @…"; erro "Informe pelo menos 3 perfis do seu mercado (de 3 a 8)."; WhatsApp "Perfis do meu mercado: …". O formulário entra no guarda. Só a página de privacidade (descreve o dado coletado) fica de fora.
 
 ## Copy proposta (v3)
 
