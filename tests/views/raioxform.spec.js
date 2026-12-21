@@ -371,17 +371,17 @@ describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
   it('sem aceite, o evento de medição não leva a faixa de faturamento', async () => {
     localStorage.setItem('mnp_consent', 'recusado')
     const w = montar({ origem: 'x' })
-    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await preencher(w, { faturamento: FATURAMENTOS[1] })
     await w.find('form').trigger('submit')
     expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'x' })
-    expect(JSON.stringify(window.dataLayer)).not.toContain(FATURAMENTOS[0])
+    expect(JSON.stringify(window.dataLayer)).not.toContain(FATURAMENTOS[1])
   })
   it('o evento de medição leva a faixa escolhida (com aceite)', async () => {
     localStorage.setItem('mnp_consent', 'aceito')
     const w = montar()
-    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await preencher(w, { faturamento: FATURAMENTOS[1] })
     await w.find('form').trigger('submit')
-    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[0] })
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[1] })
   })
 })
 
