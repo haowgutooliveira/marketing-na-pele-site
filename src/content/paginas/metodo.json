@@ -1,7 +1,7 @@
 {
   "seo": {
     "titulo": "Agenda por Evidência: o método | Marketing na Pele",
-    "descricao": "Antes de criar um post, auditamos quem já atrai o seu cliente ideal e produzimos só o que o mercado já provou que engaja.",
+    "descricao": "Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.",
     "caminho": "/metodo"
   },
   "components": [
@@ -10,7 +10,7 @@
       "data": {
         "titulo": "Agenda por Evidência",
         "nivel": 1,
-        "apoio": "Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.",
+        "apoio": "A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.",
         "imagem": {
           "src": "/fotos/20.jpg",
           "alt": "Tatuador preparando o equipamento"
@@ -25,14 +25,14 @@
       "component": "ModuloTextoCompleto",
       "data": {
         "titulo": "Por que postar mais não resolve",
-        "texto": "Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.\n\nO efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga \"é comigo\". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.\n\nA Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer."
+        "texto": "Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.\n\nO efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga \"é comigo\". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.\n\nA Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você."
       }
     },
     {
       "component": "ModuloTextoImagem",
       "data": {
         "titulo": "Como funciona",
-        "texto": "1. **Auditamos o mercado.** Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.\n2. **Identificamos o que engajou.** O que o público já curtiu, comentou e salvou. Os dados dos perfis analisados são a prova.\n3. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.\n4. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.",
+        "texto": "1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.\n2. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.\n3. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.",
         "imagem": {
           "src": "/fotos/04.jpg",
           "alt": "Tatuador com luvas pretas trabalhando"
