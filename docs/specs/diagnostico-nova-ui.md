@@ -18,8 +18,8 @@ perguntas). A /auditoria-UX (nota roxa no canvas) apontou:
 1. Hero com a foto de hoje (`/fotos/03.jpg`), H1 de hoje (com "já provou que quer." em destaque), apoio, CTA "Começar
    pelo Raio-X do Posicionamento" e link "Ver para que serve o plano" (#duvidas); ao lado, o documento do plano com
    selo "Entrega em 10 dias úteis" e sumário 01 a 04.
-2. "Qual destas dúvidas é a sua hoje?" (#duvidas): 5 dúvidas do tatuador; ao escolher uma, o painel mostra em que
-   parte do plano (01 a 04) está a resposta.
+2. "Qual destas dúvidas é a sua hoje?" (#duvidas): 5 dúvidas do tatuador, numeradas de 01 a 05 pela posição; ao escolher
+   uma, o painel mostra o número dela e a parte do plano que responde.
 3. Linha do tempo em 4 passos (Raio-X, conversa de 20 min, Diagnóstico com "Você está aqui", devolutiva), sob o título
    "O Raio-X mostra onde está o problema. O Diagnóstico mostra o caminho."
 4. Para quem é / ainda não é (3 e 3).

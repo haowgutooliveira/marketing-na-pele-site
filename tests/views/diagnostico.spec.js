@@ -65,16 +65,17 @@ describe('/diagnostico nova', () => {
     const botoes = s.findAll('.duvidas-escolha__opcao')
     expect(botoes).toHaveLength(5)
     expect(s.find('[role="status"]').text()).toContain('A resposta está em')
+    expect(botoes.map((b) => b.find('.duvidas-escolha__ordem').text())).toEqual(['01', '02', '03', '04', '05'])
     expect(botoes[0].attributes('aria-pressed')).toBe('true')
     await botoes[1].trigger('click')
     expect(botoes[1].attributes('aria-pressed')).toBe('true')
-    // as dúvidas seguem a ordem do plano: o painel avança 01, 02, 03, 03, 04 conforme a lista é percorrida
+    // cada dúvida tem o próprio número (a posição na lista): o painel mostra 01 a 05, sem repetir
     const numeros = []
     for (const b of botoes) {
       await b.trigger('click')
       numeros.push(s.find('.duvidas-escolha__n').text())
     }
-    expect(numeros).toEqual(['01', '02', '03', '03', '04'])
+    expect(numeros).toEqual(['01', '02', '03', '04', '05'])
   })
 
   it('CF-03: caminho em 4 passos com "Você está aqui" no Diagnóstico', async () => {

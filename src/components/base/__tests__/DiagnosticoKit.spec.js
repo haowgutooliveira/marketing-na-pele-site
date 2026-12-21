@@ -59,11 +59,10 @@ describe('DocumentoPlano (CF-K1)', () => {
 
 describe('DuvidasEscolha (CF-K2)', () => {
   const DUVIDAS = [
-    { texto: 'Não sei o que postar.', numero: '03', secao: 'Plano de conteúdo', resposta: 'Você sai com um plano.' },
-    { texto: 'Só querem o preço.', numero: '01', secao: 'Quem é o seu cliente', resposta: 'Fica claro quem paga.' },
+    { texto: 'Não sei o que postar.', secao: 'Plano de conteúdo', resposta: 'Você sai com um plano.' },
+    { texto: 'Só querem o preço.', secao: 'Quem é o seu cliente', resposta: 'Fica claro quem paga.' },
     {
       texto: 'Pedem orçamento e somem.',
-      numero: '02',
       secao: 'O que pesa na decisão',
       resposta: 'Você entende o que pesa.',
     },
@@ -88,7 +87,7 @@ describe('DuvidasEscolha (CF-K2)', () => {
     expect(botoes(w)[1].attributes('aria-pressed')).toBe('false')
     const painel = w.find('[role="status"]')
     expect(painel.text()).toContain('A resposta está em')
-    expect(painel.text()).toContain('03')
+    expect(painel.text()).toContain('01')
     expect(painel.text()).toContain('Plano de conteúdo')
     expect(painel.text()).toContain('Você sai com um plano.')
   })
@@ -99,18 +98,19 @@ describe('DuvidasEscolha (CF-K2)', () => {
     expect(botoes(w)[2].attributes('aria-pressed')).toBe('true')
     expect(botoes(w)[0].attributes('aria-pressed')).toBe('false')
     const painel = w.find('[role="status"]')
-    expect(painel.text()).toContain('02')
+    expect(painel.text()).toContain('03')
+    expect(botoes(w).map((b) => b.find('.duvidas-escolha__ordem').text())).toEqual(['01', '02', '03'])
     expect(painel.text()).toContain('Você entende o que pesa.')
     expect(painel.text()).not.toContain('Você sai com um plano.')
   })
-  it('a trilha tem um segmento por número do plano e marca o atual', async () => {
+  it('a trilha tem um segmento por dúvida e marca a atual', async () => {
     const w = montar(DuvidasEscolha, props)
     await nextTick()
     const segs = () => w.findAll('.duvidas-escolha__trilha i')
     expect(segs()).toHaveLength(3)
     expect(segs().filter((s) => s.classes('duvidas-escolha__trilha--ativa'))).toHaveLength(1)
     await botoes(w)[1].trigger('click')
-    expect(segs()[0].classes()).toContain('duvidas-escolha__trilha--ativa')
+    expect(segs()[1].classes()).toContain('duvidas-escolha__trilha--ativa')
   })
   it('sem dúvidas não renderiza nada; com dúvidas não há violações axe', async () => {
     expect(montar(DuvidasEscolha, { titulo: 'x', duvidas: [] }).html()).toBe('<!--v-if-->')

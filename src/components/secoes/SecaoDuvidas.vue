@@ -8,7 +8,7 @@ defineProps({
   rotulo: { type: String, default: '' },
   titulo: { type: String, required: true },
   lead: { type: String, default: '' },
-  duvidas: { type: Array, required: true }, // [{ texto, numero, secao, resposta }]
+  duvidas: { type: Array, required: true }, // [{ texto, secao, resposta }]
 })
 </script>
 
