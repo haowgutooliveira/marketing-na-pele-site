@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gerarImagens } from './scripts/imagens.js'
+import { gerarOg } from './scripts/og.js'
 import { pluginPaginas } from './scripts/paginas.js'
 import { gtmNoscript } from './src/lib/tracking.js'
 
@@ -31,6 +32,7 @@ const imagens = () => ({
   apply: () => !process.env.VITEST,
   async buildStart() {
     await gerarImagens({ log: (m) => this.info(m) })
+    await gerarOg({ log: (m) => this.info(m) })
   },
 })
 

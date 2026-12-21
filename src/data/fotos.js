@@ -32,6 +32,14 @@ export const FOTO_ARTIGO = {
     alt: 'Mão com rosa tatuada em estilo tradicional, em frente a uma janela',
   },
   'agenda-vazia-tatuador': { src: '/fotos/40.jpg', alt: 'Mão com tatuagem realista de um rosto e um relógio' },
+  'faturamento-tatuador': {
+    src: '/fotos/artigo/faturamento-tatuador-capa.jpg',
+    alt: 'Pessoa tatuada de braços abertos diante do horizonte de uma cidade, sob o céu azul',
+  },
+  'bio-instagram-tatuador': {
+    src: '/fotos/artigo/bio-instagram-tatuador-capa.jpg',
+    alt: 'Mãos de um tatuador segurando um celular com o Instagram abrindo, sobre uma mesa de café',
+  },
   'como-atrair-clientes-tatuagem': {
     src: '/fotos/41.jpg',
     alt: 'Costas e braços muito tatuados diante de uma parede azul',

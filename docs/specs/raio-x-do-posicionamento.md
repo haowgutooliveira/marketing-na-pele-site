@@ -13,7 +13,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 
 ## Fluxo do usuário
 1. O visitante chega pelo Google em um artigo do blog.
-2. Ele vê três CTAs, com copy de acordo com o pilar do artigo: uma linha discreta logo depois do "Em 30 segundos", um banner no meio do texto e outro no fim.
+2. Ele vê três CTAs, com copy de acordo com o pilar do artigo: uma linha discreta logo depois do "Resumo em 30 segundos", um banner no meio do texto e outro no fim.
 3. Ao clicar, abre `/raio-x?de=<slug>`, a mesma rota de hoje.
 4. O formulário é o mesmo (mesmos campos e validação). Ele grava o lead no Supabase e abre o WhatsApp com a mensagem "Oi! Quero meu Raio-X do Posicionamento."
 5. Na listagem `/blog` e nas páginas de pilar, um banner entra depois da 1ª fileira (3 cards).
@@ -25,7 +25,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 - **Prazo:** 5 dias úteis. Muda o valor de `negocio.prazoRaioX`, e o marcador continua o mesmo.
 - **Formulário:** igual ao atual (campos, regras, Supabase e Google Places). Mudam só os textos: o botão e a mensagem do WhatsApp.
 - **Medição:** os eventos continuam `iniciar_raio_x`, `enviar_raio_x` e `clique_cta`, e o `clique_cta` ganha os valores de `posicao` `topo-artigo` e `blog-lista`.
-- **CTAs do blog:** (a) uma linha discreta com link depois do "Em 30 segundos"; (b) banners no meio e no fim, com título e botão por pilar; (c) um banner na `/blog` e nas páginas de pilar, depois da 1ª fileira.
+- **CTAs do blog:** (a) uma linha discreta com link depois do "Resumo em 30 segundos"; (b) banners no meio e no fim, com título e botão por pilar; (c) um banner na `/blog` e nas páginas de pilar, depois da 1ª fileira.
 - **Home:** a copy é ajustada para "marketing de performance para tatuagem", e a seção de artigos sobe e mostra 6 artigos.
 - **Diagnóstico:** a página é reescrita (a coluna gratuita passa a ser o Raio-X do Posicionamento), com copy feita pelas skills Beto Altenhofen e Boduch.
 - **Copy:** todo texto novo foi gerado com as skills Beto Altenhofen (Copy Camp) e Robert Boduch (headlines), sem prometer agenda cheia nem resultado.
@@ -176,7 +176,7 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 
 ## Fora do escopo (registrado)
 - SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
-- Artigos ("Em 30 segundos" com a causa): próxima spec.
+- Artigos ("Resumo em 30 segundos" com a causa): próxima spec.
 
 ---
 

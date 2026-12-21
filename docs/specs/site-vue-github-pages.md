@@ -45,7 +45,7 @@ Telas
 - [x] [CF-09] Landing `/raio-x` — Testes: um só H1; link de pular conteúdo; cabeçalho reduzido
 - [x] [CF-10] `/obrigado` com passos e "Copiar mensagem"
 - [x] [CF-11] Home, Diagnóstico, Método, Sobre, Privacidade, guia de componentes
-- [x] [CF-12] Blog: hub com filtro por pilar, página de pilar, artigo (breadcrumb, "Em 30 segundos", índice, CTA meio e fim, FAQ, autor, relacionados) e os 7 posts — Testes: 7 posts listados; CTA no meio e no fim; nenhum link `#` morto
+- [x] [CF-12] Blog: hub com filtro por pilar, página de pilar, artigo (breadcrumb, "Resumo em 30 segundos", índice, CTA meio e fim, FAQ, autor, relacionados) e os 7 posts — Testes: 7 posts listados; CTA no meio e no fim; nenhum link `#` morto
 - [x] [CF-13] SEO: head por rota, JSON-LD (Article, BreadcrumbList, FAQPage, Organization), sitemap, robots, canonical absoluto
 - [x] [CF-14] Auditoria de acessibilidade (axe) e peso da landing
 

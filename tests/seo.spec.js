@@ -41,3 +41,35 @@ describe('SEO (CF-13)', () => {
     expect(j.sameAs).toContain('https://instagram.com/mktnapele')
   })
 })
+
+describe('tags de compartilhamento (Open Graph e Twitter)', () => {
+  const meta = (h, k, v = 'property') => h.meta.find((m) => m[v === 'property' ? 'property' : 'name'] === k)?.content
+  it('toda página leva og:image absoluta (1200x630) e twitter:card grande', async () => {
+    const { montarHead } = await import('../src/composables/useSeo.js')
+    const h = montarHead({ titulo: 'T', descricao: 'D', caminho: '/blog' })
+    expect(meta(h, 'og:image')).toMatch(/^https:\/\/.+\/og\/padrao\.jpg$/)
+    expect(meta(h, 'og:image:width')).toBe('1200')
+    expect(meta(h, 'og:image:height')).toBe('630')
+    expect(meta(h, 'twitter:card', 'name')).toBe('summary_large_image')
+    expect(meta(h, 'twitter:image', 'name')).toBe(meta(h, 'og:image'))
+  })
+  it('artigo usa a imagem própria, o alt da capa e a data de publicação', async () => {
+    const { montarHead } = await import('../src/composables/useSeo.js')
+    const h = montarHead({
+      titulo: 'T',
+      descricao: 'D',
+      tipo: 'article',
+      imagem: 'faturamento-tatuador',
+      imagemAlt: 'Capa',
+      publicadoEm: '2026-12-10',
+    })
+    expect(meta(h, 'og:image')).toMatch(/\/og\/faturamento-tatuador\.jpg$/)
+    expect(meta(h, 'og:image:alt')).toBe('Capa')
+    expect(meta(h, 'article:published_time')).toBe('2026-12-10')
+  })
+  it('toda foto de artigo tem imagem de compartilhamento na lista do gerador', async () => {
+    const { fontesOg } = await import('../scripts/og.js')
+    const { FOTO_ARTIGO } = await import('../src/data/fotos.js')
+    expect(Object.keys(fontesOg())).toEqual(expect.arrayContaining(['padrao', ...Object.keys(FOTO_ARTIGO)]))
+  })
+})

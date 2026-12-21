@@ -82,7 +82,7 @@ describe('CI-15 contraste dos pares do design (WCAG 1.4.3, mínimo 4,5:1)', () =
 describe('CF-23 fotos e texto alternativo', () => {
   const noDisco = (src) => existsSync(resolve('public', src.replace(/^\//, '')))
   it('cada artigo tem foto existente e alt', () => {
-    expect(artigos.length).toBe(7)
+    expect(artigos.length).toBe(9)
     for (const a of artigos) {
       const f = FOTO_ARTIGO[a.slug]
       expect(f, a.slug).toBeTruthy()

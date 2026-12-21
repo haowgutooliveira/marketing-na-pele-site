@@ -169,7 +169,7 @@ O conteúdo é forte e o SEO está bem pensado, mas hoje nada conecta o artigo a
 ### Templates
 
 1. **Home.** Promessa em 1 frase + CTA Raio-X; as dores do tatuador em suas palavras; o método em 3 passos; 3 artigos em destaque; Guto em 3 linhas com link para Sobre; CTA final.
-2. **Artigo.** Breadcrumb · título · autor (Guto), data, tempo de leitura · **"Em 30 segundos"** (resumo de 3 linhas, útil para quem vem de SERP com Vídeos curtos e para citação por LLMs) · índice (fixo no desktop, recolhível no celular) · corpo · **CTA contextual no meio** (após 40–50% do texto) · FAQ em `<details>` com marcação `FAQPage` · caixa do autor · **3 relacionados** · CTA final.
+2. **Artigo.** Breadcrumb · título · autor (Guto), data, tempo de leitura · **"Resumo em 30 segundos"** (resumo de 3 linhas, útil para quem vem de SERP com Vídeos curtos e para citação por LLMs) · índice (fixo no desktop, recolhível no celular) · corpo · **CTA contextual no meio** (após 40–50% do texto) · FAQ em `<details>` com marcação `FAQPage` · caixa do autor · **3 relacionados** · CTA final.
 3. **Hub de pilar.** Introdução curta, artigo "comece por aqui" em destaque, lista em ordem de profundidade, CTA.
 4. **Landing Raio-X.** Mantém a estrutura atual. Adiciona link de pular conteúdo, erros por campo, estado de sucesso com 3 passos e ligação com o Diagnóstico.
 5. **Diagnóstico.** O que é, para quem, o que entrega, prazo (10 dias úteis), garantia de processo, FAQ e CTA "Falar com o Guto". **Preço: decisão pendente** (ver abaixo).
@@ -196,7 +196,7 @@ O conteúdo é forte e o SEO está bem pensado, mas hoje nada conecta o artigo a
 | # | Melhoria | Arquivo(s) | Esforço | Impacto |
 |---|---|---|---|---|
 | 1 | Sistema compartilhado: tokens da marca, cabeçalho, rodapé, botão, cartão, link de pular conteúdo | `site/assets/style.css`, `site/assets/site.js` | Médio | Alto |
-| 2 | Template de artigo (breadcrumb, "Em 30 segundos", índice com seção ativa, CTA no meio e no fim, FAQ, autor, relacionados) aplicado aos 7 artigos **sem alterar o texto existente** | `site/blog/[slug].html` ×7 | Alto | Alto |
+| 2 | Template de artigo (breadcrumb, "Resumo em 30 segundos", índice com seção ativa, CTA no meio e no fim, FAQ, autor, relacionados) aplicado aos 7 artigos **sem alterar o texto existente** | `site/blog/[slug].html` ×7 | Alto | Alto |
 | 3 | Portal `/blog` e 6 hubs de pilar (hubs sem artigos ficam como "em breve", sem páginas vazias) | `site/blog/index.html`, `site/blog/pilar-*.html` | Médio | Alto |
 | 4 | Landing Raio-X revisada (erros por campo, sucesso com próximos passos, pular conteúdo, link para o Diagnóstico) | `site/raio-x.html` | Baixo | Alto |
 | 5 | Home | `site/index.html` | Médio | Alto |

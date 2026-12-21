@@ -131,13 +131,13 @@ describe('CF-07 / CI-04: banner na listagem do blog', () => {
     expect(document.querySelectorAll('main .banner-cta')).toHaveLength(1)
   })
   for (const pilar of ['agenda', 'autoridade-e-posicionamento']) {
-    it(`/blog/pilar/${pilar} (3 artigos ou menos): o banner aparece uma vez, depois da lista`, async () => {
+    it(`/blog/pilar/${pilar} (página de tema): o banner aparece uma vez, depois da lista`, async () => {
       await abrir(`/blog/pilar/${pilar}`)
       const banners = document.querySelectorAll('main .banner-cta')
       expect(banners).toHaveLength(1)
       expect(banners[0].matches('[data-teste="cta-lista"]')).toBe(true)
       const cards = [...document.querySelectorAll('main #tema .card-artigo')] // a hero fixa também tem um cartão
-      expect(cards.length).toBeLessThanOrEqual(3)
+      expect(cards.length).toBeGreaterThan(0)
       expect(antes(cards.at(-1), banners[0])).toBe(true)
     })
   }

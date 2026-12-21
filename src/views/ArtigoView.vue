@@ -18,7 +18,7 @@ import { PILARES, ctaDoPilar, relacionados } from '../data/pilares.js'
 import { FOTO_ARTIGO, FOTO_FUNDO, FOTO_GUTO } from '../data/fotos.js'
 import { negocio } from '../data/negocio.js'
 import { useSeo, cfgSeo } from '../composables/useSeo.js'
-import { schemaArtigo, schemaFaq, schemaBreadcrumb } from '../lib/seo.js'
+import { schemaArtigo, schemaFaq, schemaBreadcrumb, urlImagemOg } from '../lib/seo.js'
 import { track } from '../lib/tracking.js'
 
 const route = useRoute()
@@ -66,8 +66,10 @@ if (a.value) {
     descricao: a.value.resumo,
     caminho: `/blog/${a.value.slug}`,
     tipo: 'article',
+    publicadoEm: a.value.data,
+    ...(foto.value ? { imagem: a.value.slug, imagemAlt: foto.value.alt } : {}),
     jsonld: [
-      schemaArtigo(a.value, cfgSeo),
+      schemaArtigo({ ...a.value, imagem: foto.value ? urlImagemOg(cfgSeo, a.value.slug) : undefined }, cfgSeo),
       schemaFaq(a.value.faq),
       schemaBreadcrumb(
         [
@@ -130,7 +132,7 @@ onBeforeUnmount(() => {
       </aside>
       <article class="corpo">
         <aside class="resumo" data-teste="resumo" aria-label="Resumo">
-          <p class="resumo__t">Em 30 segundos</p>
+          <p class="resumo__t">Resumo em 30 segundos</p>
           <ul v-if="a.emTrintaSegundos?.length"
             ><li v-for="l in a.emTrintaSegundos" :key="l">{{ l }}</li></ul
           >

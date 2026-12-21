@@ -81,7 +81,7 @@ describe('CF-27 Artigo', () => {
     expect(w.findAll('h1')).toHaveLength(1)
     expect(w.find('.artigo-hero nav[aria-label]').exists()).toBe(true)
     expect(w.find('.artigo-hero .hero-escuro__lateral img').attributes('alt').length).toBeGreaterThan(8)
-    expect(w.find('[data-teste="resumo"]').text()).toContain('Em 30 segundos')
+    expect(w.find('[data-teste="resumo"]').text()).toContain('Resumo em 30 segundos')
     expect(w.find('.toc').exists()).toBe(true)
     const ctas = w.findAll('.banner-cta a, [data-teste="cta-fim"] a.btn--primario')
     expect(ctas.length).toBe(2)

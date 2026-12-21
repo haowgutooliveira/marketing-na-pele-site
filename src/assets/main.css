@@ -277,6 +277,12 @@ main:focus { outline: none; }
 .corpo table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: 1rem; }
 .corpo th, .corpo td { border: 1px solid var(--linha); padding: 10px 12px; text-align: left; }
 .corpo a { color: var(--azul); }
+.artigo-foto, .artigo-video { margin: 2em 0; }
+.artigo-foto img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 4px; background: var(--carvao); }
+.artigo-foto--info img { max-height: none; object-fit: contain; border: 1px solid var(--linha); }
+.artigo-video__quadro { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--carvao); }
+.artigo-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.artigo-foto figcaption, .artigo-video figcaption { margin-top: 10px; font: 500 .8rem/1.4 var(--mono); letter-spacing: .02em; color: var(--suave); }
 .toc { background: var(--claro); border: 1px solid var(--linha); padding: 14px 18px; margin: 24px 0; font-size: .95rem; }
 .toc summary { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; color: var(--suave); }
 .toc ol { margin: .8em 0 0; padding-left: 1.2em; }
