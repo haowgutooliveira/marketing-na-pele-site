@@ -6,12 +6,13 @@
   },
   "components": [
     {
-      "component": "ModuloStage",
+      "component": "SecaoHeroDocumento",
       "data": {
+        "rotulo": "Diagnóstico de Território",
         "titulo": "Pare de adivinhar o que postar. Veja o que o seu cliente ideal",
         "destaque": "já provou que quer.",
         "nivel": 1,
-        "apoio": "O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.",
+        "apoio": "Um plano de posicionamento e de conteúdo, por escrito, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.",
         "imagem": {
           "src": "/fotos/03.jpg",
           "alt": "Máquina de tatuagem em uso"
@@ -19,58 +20,152 @@
         "cta": {
           "texto": "Começar pelo Raio-X do Posicionamento",
           "posicao": "topo"
+        },
+        "link": {
+          "texto": "Ver para que serve o plano",
+          "para": "/diagnostico#duvidas"
+        },
+        "selos": ["Por escrito, em {{negocio.prazoDiagnostico}}", "Explicado em conversa", "O plano é seu"],
+        "documento": {
+          "selo": "Entrega em {{negocio.prazoDiagnostico}}",
+          "para": "Preparado para: o seu estúdio",
+          "titulo": "Diagnóstico de Território",
+          "itens": [
+            {
+              "numero": "01",
+              "texto": "Quem é o seu cliente ideal"
+            },
+            {
+              "numero": "02",
+              "texto": "O que faz ele escolher você, ou desistir"
+            },
+            {
+              "numero": "03",
+              "texto": "Plano de posicionamento e de conteúdo"
+            },
+            {
+              "numero": "04",
+              "texto": "Conversa de devolutiva"
+            }
+          ]
         }
       }
     },
     {
-      "component": "SecaoComparar",
+      "component": "SecaoDuvidas",
       "data": {
-        "frase": "A maioria do marketing para tatuador começa por postar mais.",
-        "fraseDestaque": "O nosso começa por entender o cliente que você quer atender.",
-        "colunas": [
+        "rotulo": "Para que serve",
+        "titulo": "Qual destas dúvidas é a sua hoje?",
+        "lead": "Toque em uma. Mostramos em que parte do plano está a resposta.",
+        "duvidas": [
           {
-            "rotulo": "Raio-X do Posicionamento · gratuito",
-            "titulo": "Mostra onde está o problema.",
-            "simbolo": "·",
-            "itens": [
-              "3 achados sobre o posicionamento",
-              "Quem é o cliente que escolhe o seu trabalho",
-              "Conversa de 20 min",
-              "Resposta em até {{negocio.prazoRaioX}}"
-            ]
+            "texto": "Não sei o que postar esta semana.",
+            "numero": "03",
+            "secao": "Plano de posicionamento e de conteúdo",
+            "resposta": "Você sai sabendo o que postar, para quem e por quê, sem depender de inspiração na hora."
           },
           {
-            "rotulo": "Diagnóstico de Território",
-            "titulo": "Mostra o caminho.",
-            "simbolo": "→",
-            "destaque": true,
-            "itens": [
-              "Leitura aprofundada do cliente que escolhe o seu trabalho",
-              "O que leva esse cliente a escolher você, e o que o faz desistir",
-              "Plano de posicionamento e de conteúdo, por escrito",
-              "Conversa de devolutiva para explicar cada ponto"
-            ]
+            "texto": "Chega muita gente que só quer saber o preço.",
+            "numero": "01",
+            "secao": "Quem é o seu cliente ideal",
+            "resposta": "Fica claro quem é o cliente que paga o que o seu trabalho vale, e como o seu perfil fala com ele."
+          },
+          {
+            "texto": "Pedem orçamento e depois somem.",
+            "numero": "02",
+            "secao": "O que faz ele escolher você, ou desistir",
+            "resposta": "Você entende o que pesa na decisão desse cliente e o que o faz desistir no meio do caminho."
+          },
+          {
+            "texto": "Tem mês cheio e mês vazio.",
+            "numero": "03",
+            "secao": "Plano de posicionamento e de conteúdo",
+            "resposta": "Um plano para o perfil falar com o mesmo cliente todo mês, em vez de depender de indicação e de quem aparecer."
+          },
+          {
+            "texto": "Já tentei de tudo e não sei o que funciona.",
+            "numero": "04",
+            "secao": "Conversa de devolutiva",
+            "resposta": "A gente explica cada ponto do plano ao vivo, e você sai sabendo o que fazer primeiro."
           }
         ]
       }
     },
     {
-      "component": "ModuloTextoImagem",
+      "component": "SecaoLinhaPassos",
       "data": {
-        "titulo": "O que você recebe",
-        "texto": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.\n\n- Leitura aprofundada do cliente que escolhe o seu trabalho.\n- O que leva esse cliente a escolher você, e o que o faz desistir.\n- Plano de posicionamento e de conteúdo, por escrito.\n- Conversa de devolutiva para explicar cada ponto.",
-        "imagem": {
-          "src": "/fotos/28.jpg",
-          "alt": "Tatuador trabalhando no estúdio"
-        },
-        "lado": "esquerda"
+        "rotulo": "Como chega até aqui",
+        "titulo": "O Raio-X mostra onde está o problema.",
+        "destaque": "O Diagnóstico mostra o caminho.",
+        "lead": "Por isso ele vem depois do Raio-X: é lá que a gente entende o seu caso.",
+        "passos": [
+          {
+            "rotulo": "Gratuito · {{negocio.prazoRaioX}}",
+            "titulo": "Raio-X do Posicionamento",
+            "texto": "3 achados sobre o que o seu perfil comunica hoje, e para quem."
+          },
+          {
+            "rotulo": "20 minutos",
+            "titulo": "Conversa sobre o seu caso",
+            "texto": "Explicamos os achados e, se fizer sentido, apresentamos o Diagnóstico e o valor."
+          },
+          {
+            "rotulo": "{{negocio.prazoDiagnostico}}",
+            "titulo": "Diagnóstico de Território",
+            "texto": "O plano de posicionamento e de conteúdo, por escrito.",
+            "aqui": true
+          },
+          {
+            "rotulo": "Você decide",
+            "titulo": "Devolutiva e próximo passo",
+            "texto": "Explicamos cada ponto. Executar com a gente, no projeto Agenda por Evidência, ou com quem você quiser."
+          }
+        ]
       }
     },
     {
-      "component": "SecaoTextoEscuro",
+      "component": "SecaoParaQuem",
       "data": {
-        "titulo": "Prazo e valor",
-        "texto": "Entregamos em {{negocio.prazoDiagnostico}} depois da confirmação. O valor é informado na conversa do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele."
+        "rotulo": "Para quem é",
+        "titulo": "Vale a pena se o seu trabalho já é bom.",
+        "sim": {
+          "titulo": "É para você se",
+          "itens": [
+            "Você tem trabalho de qualidade e demanda, mas a agenda é irregular",
+            "Você quer saber o que postar com base no cliente, e não no palpite",
+            "Você quer atrair quem paga o que o seu trabalho vale"
+          ]
+        },
+        "nao": {
+          "titulo": "Ainda não é para você se",
+          "itens": [
+            "Você espera número de clientes garantido antes de qualquer análise",
+            "Você quer só impulsionar post, sem mudar nada no perfil",
+            "Você ainda não tem trabalho para mostrar"
+          ]
+        }
+      }
+    },
+    {
+      "component": "SecaoFases",
+      "data": {
+        "rotulo": "Sem letra miúda",
+        "titulo": "Prazo, valor e liberdade.",
+        "itens": [
+          {
+            "titulo": "Prazo: {{negocio.prazoDiagnostico}}",
+            "texto": "Contados a partir da confirmação."
+          },
+          {
+            "titulo": "Valor: informado na conversa",
+            "texto": "Na conversa do Raio-X. Se você seguir para o projeto, o Diagnóstico entra como parte dele."
+          },
+          {
+            "titulo": "O plano é seu",
+            "texto": "Você decide como e com quem executar.",
+            "destaque": true
+          }
+        ]
       }
     },
     {
@@ -89,6 +184,18 @@
           {
             "pergunta": "E se eu não fechar o projeto depois?",
             "resposta": "O plano é seu. Você decide como e com quem executar."
+          },
+          {
+            "pergunta": "O meu mercado é diferente. O plano serve para mim?",
+            "resposta": "Ele é feito para o seu caso: parte do cliente que você quer atender, e não de uma fórmula pronta."
+          },
+          {
+            "pergunta": "Consigo executar o plano sozinho?",
+            "resposta": "Sim. Ele vem por escrito e explicado na conversa de devolutiva. Se preferir, o projeto Agenda por Evidência executa com você."
+          },
+          {
+            "pergunta": "Vocês prometem resultado?",
+            "resposta": "Não prometemos número de clientes. O Diagnóstico entrega clareza sobre o que fazer, e por quê."
           }
         ]
       }
@@ -96,8 +203,9 @@
     {
       "component": "SecaoCtaFinal",
       "data": {
+        "rotulo": "Passo 1 de 4",
         "foto": "/fotos/18.jpg",
-        "titulo": "O primeiro passo é o",
+        "titulo": "O plano começa pelo",
         "destaque": "Raio-X do Posicionamento.",
         "texto": "Gratuito. 3 achados sobre o que o seu perfil comunica, e para quem, mais 20 minutos de conversa.",
         "cta": {

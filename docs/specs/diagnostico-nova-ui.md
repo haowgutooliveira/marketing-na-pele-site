@@ -45,20 +45,20 @@ perguntas). A /auditoria-UX (nota roxa no canvas) apontou:
 - Reutilizados: ModuloStage, SecaoFases (prazo, valor, liberdade), SecaoFaq, SecaoCtaFinal, ListaFiltro, CtaButton.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-K1] `DocumentoPlano` — Testes: título, selo, "Preparado para", `ol` com um item por entrada do sumário; sem
+- [x] [CF-K1] `DocumentoPlano` — Testes: título, selo, "Preparado para", `ol` com um item por entrada do sumário; sem
   número de página; sem violações axe.
-- [ ] [CF-K2] `DuvidasEscolha` — Testes: no SSR lista as dúvidas com resposta e sem botões; depois do mount a 1ª vem
+- [x] [CF-K2] `DuvidasEscolha` — Testes: no SSR lista as dúvidas com resposta e sem botões; depois do mount a 1ª vem
   selecionada (`aria-pressed`), o clique troca dúvida e painel (número e seção), o painel é `role="status"`.
-- [ ] [CF-K3] `LinhaPassos` — Testes: `ol` com um item por passo; o passo `aqui` tem o selo "Você está aqui"; sem
+- [x] [CF-K3] `LinhaPassos` — Testes: `ol` com um item por passo; o passo `aqui` tem o selo "Você está aqui"; sem
   `aqui` não há selo e sem `<!--v-if-->`.
-- [ ] [CF-K4] `SecaoCtaFinal` com `rotulo` opcional — Testes: com rótulo aparece; sem ele o HTML não muda (goldens).
-- [ ] [CF-01] Hero — Testes: H1 de hoje, apoio novo, CTA ao Raio-X (`posicao=topo`), link #duvidas, selo de 10 dias úteis
+- [x] [CF-K4] `SecaoCtaFinal` com `rotulo` opcional — Testes: com rótulo aparece; sem ele o HTML não muda (goldens).
+- [x] [CF-01] Hero — Testes: H1 de hoje, apoio novo, CTA ao Raio-X (`posicao=topo`), link #duvidas, selo de 10 dias úteis
   e sumário 01 a 04.
-- [ ] [CF-02] Dúvidas — Testes: seção #duvidas com 5 dúvidas e as 4 partes do plano.
-- [ ] [CF-03] Caminho — Testes: título "O Raio-X mostra onde está o problema…", 4 passos, "Você está aqui" no 3º.
-- [ ] [CF-04] Para quem é — Testes: 3 itens "é" e 3 "ainda não é".
-- [ ] [CF-05] Prazo, valor e liberdade — Testes: "10 dias úteis", valor "na conversa do Raio-X", "O plano é seu".
-- [ ] [CF-06] FAQ e CTA final — Testes: 6 perguntas; CTA final com rótulo "Passo 1 de 4" e `posicao=fim`.
-- [ ] [CI-01] Sem preço (`R$`) e sem o que analisamos (bio, feed, destaques, engajamento, referências) em toda a página.
-- [ ] [CI-02] Estrutura: 1 H1, todos os CTAs vão ao Raio-X, JSON válido (marcadores existentes) e sem axe violations.
-- [ ] [CI-03] Mobile: sem rolagem lateral a 375px (verificado no navegador).
+- [x] [CF-02] Dúvidas — Testes: seção #duvidas com 5 dúvidas e as 4 partes do plano.
+- [x] [CF-03] Caminho — Testes: título "O Raio-X mostra onde está o problema…", 4 passos, "Você está aqui" no 3º.
+- [x] [CF-04] Para quem é — Testes: 3 itens "é" e 3 "ainda não é".
+- [x] [CF-05] Prazo, valor e liberdade — Testes: "10 dias úteis", valor "na conversa do Raio-X", "O plano é seu".
+- [x] [CF-06] FAQ e CTA final — Testes: 6 perguntas; CTA final com rótulo "Passo 1 de 4" e `posicao=fim`.
+- [x] [CI-01] Sem preço (`R$`) e sem o que analisamos (bio, feed, destaques, engajamento, referências) em toda a página.
+- [x] [CI-02] Estrutura: 1 H1, todos os CTAs vão ao Raio-X, JSON válido (marcadores existentes) e sem axe violations.
+- [x] [CI-03] Mobile: sem rolagem lateral a 375px (verificado no navegador).

@@ -158,8 +158,49 @@ export const MODULOS = {
       etapas: campo('lista', true),
     },
   },
+  // módulos da /diagnostico nova (docs/specs/diagnostico-nova-ui.md)
+  SecaoHeroDocumento: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      selos: campo('lista'),
+      documento: campo('objeto', true),
+    },
+  },
+  SecaoDuvidas: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      duvidas: campo('lista', true),
+    },
+  },
+  SecaoLinhaPassos: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      destaque: campo('texto'),
+      lead: campo('texto'),
+      passos: campo('lista', true),
+    },
+  },
+  SecaoParaQuem: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      sim: campo('objeto', true),
+      nao: campo('objeto', true),
+    },
+  },
   SecaoCtaFinal: {
     campos: {
+      rotulo: campo('texto'),
       foto: campo('texto', true),
       titulo: campo('texto', true),
       destaque: campo('texto'),

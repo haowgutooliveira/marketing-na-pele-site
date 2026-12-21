@@ -172,13 +172,13 @@ describe('CF-08: home', () => {
 })
 
 describe('CF-09: Diagnóstico de Território', () => {
-  it('H1, coluna gratuita e CTA', async () => {
+  it('H1, passo gratuito do Raio-X e CTA', async () => {
     const w = await abrir('/diagnostico')
     expect(textoLimpo(w.find('main h1').element)).toBe(
       'Pare de adivinhar o que postar. Veja o que o seu cliente ideal já provou que quer.',
     )
-    expect(w.text()).toContain('Raio-X do Posicionamento · gratuito')
-    expect(w.text()).toContain('Conversa de 20 min')
+    expect(w.text()).toContain('Gratuito · 5 dias úteis')
+    expect(w.text()).toContain('20 minutos')
     const ctas = w.findAll('main a').filter((a) => a.text() === 'Começar pelo Raio-X do Posicionamento')
     expect(ctas.length).toBeGreaterThanOrEqual(1)
     expect(w.text()).toContain('O valor é informado na conversa do Raio-X')
@@ -402,18 +402,15 @@ describe('F2b-CF-03: /metodo sem o "como"', () => {
 })
 
 describe('F2b-CF-04: /diagnostico sem o "como"', () => {
-  it('apoio, frase e itens das duas colunas', async () => {
+  it('apoio, título do caminho e itens do documento', async () => {
     const w = await abrir('/diagnostico')
     expect(w.find('main .modulo-stage .lead').text()).toBe(
-      'O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
+      'Um plano de posicionamento e de conteúdo, por escrito, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
     )
-    expect(w.find('.frase-grande').text()).toContain('O nosso começa por entender o cliente que você quer atender.')
-    const itens = w.findAll('.comparar li').map((l) => l.text().replace(/^[—→·]/, ''))
-    expect(itens).toContain('Quem é o cliente que escolhe o seu trabalho')
-    expect(itens).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho')
-    expect(itens).toContain('O que leva esse cliente a escolher você, e o que o faz desistir')
-    const lista = w.findAll('.modulo-texto-imagem li').map((l) => l.text())
-    expect(lista).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho.')
+    expect(w.find('.secao-linha-passos h2').text()).toContain('O Diagnóstico mostra o caminho.')
+    const itens = w.findAll('.documento-plano li').map((l) => l.text())
+    expect(itens).toContain('01Quem é o seu cliente ideal')
+    expect(itens).toContain('02O que faz ele escolher você, ou desistir')
   })
 })
 

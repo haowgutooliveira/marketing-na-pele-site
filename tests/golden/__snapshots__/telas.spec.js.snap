@@ -289,71 +289,125 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > head 1
 
 exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1`] = `
 "<main id="conteudo" tabindex="-1">
-  <section class="modulo-stage" aria-labelledby="v-0">
+  <section class="modulo-stage modulo-stage--com-lateral" aria-labelledby="v-0">
     <picture>
       <source type="image/avif" srcset="/_img/fotos/03-480.avif 480w, /_img/fotos/03-960.avif 960w, /_img/fotos/03-1067.avif 1067w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/03-480.webp 480w, /_img/fotos/03-960.webp 960w, /_img/fotos/03-1067.webp 1067w" sizes="100vw"><img class="modulo-stage__foto" src="/fotos/03.jpg" alt="Máquina de tatuagem em uso" width="1067" height="1600" loading="eager" decoding="async" fetchpriority="high">
     </picture>
-    <div class="modulo-stage__in container-larga">
-      <!--v-if-->
+    <div class="modulo-stage__in container-larga"><span class="rotulo rotulo--amarelo rotulo--escuro">Diagnóstico de Território</span>
       <h1 id="v-0">Pare de adivinhar o que postar. Veja o que o seu cliente ideal <span class="traco">já provou que quer.<svg aria-hidden="true" viewBox="0 0 320 120" preserveAspectRatio="none"><path pathLength="1" d="M300 30 C 270 8, 120 2, 50 18 C 0 30, 4 88, 70 104 C 150 120, 290 108, 312 70 C 324 46, 290 22, 236 14"></path></svg></span></h1>
-      <p class="lead">O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.</p>
-      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
-        <!--v-if-->
+      <p class="lead">Um plano de posicionamento e de conteúdo, por escrito, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a><a aria-current="page" href="/diagnostico#duvidas" class="router-link-active router-link-exact-active btn btn--secundario">Ver para que serve o plano</a></div>
+      <ul class="modulo-stage__selos">
+        <li>Por escrito, em 10 dias úteis</li>
+        <li>Explicado em conversa</li>
+        <li>O plano é seu</li>
+      </ul>
+      <div class="modulo-stage__lateral">
+        <div class="documento-plano"><span class="documento-plano__folha documento-plano__folha--2" aria-hidden="true"></span><span class="documento-plano__folha documento-plano__folha--1" aria-hidden="true"></span>
+          <div class="documento-plano__capa">
+            <div class="documento-plano__topo"><span class="documento-plano__barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="documento-plano__selo">Entrega em 10 dias úteis</span></div>
+            <p class="documento-plano__para">Preparado para: o seu estúdio</p>
+            <p class="documento-plano__titulo">Diagnóstico de Território</p>
+            <div class="documento-plano__sumario"><span class="documento-plano__rotulo">Sumário</span>
+              <ol>
+                <li><b>01</b><span>Quem é o seu cliente ideal</span></li>
+                <li><b>02</b><span>O que faz ele escolher você, ou desistir</span></li>
+                <li><b>03</b><span>Plano de posicionamento e de conteúdo</span></li>
+                <li><b>04</b><span>Conversa de devolutiva</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="secao">
+  <section id="duvidas" class="secao secao-duvidas">
     <div class="container">
-      <p class="frase-grande">A maioria do marketing para tatuador começa por postar mais. <span>O nosso começa por entender o cliente que você quer atender.</span></p>
-      <div class="comparar">
-        <div><span class="mono-dim">Raio-X do Posicionamento · gratuito</span><strong>Mostra onde está o problema.</strong>
-          <ul>
-            <li><span>·</span>3 achados sobre o posicionamento</li>
-            <li><span>·</span>Quem é o cliente que escolhe o seu trabalho</li>
-            <li><span>·</span>Conversa de 20 min</li>
-            <li><span>·</span>Resposta em até 5 dias úteis</li>
-          </ul>
+      <div class="cab-home">
+        <div><span class="rotulo">Para que serve</span>
+          <h2>Qual destas dúvidas é a sua hoje?</h2>
         </div>
-        <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
-          <ul>
-            <li><span>→</span>Leitura aprofundada do cliente que escolhe o seu trabalho</li>
-            <li><span>→</span>O que leva esse cliente a escolher você, e o que o faz desistir</li>
-            <li><span>→</span>Plano de posicionamento e de conteúdo, por escrito</li>
-            <li><span>→</span>Conversa de devolutiva para explicar cada ponto</li>
-          </ul>
+        <p class="lead">Toque em uma. Mostramos em que parte do plano está a resposta.</p>
+      </div>
+      <div class="duvidas-escolha">
+        <div class="duvidas-escolha__opcoes" role="group" aria-label="Qual destas dúvidas é a sua hoje?"><button type="button" class="duvidas-escolha__opcao" aria-pressed="true"><span>“Não sei o que postar esta semana.”</span><span class="duvidas-escolha__seta" aria-hidden="true">→</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span>“Chega muita gente que só quer saber o preço.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span>“Pedem orçamento e depois somem.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span>“Tem mês cheio e mês vazio.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button><button type="button" class="duvidas-escolha__opcao" aria-pressed="false"><span>“Já tentei de tudo e não sei o que funciona.”</span><span class="duvidas-escolha__seta" aria-hidden="true">+</span></button></div>
+        <div class="duvidas-escolha__painel" role="status"><span class="duvidas-escolha__rotulo">A resposta está em</span>
+          <p class="duvidas-escolha__ref-atual"><strong class="duvidas-escolha__n">03</strong><strong class="duvidas-escolha__secao">Plano de posicionamento e de conteúdo</strong></p>
+          <p class="duvidas-escolha__resposta">Você sai sabendo o que postar, para quem e por quê, sem depender de inspiração na hora.</p>
+          <div class="duvidas-escolha__trilha" aria-hidden="true"><i class=""></i><i class=""></i><i class="duvidas-escolha__trilha--ativa"></i><i class=""></i></div>
         </div>
       </div>
     </div>
   </section>
-  <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
-    <div class="modulo-texto-imagem__in container-larga">
-      <div class="modulo-texto-imagem__texto">
-        <h2 id="v-1">O que você recebe</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
-        <div class="corpo">
-          <p>Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.</p>
-          <ul>
-            <li>Leitura aprofundada do cliente que escolhe o seu trabalho.</li>
-            <li>O que leva esse cliente a escolher você, e o que o faz desistir.</li>
-            <li>Plano de posicionamento e de conteúdo, por escrito.</li>
-            <li>Conversa de devolutiva para explicar cada ponto.</li>
-          </ul>
-        </div>
-        <!--v-if-->
-      </div>
-      <div class="modulo-texto-imagem__foto">
-        <picture>
-          <source type="image/avif" srcset="/_img/fotos/28-480.avif 480w, /_img/fotos/28-960.avif 960w, /_img/fotos/28-1280.avif 1280w" sizes="(min-width: 900px) 50vw, 100vw">
-          <source type="image/webp" srcset="/_img/fotos/28-480.webp 480w, /_img/fotos/28-960.webp 960w, /_img/fotos/28-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw"><img src="/fotos/28.jpg" alt="Tatuador trabalhando no estúdio" width="1280" height="1600" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-  </section>
-  <section class="secao secao--escura">
+  <section class="secao secao-linha-passos">
     <div class="container">
-      <h2>Prazo e valor</h2>
-      <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na conversa do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
-      <!--v-if-->
+      <div class="cab-home">
+        <div><span class="rotulo">Como chega até aqui</span>
+          <h2>O Raio-X mostra onde está o problema. <span class="secao-linha-passos__destaque">O Diagnóstico mostra o caminho.</span></h2>
+        </div>
+        <p class="lead">Por isso ele vem depois do Raio-X: é lá que a gente entende o seu caso.</p>
+      </div>
+      <ol class="linha-passos">
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">1</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">Gratuito · 5 dias úteis</span>
+          <h3>Raio-X do Posicionamento</h3>
+          <p>3 achados sobre o que o seu perfil comunica hoje, e para quem.</p>
+        </li>
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">2</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">20 minutos</span>
+          <h3>Conversa sobre o seu caso</h3>
+          <p>Explicamos os achados e, se fizer sentido, apresentamos o Diagnóstico e o valor.</p>
+        </li>
+        <li class="linha-passos__item linha-passos__item--aqui"><span class="linha-passos__marca"><b class="linha-passos__n">3</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__aqui">Você está aqui</span><span class="linha-passos__rotulo">10 dias úteis</span>
+          <h3>Diagnóstico de Território</h3>
+          <p>O plano de posicionamento e de conteúdo, por escrito.</p>
+        </li>
+        <li class="linha-passos__item"><span class="linha-passos__marca"><b class="linha-passos__n">4</b><i class="linha-passos__fio" aria-hidden="true"></i></span><span class="linha-passos__rotulo">Você decide</span>
+          <h3>Devolutiva e próximo passo</h3>
+          <p>Explicamos cada ponto. Executar com a gente, no projeto Agenda por Evidência, ou com quem você quiser.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao secao--escura secao-para-quem">
+    <div class="container"><span class="rotulo rotulo--amarelo rotulo--escuro">Para quem é</span>
+      <h2>Vale a pena se o seu trabalho já é bom.</h2>
+      <div class="secao-para-quem__listas">
+        <div class="lista-filtro lista-filtro--sim">
+          <p class="lista-filtro__titulo">É para você se</p>
+          <ul>
+            <li>Você tem trabalho de qualidade e demanda, mas a agenda é irregular</li>
+            <li>Você quer saber o que postar com base no cliente, e não no palpite</li>
+            <li>Você quer atrair quem paga o que o seu trabalho vale</li>
+          </ul>
+        </div>
+        <div class="lista-filtro lista-filtro--nao">
+          <p class="lista-filtro__titulo">Ainda não é para você se</p>
+          <ul>
+            <li>Você espera número de clientes garantido antes de qualquer análise</li>
+            <li>Você quer só impulsionar post, sem mudar nada no perfil</li>
+            <li>Você ainda não tem trabalho para mostrar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao secao--azul secao-fases">
+    <div class="container"><span class="rotulo rotulo--amarelo">Sem letra miúda</span>
+      <h2>Prazo, valor e liberdade.</h2>
+      <div class="cards-entrega">
+        <article class="cards-entrega__item">
+          <h3>Prazo: 10 dias úteis</h3>
+          <p>Contados a partir da confirmação.</p>
+        </article>
+        <article class="cards-entrega__item">
+          <h3>Valor: informado na conversa</h3>
+          <p>Na conversa do Raio-X. Se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
+        </article>
+        <article class="cards-entrega__item cards-entrega__item--destaque">
+          <h3>O plano é seu</h3>
+          <p>Você decide como e com quem executar.</p>
+        </article>
+      </div>
     </div>
   </section>
   <section class="secao">
@@ -378,6 +432,24 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
             <p>O plano é seu. Você decide como e com quem executar.</p>
           </div>
         </details>
+        <details class="faq">
+          <summary>O meu mercado é diferente. O plano serve para mim?</summary>
+          <div class="faq__corpo">
+            <p>Ele é feito para o seu caso: parte do cliente que você quer atender, e não de uma fórmula pronta.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Consigo executar o plano sozinho?</summary>
+          <div class="faq__corpo">
+            <p>Sim. Ele vem por escrito e explicado na conversa de devolutiva. Se preferir, o projeto Agenda por Evidência executa com você.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Vocês prometem resultado?</summary>
+          <div class="faq__corpo">
+            <p>Não prometemos número de clientes. O Diagnóstico entrega clareza sobre o que fazer, e por quê.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -386,8 +458,8 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <source type="image/avif" srcset="/_img/fotos/18-480.avif 480w, /_img/fotos/18-960.avif 960w, /_img/fotos/18-1068.avif 1068w" sizes="100vw">
       <source type="image/webp" srcset="/_img/fotos/18-480.webp 480w, /_img/fotos/18-960.webp 960w, /_img/fotos/18-1068.webp 1068w" sizes="100vw"><img src="/fotos/18.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
     </picture>
-    <div class="container">
-      <h2>O primeiro passo é o <span style="color: var(--amarelo);">Raio-X do Posicionamento.</span></h2>
+    <div class="container"><span class="rotulo rotulo--amarelo rotulo--escuro">Passo 1 de 4</span>
+      <h2>O plano começa pelo <span style="color: var(--amarelo);">Raio-X do Posicionamento.</span></h2>
       <p>Gratuito. 3 achados sobre o que o seu perfil comunica, e para quem, mais 20 minutos de conversa.</p><a href="/raio-x" class="btn btn--primario">Começar pelo Raio-X do Posicionamento</a>
     </div>
   </section>
