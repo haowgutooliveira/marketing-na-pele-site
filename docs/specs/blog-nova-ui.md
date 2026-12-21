@@ -75,21 +75,21 @@ limite do teste CF-14 para 64 KB (decisão a aprovar junto com esta spec).
 - `tests/redesign/hero-h1-largura.spec.js` CF-02: sai `.blog-topo h1` (o H1 do blog passa a ser o do `ModuloStage`).
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-01] `EscolhaTema` — Testes: um link por item, `aria-current="page"` só no atual, frase/tema/info no texto,
+- [x] [CF-01] `EscolhaTema` — Testes: um link por item, `aria-current="page"` só no atual, frase/tema/info no texto,
   lista vazia não renderiza.
-- [ ] [CF-02] `BarraLeitura` — Testes: `role="progressbar"` com `aria-valuenow`, texto "Você leu N%", valor fora de
+- [x] [CF-02] `BarraLeitura` — Testes: `role="progressbar"` com `aria-valuenow`, texto "Você leu N%", valor fora de
   0–100 é limitado.
-- [ ] [CF-03] `ArticleCard` com `selo`; `BannerCta` com `rotulo`/`itens`; `Breadcrumb` com link no último item com
+- [x] [CF-03] `ArticleCard` com `selo`; `BannerCta` com `rotulo`/`itens`; `Breadcrumb` com link no último item com
   `to`; `SecaoLinhaPassos` com `cta` — Testes: aparecem só quando informados.
-- [ ] [CF-04] /blog — Testes: H1 com "cliente certo.", mais recente com selo no hero, cartões de dor só dos temas com
+- [x] [CF-04] /blog — Testes: H1 com "cliente certo.", mais recente com selo no hero, cartões de dor só dos temas com
   artigo + "Ver todos" (atual), 7 cards no total, faixa com 3 itens e `blog-lista`, CTA para /metodo.
-- [ ] [CF-05] /blog/pilar/:pilar — Testes: H1 = nome do tema, cartão do tema com `aria-current`, só artigos do tema;
+- [x] [CF-05] /blog/pilar/:pilar — Testes: H1 = nome do tema, cartão do tema com `aria-current`, só artigos do tema;
   tema sem artigo continua 404.
-- [ ] [CF-06] Artigo, hero e lateral — Testes: trilha sem o título, capa com alt no hero, barra de leitura, sumário,
+- [x] [CF-06] Artigo, hero e lateral — Testes: trilha sem o título, capa com alt no hero, barra de leitura, sumário,
   `cta-topo` na lateral com `topo-artigo`.
-- [ ] [CF-07] Artigo, meio e fim — Testes: faixa do meio com título e botão do tema e os itens; escada com "Você está
+- [x] [CF-07] Artigo, meio e fim — Testes: faixa do meio com título e botão do tema e os itens; escada com "Você está
   aqui" no passo 1 e botão com a origem; nenhum "diagnóstico geral".
-- [ ] [CF-08] Relacionados — Testes: título "Continue no mesmo tema", 3 cards sem o próprio, link para o tema.
-- [ ] [CI-01] Sem IntersectionObserver/scroll (pré-render): barra em 0% e sumário aberto, sem erro.
-- [ ] [CI-02] Tema sem frase de dor usa o nome do tema.
-- [ ] [CI-03] a11y (axe) de /blog, de um tema e de um artigo sem violações; 375px sem rolagem horizontal.
+- [x] [CF-08] Relacionados — Testes: título "Continue no mesmo tema", 3 cards sem o próprio, link para o tema.
+- [x] [CI-01] Sem IntersectionObserver/scroll (pré-render): barra em 0% e sumário aberto, sem erro.
+- [x] [CI-02] Tema sem frase de dor usa o nome do tema.
+- [x] [CI-03] a11y (axe) de /blog, de um tema e de um artigo sem violações; 375px sem rolagem horizontal.

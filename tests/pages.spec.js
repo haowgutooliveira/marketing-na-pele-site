@@ -112,12 +112,14 @@ describe('Páginas institucionais', () => {
 })
 
 describe('Blog (CF-12)', () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): os chips viraram cartões de dor, com "Ver todos" primeiro
   it('lista os 7 artigos e os pilares que têm artigo', async () => {
     const w = await abrir('/blog')
     expect(w.findAll('main .card-artigo')).toHaveLength(7)
     const chips = w.findAll('[data-teste="pilares"] a').map((a) => a.attributes('href'))
-    expect(chips).toHaveLength(pilaresComArtigos(artigos).length)
-    expect(chips.every((h) => h.startsWith('/blog/pilar/'))).toBe(true)
+    expect(chips).toHaveLength(pilaresComArtigos(artigos).length + 1)
+    expect(chips[0]).toBe('/blog')
+    expect(chips.slice(1).every((h) => h.startsWith('/blog/pilar/'))).toBe(true)
   })
   it('página de pilar lista só os artigos do pilar', async () => {
     const w = await abrir('/blog/pilar/agenda')

@@ -1,31 +1,44 @@
 export const PILARES = [
-  { slug: 'agenda', nome: 'Agenda cheia e previsível', descricao: 'Como sair do ciclo de mês cheio e mês vazio.' },
+  {
+    slug: 'agenda',
+    nome: 'Agenda cheia e previsível',
+    descricao: 'Como sair do ciclo de mês cheio e mês vazio.',
+    dor: '“Mês cheio, mês vazio.”',
+  },
   {
     slug: 'cliente-certo-e-preco',
     nome: 'Cliente certo e preço',
     descricao: 'Como atrair quem valoriza o seu trabalho e cobrar o que ele vale.',
+    dor: '“Só pedem desconto.”',
   },
   {
     slug: 'instagram-que-converte',
     nome: 'Instagram que converte',
     descricao: 'Do portfólio ao perfil que ajuda o cliente a decidir.',
+    dor: '“Posto e não vira cliente.”',
   },
   {
     slug: 'autoridade-e-posicionamento',
     nome: 'Autoridade e posicionamento',
     descricao: 'Como ser escolhido pelo estilo, não pelo preço.',
+    dor: '“Escolhem outro do mesmo estilo.”',
   },
   {
     slug: 'estudios-e-piercers',
     nome: 'Estúdios e body piercers',
     descricao: 'Estratégias para quem tem estúdio ou trabalha com piercing.',
+    dor: '“O estúdio depende de um nome só.”',
   },
   {
     slug: 'anuncios-e-agencia',
     nome: 'Anúncios e como escolher agência',
     descricao: 'Quando anunciar e o que perguntar antes de contratar.',
+    dor: '“Já paguei anúncio e não voltou.”',
   },
 ]
+
+// frase da dor do leitor no cartão do tema (blog); sem frase, o nome do tema
+export const dorDoPilar = (p) => p.dor || p.nome
 
 const maisNovoPrimeiro = (a, b) => String(b.data).localeCompare(String(a.data))
 

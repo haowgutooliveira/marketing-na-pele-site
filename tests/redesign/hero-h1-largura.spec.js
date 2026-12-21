@@ -48,7 +48,7 @@ describe('CF-01 H1 global em 4.25rem', () => {
 })
 
 describe('CF-02 H1 com tamanho próprio unificados', () => {
-  for (const sel of ['.blog-topo h1', '.metodo-topo h1', '.sobre-grid h1', '.pagina h1', '.artigo-hero h1']) {
+  for (const sel of ['.metodo-topo h1', '.sobre-grid h1', '.pagina h1', '.artigo-hero h1']) {
     it(`${sel} usa o mesmo clamp`, () => {
       expect(tamanho(regra(sel)), sel).toBe(CLAMP_H1)
     })

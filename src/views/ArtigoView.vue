@@ -4,6 +4,8 @@ import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import Breadcrumb from '../components/base/Breadcrumb.vue'
 import TocSticky from '../components/base/TocSticky.vue'
+import BarraLeitura from '../components/base/BarraLeitura.vue'
+import SecaoLinhaPassos from '../components/secoes/SecaoLinhaPassos.vue'
 import AuthorBox from '../components/base/AuthorBox.vue'
 import HeroEscuro from '../components/base/HeroEscuro.vue'
 import BannerCta from '../components/base/BannerCta.vue'
@@ -14,6 +16,7 @@ import NotFoundView from './NotFoundView.vue'
 import { artigos, artigoPorSlug } from '../content/index.js'
 import { PILARES, ctaDoPilar, relacionados } from '../data/pilares.js'
 import { FOTO_ARTIGO, FOTO_FUNDO, FOTO_GUTO } from '../data/fotos.js'
+import { negocio } from '../data/negocio.js'
 import { useSeo, cfgSeo } from '../composables/useSeo.js'
 import { schemaArtigo, schemaFaq, schemaBreadcrumb } from '../lib/seo.js'
 import { track } from '../lib/tracking.js'
@@ -39,11 +42,23 @@ const partes = computed(() => {
   return [html.slice(0, corte), html.slice(corte)]
 })
 
+// a trilha termina no tema: o título já é o H1 logo abaixo
 const trilha = computed(() => [
   { texto: 'Blog', to: '/blog' },
   { texto: pilar.value?.nome || '', to: `/blog/pilar/${a.value?.pilar}` },
-  { texto: a.value?.titulo || '' },
 ])
+const ITENS_RAIOX = ['3 achados sobre o seu perfil', '20 minutos de conversa', `Gratuito, em até ${negocio.prazoRaioX}`]
+// a escada da oferta, com a leitura como o passo atual
+const PASSOS = [
+  { rotulo: 'Agora', titulo: 'Ler e entender', texto: 'A causa do problema, explicada.', aqui: true },
+  {
+    rotulo: `Gratuito · ${negocio.prazoRaioX}`,
+    titulo: 'Raio-X do Posicionamento',
+    texto: '3 achados sobre o seu perfil.',
+  },
+  { rotulo: negocio.prazoDiagnostico, titulo: 'Diagnóstico de Território', texto: 'O plano, por escrito.' },
+  { rotulo: 'Sob proposta', titulo: 'Agenda por Evidência', texto: 'O plano implantado, com a gente.' },
+]
 
 if (a.value) {
   useSeo({
@@ -66,8 +81,16 @@ if (a.value) {
 }
 
 const ativo = ref('')
+const lido = ref(0)
 let obs
+// progresso: quanto do corpo do texto já passou do meio da tela
+const medir = () => {
+  const r = document.querySelector('.corpo')?.getBoundingClientRect()
+  if (r?.height) lido.value = ((innerHeight / 2 - r.top) / r.height) * 100
+}
 onMounted(() => {
+  addEventListener('scroll', medir, { passive: true })
+  medir()
   if (a.value) track('ver_artigo', { slug: a.value.slug })
   if (typeof IntersectionObserver === 'undefined') return
   obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (ativo.value = e.target.id)), {
@@ -75,7 +98,10 @@ onMounted(() => {
   })
   document.querySelectorAll('.corpo h2[id]').forEach((h) => obs.observe(h))
 })
-onBeforeUnmount(() => obs?.disconnect())
+onBeforeUnmount(() => {
+  obs?.disconnect()
+  removeEventListener('scroll', medir)
+})
 </script>
 
 <template>
@@ -87,62 +113,61 @@ onBeforeUnmount(() => obs?.disconnect())
       <p class="artigo-meta">
         <BaseImagem :src="FOTO_GUTO.src" decorativa :largura="40" :altura="40" sizes="40px" carregamento="eager" />
         <span
-          >Por Guto Oliveira · <time :datetime="a.data">{{ dataFmt }}</time> · {{ a.minutos }} min de leitura</span
+          >Por Guto Oliveira · <time :datetime="a.data">{{ dataFmt }}</time></span
         >
+        <span class="artigo-meta__min">{{ a.minutos }} min de leitura</span>
       </p>
+      <template v-if="foto" #lateral
+        ><FotoArtigo :src="foto.src" :alt="foto.alt" proporcao="4/3" :largura="1200" :altura="900" carregamento="eager"
+      /></template>
     </HeroEscuro>
-    <div v-if="foto" class="artigo-capa">
-      <div class="container"
-        ><FotoArtigo
-          :src="foto.src"
-          :alt="foto.alt"
-          proporcao="21/9"
-          :largura="1600"
-          :altura="686"
-          carregamento="eager"
-      /></div>
-    </div>
-
-    <div class="leitura">
-      <aside class="resumo" data-teste="resumo" aria-label="Resumo">
-        <p class="resumo__t">Em 30 segundos</p>
-        <ul v-if="a.emTrintaSegundos?.length"
-          ><li v-for="l in a.emTrintaSegundos" :key="l">{{ l }}</li></ul
-        >
-        <p v-else>{{ a.resumo }}</p>
-      </aside>
-      <CtaLinha data-teste="cta-topo" class="cta-topo" posicao="topo-artigo" :origem="a.slug" />
-    </div>
 
     <div class="artigo-grid container">
-      <TocSticky :items="a.toc" :ativo="ativo" />
+      <aside class="artigo-lateral" aria-label="Leitura">
+        <BarraLeitura :valor="lido" />
+        <TocSticky :items="a.toc" :ativo="ativo" />
+        <CtaLinha data-teste="cta-topo" posicao="topo-artigo" :origem="a.slug" />
+      </aside>
       <article class="corpo">
+        <aside class="resumo" data-teste="resumo" aria-label="Resumo">
+          <p class="resumo__t">Em 30 segundos</p>
+          <ul v-if="a.emTrintaSegundos?.length"
+            ><li v-for="l in a.emTrintaSegundos" :key="l">{{ l }}</li></ul
+          >
+          <p v-else>{{ a.resumo }}</p>
+        </aside>
         <div v-html="partes[0]" />
         <BannerCta
           v-if="partes[1]"
           data-teste="cta-meio"
           aria-label="Convite"
+          rotulo="Pausa rápida"
           :titulo="cta.titulo"
+          :itens="ITENS_RAIOX"
           :foto="FOTO_FUNDO.meio"
           :texto="cta.botao"
           posicao="meio"
           :origem="a.slug"
         />
         <div v-html="partes[1]" />
-        <BannerCta
-          data-teste="cta-fim"
-          titulo="Você leu o diagnóstico geral. Quer o do seu perfil?"
-          :foto="FOTO_FUNDO.fim"
-          :texto="cta.botao"
-          posicao="fim"
-          :origem="a.slug"
-        />
         <AuthorBox />
       </article>
     </div>
 
-    <section class="mais container" data-teste="relacionados" aria-labelledby="mais">
-      <h2 id="mais">Continue lendo</h2>
+    <SecaoLinhaPassos
+      data-teste="cta-fim"
+      rotulo="Depois da leitura"
+      titulo="Você entendeu o problema."
+      destaque="O próximo passo é ver no seu perfil."
+      :passos="PASSOS"
+      :cta="{ texto: cta.botao, posicao: 'fim', origem: a.slug }"
+    />
+
+    <section class="mais secao container" data-teste="relacionados" aria-labelledby="mais">
+      <div class="cab-home">
+        <h2 id="mais">Continue no mesmo tema</h2>
+        <RouterLink :to="`/blog/pilar/${a.pilar}`">Ver todos de {{ pilar?.nome }} →</RouterLink>
+      </div>
       <div class="grid-cards"><ArticleCard v-for="r in rel" :key="r.slug" :artigo="r" /></div>
     </section>
   </div>

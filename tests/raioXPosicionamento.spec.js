@@ -76,12 +76,11 @@ describe('CF-02: prazo do Raio-X', () => {
 
 describe('CF-06 / CI-03: CTAs do artigo (pilar agenda)', () => {
   const ARTIGO = '/blog/agenda-cheia-tatuador'
-  it('a linha do topo vem logo depois do "Em 30 segundos" e rastreia topo-artigo', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): a linha do topo foi para a coluna lateral, ao lado do texto
+  it('a linha do topo fica na coluna lateral, antes do banner do meio, e rastreia topo-artigo', async () => {
     const w = await abrir(ARTIGO)
-    const resumo = document.querySelector('[data-teste="resumo"]')
-    const topo = document.querySelector('[data-teste="cta-topo"]')
+    const topo = document.querySelector('.artigo-lateral [data-teste="cta-topo"]')
     expect(topo).not.toBeNull()
-    expect(antes(resumo, topo)).toBe(true)
     expect(antes(topo, document.querySelector('[data-teste="cta-meio"]'))).toBe(true)
     expect(textoLimpo(topo)).toContain('Prefere que a gente olhe o seu perfil?')
     const link = w.find('[data-teste="cta-topo"] a')
@@ -100,26 +99,26 @@ describe('CF-06 / CI-03: CTAs do artigo (pilar agenda)', () => {
     expect(meio.find('.banner-cta__titulo').text()).toBe('A agenda oscila. O seu perfil pode estar explicando por quê.')
     expect(meio.find('a').text()).toBe('Ver o que o meu perfil comunica')
   })
-  it('o banner do fim tem o título novo e o botão do pilar', async () => {
+  it('o fim ("Depois da leitura") tem o título novo e o botão do pilar', async () => {
     const w = await abrir(ARTIGO)
     const fim = w.find('[data-teste="cta-fim"]')
-    expect(fim.find('.banner-cta__titulo').text()).toBe('Você leu o diagnóstico geral. Quer o do seu perfil?')
-    expect(fim.find('a').text()).toBe('Ver o que o meu perfil comunica')
+    expect(textoLimpo(fim.find('h2').element)).toBe('Você entendeu o problema. O próximo passo é ver no seu perfil.')
+    expect(fim.find('a.btn--primario').text()).toBe('Ver o que o meu perfil comunica')
   })
 })
 
 describe('CF-07 / CI-04: banner na listagem do blog', () => {
-  it('/blog: o banner fica entre o 3º e o 4º card, com posicao blog-lista e a nota do prazo', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): a faixa vem depois da lista, com título novo
+  it('/blog: o banner fica depois do último card, com posicao blog-lista e a nota do prazo', async () => {
     const w = await abrir('/blog')
     const banners = document.querySelectorAll('[data-teste="cta-lista"]')
     expect(banners).toHaveLength(1)
     const cards = [...document.querySelectorAll('main .grid-cards .card-artigo')]
     expect(cards.length).toBeGreaterThan(3)
-    expect(antes(cards[2], banners[0])).toBe(true)
-    expect(antes(banners[0], cards[3])).toBe(true)
+    expect(antes(cards.at(-1), banners[0])).toBe(true)
     const banner = w.find('[data-teste="cta-lista"]')
     expect(banner.find('.banner-cta__titulo').text()).toBe(
-      'Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil.',
+      'O artigo explica o problema. O Raio-X mostra onde ele está no seu perfil.',
     )
     expect(banner.find('.banner-cta__nota').text()).toBe(
       `Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`,

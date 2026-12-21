@@ -60,10 +60,11 @@ describe('CF-25 Home', () => {
 })
 
 describe('CF-26 Blog e Pilar', () => {
-  it('H1 Blog, destaque + cards, todos os 7 artigos e CTA de fim', async () => {
+  // nova UI do blog (docs/specs/blog-nova-ui.md): H1 de promessa e o mais recente no hero
+  it('H1 do blog, mais recente no hero + cards, todos os 7 artigos e CTA da lista', async () => {
     const w = await abrir('/blog')
-    expect(w.find('h1').text()).toBe('Blog')
-    expect(w.find('.destaque').exists()).toBe(true)
+    expect(w.find('h1').text()).toContain('cliente certo.')
+    expect(w.find('.modulo-stage .card-artigo__selo').exists()).toBe(true)
     expect(w.findAll('main .card-artigo')).toHaveLength(artigos.length)
     expect(w.find('.banner-cta a').attributes('href')).toMatch(/^\/raio-x/)
   })
@@ -79,10 +80,10 @@ describe('CF-27 Artigo', () => {
     const w = await abrir(`/blog/${a.slug}`)
     expect(w.findAll('h1')).toHaveLength(1)
     expect(w.find('.artigo-hero nav[aria-label]').exists()).toBe(true)
-    expect(w.find('.artigo-capa img').attributes('alt').length).toBeGreaterThan(8)
+    expect(w.find('.artigo-hero .hero-escuro__lateral img').attributes('alt').length).toBeGreaterThan(8)
     expect(w.find('[data-teste="resumo"]').text()).toContain('Em 30 segundos')
     expect(w.find('.toc').exists()).toBe(true)
-    const ctas = w.findAll('.banner-cta a')
+    const ctas = w.findAll('.banner-cta a, [data-teste="cta-fim"] a.btn--primario')
     expect(ctas.length).toBe(2)
     for (const c of ctas) expect(c.attributes('href')).toBe(`/raio-x?de=${a.slug}`)
     expect(w.find('aside[aria-label="Sobre o autor"] img').exists()).toBe(true)
