@@ -10,7 +10,7 @@ export function montarMensagem(d, origem = '') {
     `Cidade: ${d.cidade}`,
     `Faturamento mensal: ${d.faturamento}`,
     `Maior incômodo: ${d.dor}`,
-    `Perfis para analisar: ${(d.referencias || []).join(', ')}`,
+    `Perfis do meu mercado: ${(d.referencias || []).join(', ')}`,
     `WhatsApp: ${d.telefone}`,
   ]
   if (origem) linhas.push(`Vim pelo artigo: ${origem}`)

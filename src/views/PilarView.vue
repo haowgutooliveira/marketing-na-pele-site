@@ -42,7 +42,7 @@ if (existe.value) {
       data-teste="cta-lista"
       titulo="Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil."
       :foto="FOTO_FUNDO.blog"
-      :nota="`Gratuito. Feito à mão. Resposta em até ${negocio.prazoRaioX}.`"
+      :nota="`Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`"
       posicao="blog-lista"
     />
     <div v-if="lista.length > 3" class="grid-cards"

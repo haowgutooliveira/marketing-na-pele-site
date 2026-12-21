@@ -28,23 +28,29 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     const w = await abrir('/raio-x')
     const main = w.find('main').element
     expect(textoLimpo(main.querySelector('.rotulo'))).toBe(
-      'Raio-X do Posicionamento · gratuito · feito à mão · sem senha',
+      'Raio-X do Posicionamento · gratuito · análise individual · sem senha',
     )
     expect(textoLimpo(main.querySelector('h1'))).toBe(
       'O cliente que paga o que você vale já passou pelo seu perfil. O que ele viu?',
     )
-    expect(main.querySelector('.lead').textContent).toContain('Peça o Raio-X do Posicionamento do seu Instagram.')
+    expect(main.querySelector('.lead').textContent).toContain(
+      'O Raio-X do Posicionamento mostra o que está acontecendo',
+    )
     expect(main.querySelector('.lead').textContent).toContain(`Resposta em até ${negocio.prazoRaioX}.`)
     expect(textoLimpo(main.querySelector('a[href="#form-raiox"]'))).toBe('Quero meu Raio-X do Posicionamento')
   })
-  it('os 3 entregáveis, com a conversa de 20 minutos no 03', async () => {
+  it('os 3 motivos para pedir o Raio-X, com a conversa de 20 minutos no 03 (Fase 2b: porquê antes do quê)', async () => {
     const w = await abrir('/raio-x')
+    expect(w.find('.beneficios').element.closest('aside').querySelector('h2').textContent).toBe(
+      'Por que pedir o seu Raio-X',
+    )
     const itens = w.findAll('.beneficios li strong').map((s) => s.text())
     expect(itens).toEqual([
-      '3 achados sobre o seu posicionamento',
-      'Comparação com as suas referências',
-      'Uma conversa de 20 minutos',
+      'Entender por que o cliente certo não te chama',
+      'Parar de adivinhar o que postar',
+      'Sair sabendo o que fazer primeiro',
     ])
+    expect(w.findAll('.beneficios li')[2].text()).toContain('conversa de 20 minutos')
   })
   it('FAQ com o "Por que é gratuito?" e o formulário presente', async () => {
     const w = await abrir('/raio-x')
@@ -119,7 +125,7 @@ describe('CF-07 / CI-04: banner na listagem do blog', () => {
       'Lendo sobre agenda, preço e posicionamento? Veja como isso aparece no seu perfil.',
     )
     expect(banner.find('.banner-cta__nota').text()).toBe(
-      `Gratuito. Feito à mão. Resposta em até ${negocio.prazoRaioX}.`,
+      `Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`,
     )
     await banner.find('a').trigger('click')
     expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'blog-lista', origem: '' })
@@ -212,5 +218,319 @@ describe('CI-01: a chamada do concorrente não aparece no site', () => {
       const w = await abrir(r)
       expect(w.text(), r).not.toMatch(/avalia[cç][aã]o\s+estrat[eé]gica/i)
     }
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Fase 2: copy de posicionamento ("para quem o seu perfil fala")
+// ---------------------------------------------------------------------------
+const CAUSA = 'não diz para quem ele é'
+
+describe('F2-CF-02: home com a seção da causa depois do mural', () => {
+  it('título, texto e posição entre o mural e o método', async () => {
+    await abrir('/')
+    const secoes = [...document.querySelectorAll('main section')]
+    const mural = document.querySelector('main .mural').closest('section')
+    const causa = secoes.find((s) => s.textContent.includes('É para quem o seu perfil fala.'))
+    const metodo = secoes.find((s) => s.textContent.includes('O método Agenda por Evidência'))
+    expect(causa).toBeDefined()
+    expect(causa.classList.contains('secao--escura')).toBe(true)
+    expect(textoLimpo(causa.querySelector('h2'))).toBe('Não é o seu trabalho. É para quem o seu perfil fala.')
+    expect(causa.textContent).toContain(CAUSA)
+    expect(causa.textContent).toContain('O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.')
+    const depoisDoMural = secoes.filter((s) => antes(mural, s) && !mural.contains(s))[0]
+    expect(depoisDoMural).toBe(causa)
+    expect(antes(causa, metodo)).toBe(true)
+  })
+  it('o botão leva ao Raio-X e rastreia posicao=causa', async () => {
+    const w = await abrir('/')
+    const sec = w.findAll('main section').find((s) => s.text().includes('É para quem o seu perfil fala.'))
+    const a = sec.find('a')
+    expect(a.text()).toBe('Ver para quem o meu perfil fala')
+    expect(a.attributes('href')).toBe('/raio-x')
+    await a.trigger('click')
+    expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'causa', origem: '' })
+  })
+  it('o hero da home não muda', async () => {
+    const w = await abrir('/')
+    expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
+      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+  })
+})
+
+describe('F2-CF-03: /raio-x cita a causa', () => {
+  it('o apoio abre pelo porquê e não lista o que analisamos', async () => {
+    const w = await abrir('/raio-x')
+    const t = w.find('main .lead').text()
+    expect(t).toContain('O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem.')
+    expect(t).toContain('ele passa reto, ou chega pedindo desconto.')
+    expect(t).toContain('O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê.')
+    expect(t).not.toMatch(/bio|feed|destaques/i)
+  })
+  it('FAQ "Por que postar mais não resolve?" logo depois de "Por que é gratuito?"', async () => {
+    const w = await abrir('/raio-x')
+    const titulos = w.findAll('summary').map((s) => s.text())
+    const i = titulos.indexOf('Por que é gratuito?')
+    expect(i).toBeGreaterThanOrEqual(0)
+    expect(titulos[i + 1]).toBe('Por que postar mais não resolve?')
+    const det = w.findAll('details').find((d) => d.text().includes('Por que postar mais não resolve?'))
+    expect(det.text()).toContain(CAUSA)
+  })
+})
+
+describe('F2-CF-04: /metodo abre pela causa', () => {
+  it('o apoio do topo contrasta com "postar mais" sem explicar o método', async () => {
+    const w = await abrir('/metodo')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.',
+    )
+  })
+  it('o bloco "Por que postar mais não resolve" vem antes de "Como funciona"', async () => {
+    await abrir('/metodo')
+    const h2 = [...document.querySelectorAll('main h2')]
+    const causa = h2.find((h) => h.textContent.trim() === 'Por que postar mais não resolve')
+    const como = h2.find((h) => h.textContent.trim() === 'Como funciona')
+    expect(causa).toBeDefined()
+    expect(antes(causa, como)).toBe(true)
+    const bloco = causa.closest('section')
+    expect(bloco.textContent).toContain(CAUSA)
+    expect(bloco.textContent).toContain('Agenda por Evidência')
+  })
+})
+
+describe('F2-CI-01: guarda de termos (afirmações de risco sobre nós mesmos)', () => {
+  const PROIBIDOS = [
+    /\b(o|a) únic[oa] (agência|método)\b/i,
+    /\bsomos (os |as |a |o )?(primeir|pioneir|únic)/i,
+    /\b(ajudamos|vamos|garantimos)( você| te)? a lotar\b/i,
+    /\blotamos\b/i,
+    /\bnossa equipe\b/i,
+    /\bnossos especialistas\b/i,
+    /tattoofamily/i,
+    /\baprendiz\b/i,
+    /sem destinatário/i,
+  ]
+  it('nenhum arquivo do site faz essas afirmações', () => {
+    const achados = FONTES.flatMap((f) => {
+      const t = readFileSync(f, 'utf8')
+      return PROIBIDOS.filter((r) => r.test(t)).map((r) => `${f}: ${r}`)
+    })
+    expect(achados).toEqual([])
+  })
+  it('o uso crítico em artigo continua permitido', () => {
+    const t = 'Cursos prometem "lotar a agenda em 60 dias". Você não precisa ser pioneiro para posicionar.'
+    expect(PROIBIDOS.filter((r) => r.test(t))).toEqual([])
+  })
+})
+
+describe('F2-CI-02: voz plural nas páginas de captação', () => {
+  for (const r of ['/raio-x', '/obrigado']) {
+    it(`${r} não fala em nome do Guto`, async () => {
+      const w = await abrir(r)
+      expect(w.find('main').text()).not.toContain('Guto')
+    })
+  }
+})
+
+describe('F2: botão amarelo na faixa escura da causa', () => {
+  const css = readFileSync('src/assets/main.css', 'utf8')
+  it('o botão primário dentro de .secao--escura .acoes é amarelo, como o do hero', () => {
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario\s*\{[^}]*background:\s*var\(--amarelo\)/)
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario\s*\{[^}]*color:\s*var\(--tinta\)/)
+  })
+  it('o hover mantém o texto escuro e o sombreado azul do hero', () => {
+    expect(css).toMatch(/\.secao--escura \.acoes \.btn--primario:hover\s*\{[^}]*box-shadow/)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Fase 2b: o site mostra o resultado, não o "como" (proteger o método)
+// ---------------------------------------------------------------------------
+const FAQ_PIERCER = 'Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.'
+const mainSemRuido = (w) => {
+  const c = w.find('main').element.cloneNode(true)
+  c.querySelectorAll('.card-artigo, [data-teste="relacionados"]').forEach((n) => n.remove())
+  return c.textContent.replace(/\s+/g, ' ')
+}
+const descricao = () => document.head.querySelector('meta[name="description"]').getAttribute('content')
+
+describe('F2b-CF-01: /raio-x sem o "como"', () => {
+  it('FAQ do body piercer e legenda da foto', async () => {
+    const w = await abrir('/raio-x')
+    const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
+    expect(det.text()).toContain(FAQ_PIERCER)
+    expect(w.find('.hero-escuro').text()).toContain('Cliente certo')
+    expect(w.find('.hero-escuro').text()).not.toContain('Referência')
+  })
+  it('os motivos explicam o resultado, em linguagem do cliente', async () => {
+    const w = await abrir('/raio-x')
+    const t = w.find('.beneficios').text()
+    expect(t).toContain('Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.')
+    expect(t).toContain('quem é o cliente que escolhe o seu trabalho')
+  })
+})
+
+describe('F2b-CF-02: home sem o "como"', () => {
+  it('apoio do hero, H1 intacto e 3 passos novos', async () => {
+    const w = await abrir('/')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.',
+    )
+    expect(textoLimpo(w.find('main .modulo-stage h1').element)).toBe(
+      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
+    expect(passos).toEqual([
+      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir.',
+      'Definimos o posicionamento. Estilo, cliente-alvo e a linguagem do seu perfil.',
+      'Desenhamos a jornada. Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.',
+    ])
+  })
+  it('FAQ do body piercer', async () => {
+    const w = await abrir('/')
+    const det = w.findAll('details').find((d) => d.text().includes('Funciona para body piercer e estúdio?'))
+    expect(det.text()).toContain(FAQ_PIERCER)
+  })
+})
+
+describe('F2b-CF-03: /metodo sem o "como"', () => {
+  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 passos novos', async () => {
+    const w = await abrir('/metodo')
+    const bloco = w.findAll('section').find((s) => s.text().includes('Por que postar mais não resolve'))
+    expect(bloco.text()).toContain(
+      'antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.',
+    )
+    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
+    expect(passos).toEqual([
+      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.',
+      'Definimos a comunicação. Estilo, cliente-alvo e linguagem do seu perfil.',
+      'Desenhamos e implantamos a jornada. Seis etapas, do primeiro olhar à recomendação.',
+    ])
+  })
+})
+
+describe('F2b-CF-04: /diagnostico sem o "como"', () => {
+  it('apoio, frase e itens das duas colunas', async () => {
+    const w = await abrir('/diagnostico')
+    expect(w.find('main .modulo-stage .lead').text()).toBe(
+      'O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
+    )
+    expect(w.find('.frase-grande').text()).toContain('O nosso começa por entender o cliente que você quer atender.')
+    const itens = w.findAll('.comparar li').map((l) => l.text().replace(/^[—→·]/, ''))
+    expect(itens).toContain('Quem é o cliente que escolhe o seu trabalho')
+    expect(itens).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho')
+    expect(itens).toContain('O que leva esse cliente a escolher você, e o que o faz desistir')
+    const lista = w.findAll('.modulo-texto-imagem li').map((l) => l.text())
+    expect(lista).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho.')
+  })
+})
+
+describe('F2b-CF-05: SEO e botão do pilar', () => {
+  it('descrições de SEO da home, /metodo e /diagnostico', async () => {
+    await abrir('/')
+    expect(descricao()).toBe(
+      'Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+    )
+    document.head.innerHTML = ''
+    await abrir('/metodo')
+    expect(descricao()).toBe(
+      'Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.',
+    )
+    document.head.innerHTML = ''
+    await abrir('/diagnostico')
+    expect(descricao()).toBe(
+      'Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.',
+    )
+  })
+  it('botão do pilar autoridade-e-posicionamento', async () => {
+    const { ctaDoPilar } = await import('../src/data/pilares.js')
+    expect(ctaDoPilar('autoridade-e-posicionamento').botao).toBe('Ver onde o meu perfil se confunde')
+  })
+})
+
+describe('F2b-CI-01: guarda do método (o site não diz como o Raio-X é feito)', () => {
+  const PROIBIDOS = [
+    /admira/i,
+    /compar(amos|ação|ar|a)\b/i,
+    /perfis de referência/i,
+    /analisarmos/i,
+    /atendem bem/i,
+    /suas referências/i,
+    /auditamos|audita\b|auditoria/i,
+    /concorrentes/i,
+    /curtiu|comentou|salvou/i,
+    /engaj/i,
+    /já atrai/i,
+    /ver, ouvir e ler/i,
+    /quer consumir/i,
+  ]
+  const achados = (txt) => PROIBIDOS.filter((r) => r.test(txt)).map(String)
+  for (const r of ['/', '/raio-x', '/metodo', '/diagnostico']) {
+    it(`${r}: nenhum termo que revele o método`, async () => {
+      const w = await abrir(r)
+      expect(achados(mainSemRuido(w))).toEqual([])
+      expect(achados(descricao())).toEqual([])
+    })
+  }
+  it('o botão de nenhum pilar revela o método', async () => {
+    const { CTA_POR_PILAR } = await import('../src/data/pilares.js')
+    expect(achados(JSON.stringify(CTA_POR_PILAR))).toEqual([])
+  })
+  it('o guarda reconhece o que deve barrar', () => {
+    expect(achados('comparamos com os perfis que você admira')).toHaveLength(2)
+    expect(achados('mapeamos o que o seu cliente quer ver, ouvir e ler')).toHaveLength(1)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Fase 3: sem "feito à mão" e para quem é o Raio-X
+// ---------------------------------------------------------------------------
+describe('F3-CF-01: nenhuma página fala em "à mão"', () => {
+  const AMADOR = /à mão|a mão\b|artesanal|manualmente/i
+  for (const r of ['/', '/raio-x', '/metodo', '/diagnostico', '/blog', '/blog/pilar/agenda', '/obrigado']) {
+    it(`${r}: sem termos de amadorismo no texto nem no SEO`, async () => {
+      const w = await abrir(r)
+      expect(w.text()).not.toMatch(AMADOR)
+      expect(descricao()).not.toMatch(AMADOR)
+    })
+  }
+  it('/raio-x: SEO, FAQ e notas usam "análise individual"', async () => {
+    const w = await abrir('/raio-x')
+    expect(descricao()).toContain('analisamos o posicionamento do seu Instagram')
+    expect(w.find('aside').text()).toContain('Gratuito. Análise individual. Sem senha.')
+    const det = w.findAll('details').find((d) => d.text().includes('Por que é gratuito?'))
+    expect(det.text()).toContain('Como cada análise é individual, atendemos um número limitado de perfis por semana.')
+  })
+  it('as notas do /blog e do pilar usam "análise individual"', async () => {
+    const blog = await abrir('/blog')
+    expect(blog.text()).toContain(`Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`)
+    document.body.innerHTML = ''
+    const pilar = await abrir('/blog/pilar/agenda')
+    expect(pilar.text()).toContain(`Gratuito. Análise individual. Resposta em até ${negocio.prazoRaioX}.`)
+  })
+})
+
+describe('F3-CF-02: para quem é o Raio-X', () => {
+  it('linha no aside, depois dos motivos', async () => {
+    const w = await abrir('/raio-x')
+    const aside = w.find('aside').element
+    const p = [...aside.querySelectorAll('p')].find((x) =>
+      x.textContent.includes('Para quem já tem trabalho de qualidade e demanda'),
+    )
+    expect(p).toBeDefined()
+    expect(textoLimpo(p)).toBe(
+      'Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.',
+    )
+    expect(antes(aside.querySelector('.beneficios'), p)).toBe(true)
+  })
+  it('FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?"', async () => {
+    const w = await abrir('/raio-x')
+    const titulos = w.findAll('summary').map((s) => s.text())
+    const i = titulos.indexOf('Por que postar mais não resolve?')
+    expect(titulos[i + 1]).toBe('Para quem é o Raio-X?')
+    const det = w.findAll('details').find((d) => d.text().includes('Para quem é o Raio-X?'))
+    expect(det.text()).toContain('que já têm demanda e querem atrair o cliente que paga o que o trabalho vale')
+    expect(det.text()).toContain('damos prioridade a quem já está nessa fase')
   })
 })

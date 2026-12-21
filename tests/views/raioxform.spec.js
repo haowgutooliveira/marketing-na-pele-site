@@ -60,6 +60,8 @@ describe('RaioXForm: caminho feliz (CF-08)', () => {
     expect(w.find('[data-teste="sucesso"]').exists()).toBe(true)
     expect(w.findAll('[data-teste="sucesso"] ol li')).toHaveLength(3)
     expect(w.text()).toContain('5 dias úteis')
+    expect(w.find('[data-teste="sucesso"] ol li:first-child').text()).toBe('Envie a mensagem abaixo para a gente.')
+    expect(w.find('[data-teste="sucesso"]').text()).not.toContain('Guto')
     expect(w.find('[data-teste="sucesso"] ol li:last-child').text()).toBe(
       'Você recebe os 3 achados e marcamos uma conversa de 20 minutos.',
     )
@@ -173,6 +175,15 @@ describe('RaioXForm: perfis de referência', () => {
     expect(w.text()).toMatch(/3 a 8/)
     expect(w.find('[data-teste="contador"]').text()).toContain('0 de 8')
   })
+  it('F2c: o rótulo e a dica pedem os @ sem dizer o que fazemos com eles', () => {
+    const w = montar()
+    expect(w.find('label[for="rx-referencias"]').text()).toBe('Perfis do seu mercado (de 3 a 8)')
+    expect(w.find('#dica-ref').text()).toBe(
+      'Tatuadores ou estúdios que você acompanha. Digite o @ e aperte Enter, espaço, vírgula ou ponto e vírgula.',
+    )
+    const campo = w.find('#rx-referencias').element.closest('.campo').textContent
+    expect(campo).not.toMatch(/refer[êe]ncia|analis|atendem bem|atrair/i)
+  })
   it('Enter vira uma <div> com o @ e limpa o campo', async () => {
     const w = montar()
     await addRef(w, 'ref.um')
@@ -253,7 +264,7 @@ describe('RaioXForm: perfis de referência', () => {
     await preencher(w)
     await w.find('form').trigger('submit')
     expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain(
-      'Perfis para analisar: @ref.um, @ref.dois, @ref.tres',
+      'Perfis do meu mercado: @ref.um, @ref.dois, @ref.tres',
     )
   })
   it('Enter no campo não envia o formulário', async () => {
@@ -360,17 +371,17 @@ describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
   it('sem aceite, o evento de medição não leva a faixa de faturamento', async () => {
     localStorage.setItem('mnp_consent', 'recusado')
     const w = montar({ origem: 'x' })
-    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await preencher(w, { faturamento: FATURAMENTOS[1] })
     await w.find('form').trigger('submit')
     expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: 'x' })
-    expect(JSON.stringify(window.dataLayer)).not.toContain(FATURAMENTOS[0])
+    expect(JSON.stringify(window.dataLayer)).not.toContain(FATURAMENTOS[1])
   })
   it('o evento de medição leva a faixa escolhida (com aceite)', async () => {
     localStorage.setItem('mnp_consent', 'aceito')
     const w = montar()
-    await preencher(w, { faturamento: FATURAMENTOS[0] })
+    await preencher(w, { faturamento: FATURAMENTOS[1] })
     await w.find('form').trigger('submit')
-    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[0] })
+    expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[1] })
   })
 })
 

@@ -118,3 +118,167 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 ## Premissas
 1. A frase de escassez no FAQ ("atendemos um número limitado de perfis por semana") é verdadeira. Se não for, sai.
 2. O CRM (`marketing-na-pele-crm`) não muda.
+
+---
+
+# Fase 2: copy de posicionamento ("para quem o seu perfil fala")
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento` (retomada a partir da `main`, depois dos PRs #16 e #17)
+Status: **APROVADO em 2026-12-21**, com o ajuste de linguagem abaixo
+
+## Contexto
+A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao site um **mecanismo do problema** com nome próprio, para que a Marketing na Pele não soe como mais uma agência que promete agenda cheia. Base: `Marketing na Pele/Oferta/POSICIONAMENTO-MECANISMO-PUV.md` (skill CopyFlow `02-posicionamento-puv`, adaptada).
+
+- **Causa (problema):** o perfil mostra bom trabalho, mas **não diz para quem ele é**. Internamente chamamos de "perfil sem destinatário", mas **esse termo não vai ao ar**: o Guto não tem certeza de que o ICP entende. No site, a causa é dita em linguagem simples, e o nome próprio que aparece é o **Raio-X do Posicionamento**.
+- **Solução:** *Agenda por Evidência* (sem mudança).
+- **P.U.V.:** "Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja."
+
+## Decisões (entrevista de 2026-12-21)
+- **Voz:** plural coerente em todo o site. Nunca "nossa equipe" nem especialistas sem nome. O byline "Por Guto Oliveira" e o AuthorBox continuam (autoria do artigo).
+- **Não citar a @tattoofamily.studio** nem "aprendiz". **Sem Raio-X de exemplo.**
+- **Hero da home não muda** (mudou no PR #16). A P.U.V. de contraste vai para o `/metodo`.
+- **Home:** seção nova da causa **depois do mural**, em faixa escura (`SecaoTextoEscuro`), com CTA.
+- **Kit:** `SecaoTextoEscuro` ganha a prop opcional `cta` (`{ texto?, posicao? }`, via `CtaButton`), também aceita no JSON. Sem `cta`, nada muda na tela (o Diagnóstico ganha só o marcador invisível `<!--v-if-->` do Vue, como o `/metodo` na Fase 1).
+- **`/metodo`:** apoio do topo vira a P.U.V.; bloco novo (`ModuloTextoCompleto`) "Por que postar mais não resolve" **antes** de "Como funciona".
+- **Termos proibidos (guarda):** só afirmações de risco sobre nós mesmos. "Agenda cheia" continua permitida (nome do pilar e o FAQ "Vocês prometem agenda cheia?"). Uso crítico em artigo ("cursos prometem lotar a agenda") é permitido.
+- **Sem promessa de frequência sem prova:** nada de "a maioria dos perfis" ou "em X perfis analisados" até existirem Raio-X feitos.
+
+## Copy proposta (aprovar junto com a spec)
+
+### Home: seção da causa (depois do mural)
+- **Título:** Não é o seu trabalho. É para quem o seu perfil fala.
+- **Texto:** O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.
+- **Botão:** Ver para quem o meu perfil fala (`posicao: causa`)
+
+### `/raio-x`
+- **Apoio (muda só o trecho do meio):** Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques **para descobrir para quem o seu perfil está falando hoje**, comparamos com os perfis que você admira e mostramos 3 achados sobre o que está atraindo ou afastando o cliente certo. Depois, uma conversa de 20 minutos para explicar cada um. Resposta em até {{prazoRaioX}}.
+- **FAQ nova (depois de "Por que é gratuito?"):** *Por que postar mais não resolve?* Porque o problema pode estar antes do post: um perfil que mostra bom trabalho, mas não diz para quem ele é. Mais posts de um perfil assim trazem mais contatos do mesmo tipo. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.
+
+### `/metodo`
+- **Apoio do topo:** Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.
+- **Bloco novo, "Por que postar mais não resolve":**
+  Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.
+  O efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga "é comigo". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.
+  A Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer.
+
+### Voz
+- **Sucesso do formulário:** "Envie a mensagem abaixo para o Guto." → "Envie a mensagem abaixo para a gente."
+- **AuthorBox:** "...a ter uma Agenda cheia e previsível com os clientes certos." → "...a ter uma agenda previsível com o cliente certo."
+
+## Tarefas (fatiadas em TDD)
+- [ ] [F2-CF-01] `SecaoTextoEscuro` com `cta` opcional (componente + validador do JSON). Testes: com `cta`, renderiza o botão com o texto e a posição e dispara `clique_cta`; sem `cta`, nenhum botão (o golden do Diagnóstico muda só pelo marcador `<!--v-if-->`).
+- [ ] [F2-CF-02] Home com a seção da causa depois do mural. Testes: título e texto da spec; a seção vem logo depois do mural e antes do método; botão "Ver para quem o meu perfil fala" leva a `/raio-x` com `posicao=causa`; o hero não muda.
+- [ ] [F2-CF-03] `/raio-x`. Testes: apoio contém "para quem o seu perfil está falando hoje"; FAQ "Por que postar mais não resolve?" vem logo depois de "Por que é gratuito?" e cita "não diz para quem ele é".
+- [ ] [F2-CF-04] `/metodo`. Testes: apoio do topo é a P.U.V.; bloco "Por que postar mais não resolve" vem antes de "Como funciona" e cita "não diz para quem ele é" e "Agenda por Evidência".
+- [ ] [F2-CF-05] Voz. Testes: o sucesso do formulário diz "para a gente" e não cita "Guto"; o AuthorBox não tem "Agenda cheia" e tem "agenda previsível com o cliente certo"; o byline "Por Guto Oliveira" continua no artigo.
+- [ ] [F2-CI-01] Guarda de termos. Testes: varredura de `src/` (sem `__tests__`) e `index.html` sem: "o único/a única" + agência/método; "somos os primeiros/pioneiros/únicos"; "ajudamos/vamos/garantimos ... lotar"; "nossa equipe"; "nossos especialistas"; "tattoofamily"; "aprendiz"; e o termo interno "sem destinatário" (não vai ao ar). O uso crítico dos artigos continua passando.
+- [ ] [F2-CI-02] Voz plural nas páginas de captação. Testes: `/raio-x` e `/obrigado` renderizados não citam "Guto" (o byline do artigo é fora de captação).
+- [ ] [F2-CI-03] Goldens e a11y. Testes: snapshots de `/` e `/metodo` atualizados com justificativa no commit; `/diagnostico` só com o marcador `<!--v-if-->`; axe sem violações em `/`, `/raio-x` e `/metodo`.
+
+## Fora do escopo (registrado)
+- SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
+- Artigos ("Em 30 segundos" com a causa): próxima spec.
+
+---
+
+# Fase 2b: proteger o método (o site mostra o resultado, não o "como")
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento`
+Status: **IMPLEMENTADA em 2026-12-21** (copy v3 aprovada pelo Guto)
+
+## Contexto
+O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atrai o cliente que você quer", que comparamos com "os perfis que você admira" ou com "as suas referências". Isso (a) revela o método, (b) faz parecer fácil de copiar e (c) está conceitualmente errado: o fato de o tatuador gostar de um perfil não significa que o cliente *dele* goste. No Raio-X, o tatuador informa o @ dele, de referências e a cidade; a leitura do mercado dele é cruzada com dados que **só nós sabemos fazer**.
+
+**Princípio novo (vale para todo texto futuro):** o site fala do **resultado** (o que o tatuador passa a enxergar e a ter) e de **"dados do seu mercado"**, sem dizer *quais dados*, *de quem* nem *como são cruzados*. Teste de cada frase: *um concorrente conseguiria copiar o método lendo isso?* Se sim, a frase sai.
+
+## Decisões (2026-12-21)
+- **Porquê antes do quê.** Cada texto abre pelo motivo de o tatuador querer aquilo (o cliente decide em segundos, olhando o perfil; mais post não resolve; o cliente certo some ou chega pedindo desconto) e só depois, e pouco, diz o que ele recebe. Nada de listar o que analisamos (bio, feed, destaques, perfis).
+- **O discurso é sobre o cliente do tatuador e o que o faz escolher (ou desistir), nunca sobre o nosso procedimento.** O Guto deu exemplos de *tom*, não de texto: **frases como "mapeamos o que o seu cliente quer ver, ouvir e ler" eram só contexto e, como copy, ficam ruins.** Elas **não podem aparecer no site**, nem parecidas ("quer consumir", "o interesse do seu cliente"). A copy abaixo é escrita do zero, concreta, na voz de quem entende do negócio.
+- **Vocabulário proibido (o guarda testa):** auditar/auditoria, comparar/comparação, referências/"perfis que você admira", concorrentes, curtiu/comentou/salvou, engajamento/engajar, "já atrai", e as frases-exemplo "ver, ouvir e ler" e "quer consumir".
+- **Escopo:** `/raio-x`, home, `/metodo`, `/diagnostico`, SEOs (home, `/metodo`, `/diagnostico`) e o botão do pilar "autoridade".
+- **Mantém:** plural coerente; "feito à mão" (spec da Fase 1); o nome **Agenda por Evidência**; os H1 já aprovados.
+- **A P.U.V. "mostramos o processo" da Fase 2 está aposentada.**
+- **Formulário (Fase 2c, aprovada em 2026-12-21):** rótulo "Perfis do seu mercado (de 3 a 8)"; dica "Tatuadores ou estúdios que você acompanha. Digite o @…"; erro "Informe pelo menos 3 perfis do seu mercado (de 3 a 8)."; WhatsApp "Perfis do meu mercado: …". O formulário entra no guarda. Só a página de privacidade (descreve o dado coletado) fica de fora.
+
+## Copy proposta (v3)
+
+### `/raio-x`
+- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
+- **Título do bloco lateral:** *O que você recebe* → **Por que pedir o seu Raio-X**
+- **Os 3 itens, como motivos:**
+  1. **Entender por que o cliente certo não te chama** / Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.
+  2. **Parar de adivinhar o que postar** / Você sai sabendo quem é o cliente que escolhe o seu trabalho e o que o seu perfil precisa mostrar a ele.
+  3. **Sair sabendo o que fazer primeiro** / Uma conversa de 20 minutos, por WhatsApp ou vídeo, para explicar cada achado e responder às suas dúvidas.
+- **FAQ "Funciona para body piercer e estúdio?":** Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.
+- **Foto do hero:** legenda "Referência" → "Cliente certo".
+
+### Home
+- **Apoio do hero:** A Marketing na Pele descobre o que faz o seu cliente ideal escolher um tatuador e constrói o seu marketing em cima disso. Sem palpite, sem postar por postar.
+- **"O método Agenda por Evidência, em 3 passos":**
+  1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir.
+  2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.
+  3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.
+- **FAQ "Funciona para body piercer e estúdio?":** igual ao `/raio-x`.
+- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.
+
+### `/metodo`
+- **Apoio do topo:** A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.
+- **Bloco "Por que postar mais não resolve", último parágrafo:** A Agenda por Evidência começa por aí: antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.
+- **"Como funciona" (4 passos → 3):**
+  1. **Entendemos o seu cliente ideal.** O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.
+  2. **Definimos a comunicação.** Estilo, cliente-alvo e linguagem do seu perfil.
+  3. **Desenhamos e implantamos a jornada.** Seis etapas, do primeiro olhar à recomendação.
+- **SEO (descrição):** Antes de criar um post, entendemos o cliente que você quer atender e por que ele escolhe um tatuador. É a Agenda por Evidência, o método da Marketing na Pele.
+
+### `/diagnostico`
+- **Apoio do topo:** O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.
+- **Frase da comparação:** *O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.* → O nosso começa por entender o cliente que você quer atender.
+- **Coluna do Raio-X, item 2:** *Comparação com as suas referências* → Quem é o cliente que escolhe o seu trabalho.
+- **Coluna do Diagnóstico e "O que você recebe":**
+  - *Auditoria de 5 a 8 perfis de referência do seu estilo* → Leitura aprofundada do cliente que escolhe o seu trabalho.
+  - *Mapa do que o seu público-alvo já engajou* → O que leva esse cliente a escolher você, e o que o faz desistir.
+  - Plano de posicionamento e de conteúdo, por escrito (igual) · Conversa de devolutiva (igual).
+- **SEO (descrição):** Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.
+
+### Botão do pilar "autoridade-e-posicionamento"
+- *Comparar o meu perfil com as referências* → **Ver onde o meu perfil se confunde**
+
+## Tarefas (fatiadas em TDD)
+- [x] [F2b-CF-01] `/raio-x` sem o "como". Testes: apoio começa pelo porquê ("O cliente decide em segundos…") e fala do cliente que decide em segundos; título do bloco lateral "Por que pedir o seu Raio-X" com os 3 motivos; FAQ do body piercer; legenda da foto "Cliente certo"; o apoio não lista bio, feed nem destaques.
+- [x] [F2b-CF-02] Home. Testes: apoio do hero novo ("o que faz o seu cliente ideal escolher um tatuador"); "3 passos" novos; FAQ; hero H1 intacto.
+- [x] [F2b-CF-03] `/metodo`. Testes: apoio novo; bloco da causa sem "perfis que já atraem"; "Como funciona" com 3 passos novos.
+- [x] [F2b-CF-04] `/diagnostico`. Testes: apoio, frase, itens das duas colunas e "O que você recebe" novos.
+- [x] [F2b-CF-05] SEO e botão do pilar. Testes: descrições de SEO da home, `/metodo` e `/diagnostico`; `ctaDoPilar('autoridade-e-posicionamento').botao`.
+- [x] [F2b-CI-01] **Guarda do método.** Testes: as frases-exemplo ("ver, ouvir e ler", "quer consumir") nunca aparecem; nas páginas renderizadas (`/`, `/raio-x`, `/metodo`, `/diagnostico`), fora do formulário e dos cards de artigo, nenhuma ocorrência de: *admira*, *comparamos/comparação/comparar*, *perfis de referência*, *suas referências*, *auditamos/audita/auditoria*, *concorrentes*, *curtiu/comentou/salvou*, *engaj*, *já atrai*, *ver, ouvir e ler*, *quer consumir*. O mesmo para os SEOs e o `ctaDoPilar`.
+- [x] [F2b-CI-02] Goldens e a11y. Testes: snapshots de `/`, `/metodo` e `/diagnostico` atualizados com justificativa; axe sem violações.
+
+## Fora do escopo (registrado)
+- **Rótulo do formulário** ("Perfis de referência para analisarmos (de 3 a 8)") e a mensagem de erro do mínimo: decisão pendente do Guto.
+- **Página de privacidade:** continua descrevendo os dados coletados, por obrigação legal.
+- **Artigos do blog:** já estão limpos (nenhuma ocorrência reveladora).
+- **Materiais fora do site** (carrosséis, `Oferta/`, sequência de WhatsApp) podem conter o "como": revisar à parte.
+
+---
+
+# Fase 3: sem "feito à mão" e triagem de quem ainda não pode pagar
+Data: 2026-12-21 · Branch: `feat/raio-x-do-posicionamento`
+Status: **APROVADO em 2026-12-21** (decisões abaixo, dadas pelo Guto)
+
+## Contexto
+1. **"Feito à mão" passa ideia de amadorismo** e de possibilidade de erro. O cliente não pode ter nenhuma dúvida. A expressão sai de todo texto público.
+2. **Tatuadores pequenos** não podem pagar e tomam tempo. O Guto vai enviar a eles, depois, um e-book com estratégias para começar sozinhos (bio, destaques etc.). O e-book **ainda não existe**, então o site não o promete.
+
+## Decisões
+- **Substituto:** "análise individual". Rótulo: *Raio-X do Posicionamento · gratuito · análise individual · sem senha*. Notas: *Gratuito. Análise individual. Resposta em até {{prazoRaioX}}.* FAQ "Por que é gratuito?": *É assim que entendemos o seu caso antes de falar de qualquer projeto. Como cada análise é individual, atendemos um número limitado de perfis por semana.* SEO do `/raio-x`: "…analisamos o posicionamento do seu Instagram…". Novo guarda: nenhuma página renderiza "à mão".
+- **Triagem na página e no formulário.**
+  - *Página:* o `/raio-x` diz para quem é. Linha abaixo dos motivos: **"Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale."** FAQ novo, depois de "Por que postar mais não resolve?": **"Para quem é o Raio-X?"** / *Para tatuadores, body piercers e estúdios que já têm demanda e querem atrair o cliente que paga o que o trabalho vale. Como cada análise é individual, damos prioridade a quem já está nessa fase.*
+  - *Formulário:* quem marcar **"Até R$ 3.000"** tem o lead **salvo normalmente** (com a faixa), mas vê outra tela de agradecimento, **sem prometer nada**: título "Recebemos os seus dados." e texto "Retornamos pelo WhatsApp que você informou." Sem passos, sem botão de WhatsApp, sem direct. Não menciona e-book, Raio-X nem prazo.
+- **Corte:** só a faixa mais baixa (`FATURAMENTOS[0]`). As demais seguem o fluxo de hoje.
+- **Medição:** quem cai na triagem dispara o evento **`enviar_raio_x_triagem`** (sem faixa e sem origem sensível), **não** `enviar_raio_x`, para não poluir a conversão de anúncios com quem não é o perfil.
+- **Fora de escopo:** criar ou hospedar o e-book; automatizar o envio; mexer na planilha ou no Supabase (não há mudança de schema: a faixa já é salva).
+
+## Tarefas (fatiadas em TDD)
+- [x] [F3-CF-01] Sem "feito à mão": rótulo, notas dos banners (blog, pilar), FAQ, SEO do `/raio-x` e exemplo da story. Testes: textos novos; guarda "à mão" nas páginas `/`, `/raio-x`, `/blog`, pilar e `/obrigado`.
+- [x] [F3-CF-02] Para quem é o Raio-X. Testes: linha no aside; FAQ "Para quem é o Raio-X?" logo depois de "Por que postar mais não resolve?".
+- [x] [F3-CF-03] Triagem na lib: `foraDoPerfil(faturamento)` verdadeiro só para `FATURAMENTOS[0]`. Testes unitários.
+- [x] [F3-CF-04] Tela de agradecimento da triagem. Testes: lead salvo com a faixa; tela diferente (sem `ol`, sem WhatsApp, sem "Raio-X"/e-book); formulário some; evento `enviar_raio_x_triagem` e não `enviar_raio_x`.
+- [x] [F3-CI-01] Faixas acima seguem o fluxo de hoje (tela com 3 passos e `enviar_raio_x`). Triagem sem Supabase configurado e com falha no salvamento (mostra o erro, não o agradecimento). Honeypot continua sem gravar nem medir.
+- [x] [F3-CI-02] Goldens (`/raio-x` não tem) e a11y. `/` e outros sem mudança de HTML.

@@ -67,4 +67,9 @@ describe('AuthorBox', () => {
     expect(w.text()).toContain('Guto Oliveira')
     expect(w.find('a').exists()).toBe(false)
   })
+  it('bio sem "Agenda cheia", com agenda previsível e cliente certo (Fase 2, F2-CF-05)', () => {
+    const t = mount(AuthorBox, { global }).text()
+    expect(t).not.toMatch(/agenda cheia/i)
+    expect(t).toContain('agenda previsível com o cliente certo')
+  })
 })

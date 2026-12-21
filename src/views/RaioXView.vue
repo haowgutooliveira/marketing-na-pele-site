@@ -15,27 +15,28 @@ import { useSeo } from '../composables/useSeo.js'
 useSeo({
   titulo: 'Raio-X do Posicionamento: análise gratuita do seu Instagram | Marketing na Pele',
   descricao:
-    'Tatuador, body piercer ou estúdio: analisamos à mão o posicionamento do seu Instagram e mostramos 3 achados sobre o que atrai ou afasta o cliente certo, mais uma conversa de 20 minutos.',
+    'Tatuador, body piercer ou estúdio: analisamos o posicionamento do seu Instagram e mostramos 3 achados sobre o que atrai ou afasta o cliente certo, mais uma conversa de 20 minutos.',
   caminho: '/raio-x',
 })
 const route = useRoute()
 const origem = computed(() => origemValida(route.query.de))
-const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }]
+const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo' }]
 </script>
 
 <template>
   <HeroEscuro palavra="RAIO-X">
     <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro"
-      >Raio-X do Posicionamento · gratuito · feito à mão · sem senha</span
+      >Raio-X do Posicionamento · gratuito · análise individual · sem senha</span
     >
     <h1 v-reveal
       >O cliente que paga o que você vale já passou pelo seu perfil.
       <span class="traco">O que ele viu?<TracoMarca /></span
     ></h1>
     <p v-reveal class="lead"
-      >Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques,
-      comparamos com os perfis que você admira e mostramos 3 achados sobre o que está atraindo ou afastando o cliente
-      certo. Depois, uma conversa de 20 minutos para explicar cada um. Resposta em até {{ negocio.prazoRaioX }}.</p
+      >O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com
+      quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra
+      o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um.
+      Resposta em até {{ negocio.prazoRaioX }}.</p
     >
     <div v-reveal class="acoes"
       ><a class="btn btn--primario desce" href="#form-raiox">Quero meu Raio-X do Posicionamento</a></div
@@ -47,32 +48,41 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
     <div class="container raiox-grid">
       <div id="form-raiox"><RaioXForm :origem="origem" /></div>
       <aside v-reveal>
-        <h2>O que você recebe</h2>
+        <h2>Por que pedir o seu Raio-X</h2>
         <ol class="beneficios">
           <li
             ><span class="passo__n" aria-hidden="true">01</span
             ><div
-              ><strong>3 achados sobre o seu posicionamento</strong
-              ><span>O que a bio, o feed e os destaques comunicam hoje, e para quem.</span></div
+              ><strong>Entender por que o cliente certo não te chama</strong
+              ><span>Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.</span></div
             ></li
           >
           <li
             ><span class="passo__n" aria-hidden="true">02</span
             ><div
-              ><strong>Comparação com as suas referências</strong
-              ><span>Como os perfis do seu estilo que atraem o cliente certo se posicionam.</span></div
+              ><strong>Parar de adivinhar o que postar</strong
+              ><span
+                >Você sai sabendo quem é o cliente que escolhe o seu trabalho e o que o seu perfil precisa mostrar a
+                ele.</span
+              ></div
             ></li
           >
           <li
             ><span class="passo__n" aria-hidden="true">03</span
             ><div
-              ><strong>Uma conversa de 20 minutos</strong
-              ><span>Por WhatsApp ou vídeo, para explicar cada achado e responder às suas dúvidas.</span></div
+              ><strong>Sair sabendo o que fazer primeiro</strong
+              ><span
+                >Uma conversa de 20 minutos, por WhatsApp ou vídeo, para explicar cada achado e responder às suas
+                dúvidas.</span
+              ></div
             ></li
           >
         </ol>
-        <p class="nota-mono" style="margin-top: 28px"
-          >Gratuito. Feito à mão. Sem senha. Resposta em até {{ negocio.prazoRaioX }}.</p
+        <p class="dica" style="margin-top: 24px"
+          >Para quem já tem trabalho de qualidade e demanda, e quer atrair o cliente que paga o que ele vale.</p
+        >
+        <p class="nota-mono" style="margin-top: 20px"
+          >Gratuito. Análise individual. Sem senha. Resposta em até {{ negocio.prazoRaioX }}.</p
         >
       </aside>
     </div>
@@ -90,8 +100,21 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
         >
         <BaseDetails titulo="Por que é gratuito?"
           ><p
-            >É assim que entendemos o seu caso antes de falar de qualquer projeto. Como a análise é feita à mão,
+            >É assim que entendemos o seu caso antes de falar de qualquer projeto. Como cada análise é individual,
             atendemos um número limitado de perfis por semana.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Por que postar mais não resolve?"
+          ><p
+            >Porque o problema pode estar antes do post: um perfil que mostra bom trabalho, mas não diz para quem ele é.
+            Mais posts de um perfil assim trazem mais contatos do mesmo tipo. O Raio-X do Posicionamento mostra para
+            quem o seu perfil está falando hoje.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Para quem é o Raio-X?"
+          ><p
+            >Para tatuadores, body piercers e estúdios que já têm demanda e querem atrair o cliente que paga o que o
+            trabalho vale. Como cada análise é individual, damos prioridade a quem já está nessa fase.</p
           ></BaseDetails
         >
         <BaseDetails titulo="Precisam da minha senha?"
@@ -104,7 +127,7 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
           ></BaseDetails
         >
         <BaseDetails titulo="Funciona para body piercer e estúdio?"
-          ><p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p></BaseDetails
+          ><p>Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.</p></BaseDetails
         >
       </div>
     </div>
