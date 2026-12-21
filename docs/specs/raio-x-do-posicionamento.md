@@ -56,7 +56,7 @@ Os artigos ganham CTAs para o leitor "levantar a mão" e preencher o formulário
 
 ### Home
 - **Rótulo:** Marketing de performance para tatuagem
-- **H1:** Agenda previsível com o cliente que **paga o que o seu trabalho vale.**
+- **H1:** Agenda Cheia e Previsível com o Cliente que **Paga o que o Seu Trabalho Vale.**
 - **Apoio:** A Marketing na Pele audita quem já atrai o cliente que você quer e cria o seu marketing a partir do que esse público provou que engaja. Sem palpite, sem postar por postar.
 - **CTA hero:** Pedir meu Raio-X do Posicionamento · link secundário "Ver como funciona"
 - **Seção de artigos (logo depois do hero, 6 cards):** "Marketing de performance para tatuagem, sem rodeio" · link "Ver todos os artigos →"
@@ -201,7 +201,7 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
 ## Copy proposta (v3)
 
 ### `/raio-x`
-- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
+- **Apoio:** O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com quem Paga o que o Seu Trabalho Vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um. Resposta em até {{prazoRaioX}}.
 - **Título do bloco lateral:** *O que você recebe* → **Por que pedir o seu Raio-X**
 - **Os 3 itens, como motivos:**
   1. **Entender por que o cliente certo não te chama** / Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.
@@ -217,7 +217,7 @@ O Guto apontou que o site **entrega o segredo**: diz que auditamos "quem já atr
   2. **Definimos o posicionamento.** Estilo, cliente-alvo e a linguagem do seu perfil.
   3. **Desenhamos a jornada.** Do primeiro olhar no Instagram até a agenda marcada e o cliente que volta.
 - **FAQ "Funciona para body piercer e estúdio?":** igual ao `/raio-x`.
-- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda previsível com o cliente que paga o que o seu trabalho vale.
+- **SEO (descrição):** Marketing de performance para tatuadores, body piercers e estúdios. Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.
 
 ### `/metodo`
 - **Apoio do topo:** A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.

@@ -49,10 +49,10 @@ describe('CF-25 Home', () => {
   it('Stage do template, 4 cards de dor, caminho em 3 passos e FAQ', async () => {
     const w = await abrir('/')
     expect(w.find('main .modulo-stage h1').text()).toBe(
-      'Agenda previsível com o cliente que paga o que o seu trabalho vale.',
+      'Agenda Cheia e Previsível com o Cliente que Paga o que o Seu Trabalho Vale.',
     )
     expect(w.find('main .modulo-stage a.btn--secundario').attributes('href')).toBe('/metodo')
-    expect(w.find('main .modulo-stage h1 .traco').text()).toBe('paga o que o seu trabalho vale.')
+    expect(w.find('main .modulo-stage h1 .traco').text()).toBe('Paga o que o Seu Trabalho Vale.')
     expect(w.findAll('.cards-dor__card')).toHaveLength(4)
     expect(w.findAll('.cards-caminho__passo')).toHaveLength(3)
     expect(w.findAll('summary').length).toBeGreaterThanOrEqual(5)
