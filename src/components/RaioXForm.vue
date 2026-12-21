@@ -1,6 +1,14 @@
 <script setup>
 import { reactive, ref, computed, nextTick } from 'vue'
-import { validar, adicionarReferencia, MAX_REFERENCIAS, TIPOS, DORES, FATURAMENTOS } from '../lib/raioxForm.js'
+import {
+  validar,
+  adicionarReferencia,
+  mascararTelefone,
+  MAX_REFERENCIAS,
+  TIPOS,
+  DORES,
+  FATURAMENTOS,
+} from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
 import { track, lerConsentimento } from '../lib/tracking.js'
@@ -96,6 +104,32 @@ async function removerRef(i) {
   erroRef.value = ''
   await nextTick()
   document.getElementById('rx-referencias')?.focus()
+}
+
+// Aplica a máscara a cada edição, mantendo o cursor no mesmo dígito.
+function aoDigitarTelefone(e) {
+  const el = e.target
+  const bruto = el.value
+  const contar = (t) => t.replace(/\D/g, '').length
+  const cresceu = contar(bruto) - contar(f.telefone)
+  let digitos = bruto.replace(/\D/g, '')
+  let k = contar(bruto.slice(0, el.selectionStart ?? bruto.length))
+  // Backspace sobre um separador: remove o dígito anterior em vez de travar
+  if (e.inputType?.startsWith('delete') && cresceu === 0 && k > 0) {
+    digitos = digitos.slice(0, k - 1) + digitos.slice(k)
+    k -= 1
+  }
+  const emBloco = cresceu > 1
+  const mascarado = mascararTelefone(digitos, { permitirDDI: emBloco })
+  f.telefone = mascarado
+  el.value = mascarado
+  let pos = mascarado.length
+  if (!emBloco) {
+    let vistos = 0
+    pos = 0
+    while (pos < mascarado.length && vistos < k) if (/\d/.test(mascarado[pos++])) vistos++
+  }
+  el.setSelectionRange(pos, pos)
 }
 
 async function enviar() {
@@ -298,12 +332,14 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
         <label for="rx-telefone">WhatsApp (com DDD)</label>
         <input
           id="rx-telefone"
-          v-model="f.telefone"
+          :value="f.telefone"
           type="tel"
           inputmode="tel"
+          placeholder="(11) 9 9999 9999"
           autocomplete="tel"
           :aria-invalid="erros.telefone ? 'true' : undefined"
           :aria-describedby="descreve('telefone') || 'dica-telefone'"
+          @input="aoDigitarTelefone"
         />
         <p id="dica-telefone" class="dica">Usamos só para enviar o seu Raio-X.</p>
         <p v-if="erros.telefone" id="erro-telefone" class="erro">{{ erros.telefone }}</p>

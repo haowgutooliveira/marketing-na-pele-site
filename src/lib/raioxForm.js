@@ -45,6 +45,19 @@ export function normalizarTelefone(v = '') {
   return d.length === 10 || d.length === 11 ? d : ''
 }
 
+// Máscara do WhatsApp: celular "(11) 9 9999 9999" (3º dígito 9) ou fixo "(11) 3333 4444".
+// Ao digitar, 55 é DDD (RS); só em colagem/autopreenchimento (permitirDDI) vira DDI e sai.
+export function mascararTelefone(v = '', { permitirDDI = true } = {}) {
+  let d = String(v).replace(/\D/g, '')
+  if (permitirDDI && (d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2)
+  const celular = d[2] === '9'
+  d = d.slice(0, celular ? 11 : 10)
+  if (d.length <= 2) return d ? `(${d}` : ''
+  const r = d.slice(2)
+  const grupos = celular ? [r.slice(0, 1), r.slice(1, 5), r.slice(5, 9)] : [r.slice(0, 4), r.slice(4, 8)]
+  return `(${d.slice(0, 2)}) ${grupos.filter(Boolean).join(' ')}`
+}
+
 // Com a lista do Google ativa, a cidade só vale se veio de uma sugestão escolhida.
 export const ERRO_CIDADE_LISTA = 'Escolha a sua cidade na lista.'
 
@@ -77,7 +90,7 @@ export function validar(entrada = {}, { exigirLista = false } = {}) {
     erros.referencias = `Informe pelo menos ${MIN_REFERENCIAS} perfis de referência (de 3 a ${MAX_REFERENCIAS}).`
   else if (dados.referencias.length > MAX_REFERENCIAS)
     erros.referencias = `Informe no máximo ${MAX_REFERENCIAS} perfis.`
-  if (!dados.telefone) erros.telefone = 'Informe o WhatsApp com DDD, por exemplo (11) 99999-8888.'
+  if (!dados.telefone) erros.telefone = 'Informe o WhatsApp com DDD, por exemplo (11) 9 9999 9999.'
   if (!entrada.consentimento) erros.consentimento = 'Marque a autorização para podermos enviar o seu Raio-X.'
   return { ok: Object.keys(erros).length === 0, erros, dados }
 }

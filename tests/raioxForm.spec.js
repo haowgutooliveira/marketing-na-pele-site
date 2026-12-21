@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   normalizarInsta,
   normalizarTelefone,
+  mascararTelefone,
   validar,
   adicionarReferencia,
   MIN_REFERENCIAS,
@@ -44,6 +45,38 @@ describe('normalizarTelefone (CI-03)', () => {
   it('devolve vazio para número sem DDD, curto ou com letras', () => {
     expect(normalizarTelefone('99999-8888')).toBe('')
     expect(normalizarTelefone('abc')).toBe('')
+  })
+})
+
+describe('mascararTelefone', () => {
+  it('CF-01: celular ganha a máscara (DD) 9 9999 9999 a cada dígito', () => {
+    expect(mascararTelefone('')).toBe('')
+    expect(mascararTelefone('1')).toBe('(1')
+    expect(mascararTelefone('11')).toBe('(11')
+    expect(mascararTelefone('119')).toBe('(11) 9')
+    expect(mascararTelefone('1199999')).toBe('(11) 9 9999')
+    expect(mascararTelefone('11999998888')).toBe('(11) 9 9999 8888')
+  })
+  it('CF-02: fixo (3º dígito diferente de 9) usa (DD) 9999 9999', () => {
+    expect(mascararTelefone('113333')).toBe('(11) 3333')
+    expect(mascararTelefone('1133334444')).toBe('(11) 3333 4444')
+  })
+  it('CF-03: ignora tudo que não é dígito', () => {
+    expect(mascararTelefone('(11) 99999-8888')).toBe('(11) 9 9999 8888')
+    expect(mascararTelefone('abc')).toBe('')
+    expect(mascararTelefone('1a1')).toBe('(11')
+  })
+  it('CF-04: remove o DDI 55 de número colado', () => {
+    expect(mascararTelefone('+55 11 99999-8888')).toBe('(11) 9 9999 8888')
+    expect(mascararTelefone('5511999998888')).toBe('(11) 9 9999 8888')
+    expect(mascararTelefone('551133334444')).toBe('(11) 3333 4444')
+  })
+  it('CI-01: descarta dígitos excedentes (11 no celular, 10 no fixo)', () => {
+    expect(mascararTelefone('119999988889')).toBe('(11) 9 9999 8888')
+    expect(mascararTelefone('11333344445')).toBe('(11) 3333 4444')
+  })
+  it('CI-02: digitando, 55 é DDD (RS) e não DDI', () => {
+    expect(mascararTelefone('559999999999', { permitirDDI: false })).toBe('(55) 9 9999 9999')
   })
 })
 

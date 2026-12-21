@@ -373,3 +373,74 @@ describe('RaioXForm: faturamento mensal (CF-18, CF-19, CI-13)', () => {
     expect(window.dataLayer).toContainEqual({ event: 'enviar_raio_x', origem: '', faturamento: FATURAMENTOS[0] })
   })
 })
+
+describe('RaioXForm: máscara do WhatsApp', () => {
+  const digitar = async (w, valor, extra = {}) => {
+    const el = w.find('#rx-telefone')
+    el.element.value = valor
+    const pos = extra.cursor ?? valor.length
+    el.element.setSelectionRange(pos, pos)
+    await el.trigger('input', extra.inputType ? { inputType: extra.inputType } : {})
+    return el.element
+  }
+  it('CF-05: aplica a máscara a cada tecla', async () => {
+    const w = montar()
+    const campo = w.find('#rx-telefone').element
+    const passos = [
+      ['1', '(1'],
+      ['(11', '(11'],
+      ['(11) 9', '(11) 9'],
+      ['(11) 9 99999', '(11) 9 9999 9'],
+      ['(11) 9 9999 99999', '(11) 9 9999 9999'],
+    ]
+    for (const [digitado, esperado] of passos) {
+      await digitar(w, digitado)
+      expect(campo.value).toBe(esperado)
+    }
+  })
+  it('CF-06: colar +55 11 99999-8888 vira (11) 9 9999 8888', async () => {
+    const w = montar()
+    const campo = await digitar(w, '+55 11 99999-8888')
+    expect(campo.value).toBe('(11) 9 9999 8888')
+  })
+  it('CF-07: apagar só o separador remove o dígito anterior, sem travar', async () => {
+    const w = montar()
+    await digitar(w, '(11) 9')
+    const campo = await digitar(w, '(11)9', { cursor: 4, inputType: 'deleteContentBackward' })
+    expect(campo.value).toBe('(19')
+  })
+  it('CF-08: editar no meio mantém o cursor no lugar', async () => {
+    const w = montar()
+    await digitar(w, '(11) 9 9999 9999')
+    const campo = await digitar(w, '(11) 9 999 9999', { cursor: 10, inputType: 'deleteContentBackward' })
+    expect(campo.value).toBe('(11) 9 9999 999')
+    expect(campo.selectionStart).toBe(10)
+  })
+  it('CF-09: envia só dígitos mesmo com o campo mascarado', async () => {
+    const w = montar()
+    await preencher(w, { telefone: '11999998888' })
+    expect(w.find('#rx-telefone').element.value).toBe('(11) 9 9999 8888')
+    await w.find('form').trigger('submit')
+    expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain('11999998888')
+  })
+  it('CF-10: placeholder e erro usam o novo exemplo', async () => {
+    const w = montar()
+    expect(w.find('#rx-telefone').attributes('placeholder')).toBe('(11) 9 9999 9999')
+    await preencher(w, { telefone: '119999' })
+    await w.find('form').trigger('submit')
+    expect(w.find('#erro-telefone').text()).toContain('(11) 9 9999 9999')
+    expect(document.activeElement.id).toBe('rx-telefone')
+  })
+  it('CI-03: letras são ignoradas', async () => {
+    const w = montar()
+    const campo = await digitar(w, 'abc')
+    expect(campo.value).toBe('')
+  })
+  it('CI-04: mantém inputmode, autocomplete e descrição acessível', () => {
+    const w = montar()
+    const c = w.find('#rx-telefone')
+    expect(c.attributes('inputmode')).toBe('tel')
+    expect(c.attributes('autocomplete')).toBe('tel')
+    expect(c.attributes('aria-describedby')).toBe('dica-telefone')
+  })
+})
