@@ -51,8 +51,8 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
             </picture>
           </div>
           <p class="card-artigo__pilar">Cliente certo e preço</p>
-          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem — e por que a conta não é o seu problema</a></h3>
-          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula — é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
+          <h3><a href="/blog/como-cobrar-mais-tatuagem" class="">Como cobrar mais caro por tatuagem, e por que a conta não é o seu problema</a></h3>
+          <p>Como cobrar mais caro por tatuagem não é uma questão de fórmula, é de posicionamento. Entenda o que separa o tatuador de R$1.500 do de R$300 pelo mesmo tamanho.</p>
           <p class="meta">15 min de leitura</p>
         </article>
         <article class="card-artigo">
@@ -64,7 +64,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
           </div>
           <p class="card-artigo__pilar">Agenda cheia e previsível</p>
           <h3><a href="/blog/agenda-cheia-tatuador" class="">Agenda cheia tatuador: por que indicação e sistema são coisas completamente diferentes</a></h3>
-          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos — e o que fazer com cada um.</p>
+          <p>Quase todo tatuador já teve agenda cheia uma vez. O problema é manter. Entenda por que agenda cheia por indicação e por sistema são mecanismos opostos, e o que fazer com cada um.</p>
           <p class="meta">14 min de leitura</p>
         </article>
         <article class="card-artigo">
@@ -100,7 +100,7 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
           </div>
           <p class="card-artigo__pilar">Agenda cheia e previsível</p>
           <h3><a href="/blog/agenda-vazia-tatuador" class="">Agenda vazia em julho: por que o tatuador cheio em janeiro perde clientes no inverno (e como sair desse ciclo)</a></h3>
-          <p>Agenda vazia em julho não é azar — é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com Agenda cheia e previsível do que oscila todo ano.</p>
+          <p>Agenda vazia em julho não é azar, é um padrão estrutural. Entenda a sazonalidade da tatuagem no Brasil e o que separa o tatuador com Agenda cheia e previsível do que oscila todo ano.</p>
           <p class="meta">16 min de leitura</p>
         </article>
       </div>
@@ -296,10 +296,10 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
       <div class="comparar">
         <div><span class="mono-dim">Raio-X do Posicionamento · gratuito</span><strong>Mostra onde está o problema.</strong>
           <ul>
-            <li><span>—</span>3 achados sobre o posicionamento</li>
-            <li><span>—</span>Quem é o cliente que escolhe o seu trabalho</li>
-            <li><span>—</span>Conversa de 20 min</li>
-            <li><span>—</span>Resposta em até 5 dias úteis</li>
+            <li><span>·</span>3 achados sobre o posicionamento</li>
+            <li><span>·</span>Quem é o cliente que escolhe o seu trabalho</li>
+            <li><span>·</span>Conversa de 20 min</li>
+            <li><span>·</span>Resposta em até 5 dias úteis</li>
           </ul>
         </div>
         <div class="comparar--azul"><span class="mono-dim">Diagnóstico de Território</span><strong>Mostra o caminho.</strong>
