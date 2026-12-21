@@ -80,6 +80,17 @@
       }
     },
     {
+      "component": "SecaoTextoEscuro",
+      "data": {
+        "titulo": "Não é o seu trabalho. É para quem o seu perfil fala.",
+        "texto": "O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.",
+        "cta": {
+          "texto": "Ver para quem o meu perfil fala",
+          "posicao": "causa"
+        }
+      }
+    },
+    {
       "component": "ModuloTextoImagem",
       "data": {
         "titulo": "O método Agenda por Evidência, em 3 passos",
