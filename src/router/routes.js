@@ -1,6 +1,10 @@
 export const routes = [
   { path: '/', component: () => import('../views/HomeView.vue') },
-  { path: '/raio-x', component: () => import('../views/RaioXView.vue'), meta: { semMenu: true } },
+  {
+    path: '/raio-x',
+    component: () => import('../views/RaioXView.vue'),
+    meta: { semMenu: true, ctaForm: '#form-raiox' },
+  },
   { path: '/obrigado', component: () => import('../views/ObrigadoView.vue'), meta: { semMenu: true, noindex: true } },
   { path: '/diagnostico', component: () => import('../views/DiagnosticoView.vue') },
   { path: '/metodo', component: () => import('../views/MetodoView.vue') },

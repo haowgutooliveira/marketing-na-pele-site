@@ -50,6 +50,13 @@ describe('LP /raio-x nova', () => {
     expect(w.find('header .logo-marca img').exists()).toBe(true)
     expect(w.find('nav[aria-label="Principal"]').exists()).toBe(false)
   })
+  it('CF-06: a barra do /raio-x leva direto ao formulário; /obrigado fica só com a logo', async () => {
+    const w = await abrir('/raio-x')
+    expect(w.find('header a.btn[href="#form-raiox"]').exists()).toBe(true)
+    expect(w.find('#form-raiox form').exists()).toBe(true)
+    const o = await abrir('/obrigado')
+    expect(o.find('header a.btn').exists()).toBe(false)
+  })
   it('CI-04: nenhuma copy proibida (método, promessa ou voz de equipe)', async () => {
     const t = texto(await abrir('/raio-x')).toLowerCase()
     for (const p of [

@@ -665,6 +665,8 @@ main:focus { outline: none; }
 @media (max-width: 899px) {
   :root { --cab: 60px; }
   .cab--menu .cab__in { flex-wrap: nowrap; }
+  .cab .logo-marca { font-size: 1.05rem; }
+  .cab .btn { min-height: 44px; padding: 8px 14px; font-size: .9rem; }
   .cab--menu .cab__menu { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--tinta); border-radius: 6px; background: transparent; cursor: pointer; }
   .cab__menu span, .cab__menu span::before, .cab__menu span::after { display: block; width: 20px; height: 2px; background: var(--tinta); transition: transform .2s; }
   .cab__menu span { position: relative; }

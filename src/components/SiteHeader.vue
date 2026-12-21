@@ -2,8 +2,11 @@
 import { ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CtaButton from './base/CtaButton.vue'
+import BaseButton from './base/BaseButton.vue'
 import LogoMarca from './base/LogoMarca.vue'
-defineProps({ reduzido: Boolean })
+import { track } from '../lib/tracking.js'
+defineProps({ reduzido: Boolean, ctaForm: { type: String, default: '' } }) // ctaForm: âncora do formulário (só no cabeçalho reduzido)
+const clicouForm = () => track('clique_cta', { posicao: 'topo-form', origem: '' })
 
 // No celular o menu e o CTA ficam num painel aberto pelo botão. O botão só existe depois do mount: no pré-render
 // (e sem JavaScript) o cabeçalho segue com os links e o CTA à vista.
@@ -55,6 +58,9 @@ const fechar = () => {
           <CtaButton texto="Pedir Raio-X" posicao="topo" />
         </div>
       </template>
+      <BaseButton v-for="a in reduzido && ctaForm ? [ctaForm] : []" :key="a" :href="a" @click="clicouForm"
+        >Pedir Raio-X</BaseButton
+      >
     </div>
   </header>
 </template>

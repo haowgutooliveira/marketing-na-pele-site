@@ -98,6 +98,29 @@ describe('SiteHeader reduzido (CI-01)', () => {
   })
 })
 
+describe('SiteHeader do /raio-x: CTA fixo para o formulário (CF-06, CI-03)', () => {
+  it('reduzido com `ctaForm`: logo e um botão que leva ao formulário, sem menu', async () => {
+    window.dataLayer = []
+    const { w } = await montar({ reduzido: true, ctaForm: '#form-raiox' })
+    const links = w.findAll('header a.btn')
+    expect(links).toHaveLength(1)
+    expect(links[0].attributes('href')).toBe('#form-raiox')
+    expect(links[0].text()).toContain('Pedir Raio-X')
+    expect(w.find('nav').exists()).toBe(false)
+    expect(w.find('button').exists()).toBe(false)
+    await links[0].trigger('click')
+    expect(window.dataLayer).toContainEqual({ event: 'clique_cta', posicao: 'topo-form', origem: '' })
+  })
+  it('reduzido sem `ctaForm` (ex.: /obrigado) continua só com a logo', async () => {
+    const { w } = await montar({ reduzido: true })
+    expect(w.findAll('header a.btn')).toHaveLength(0)
+  })
+  it('cabeçalho completo ignora `ctaForm` (o CTA é o do painel, para /raio-x)', async () => {
+    const { w } = await montar({ ctaForm: '#form-raiox' })
+    expect(w.findAll('header a.btn').map((a) => a.attributes('href'))).toEqual(['/raio-x'])
+  })
+})
+
 describe('SiteHeader acessível (CI-02)', () => {
   for (const aberto of [false, true]) {
     it(`sem violações com o menu ${aberto ? 'aberto' : 'fechado'}`, async () => {

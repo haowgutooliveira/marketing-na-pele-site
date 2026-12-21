@@ -2,6 +2,7 @@ import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
 import { routes } from './router/routes.js'
 import { track } from './lib/tracking.js'
+import { comportamentoRolagem } from './lib/rolagem.js'
 import './assets/main.css'
 
 export const createApp = ViteSSG(
@@ -9,7 +10,7 @@ export const createApp = ViteSSG(
   {
     routes,
     base: import.meta.env.BASE_URL,
-    scrollBehavior: (to, from, saved) => saved || (to.hash ? { el: to.hash, behavior: 'smooth' } : { top: 0 }),
+    scrollBehavior: comportamentoRolagem,
   },
   ({ router, isClient }) => {
     if (!isClient) return
