@@ -20,7 +20,7 @@ useSeo({
 })
 const route = useRoute()
 const origem = computed(() => origemValida(route.query.de))
-const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }]
+const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Cliente certo' }]
 </script>
 
 <template>
@@ -33,9 +33,9 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
       <span class="traco">O que ele viu?<TracoMarca /></span
     ></h1>
     <p v-reveal class="lead"
-      >Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques para
-      descobrir para quem o seu perfil está falando hoje, comparamos com os perfis que você admira e mostramos 3 achados
-      sobre o que está atraindo ou afastando o cliente certo. Depois, uma conversa de 20 minutos para explicar cada um.
+      >O cliente decide em segundos, olhando o seu perfil, antes de mandar a primeira mensagem. Se o perfil não fala com
+      quem paga o que o seu trabalho vale, ele passa reto, ou chega pedindo desconto. O Raio-X do Posicionamento mostra
+      o que está acontecendo no seu e por quê. Você recebe 3 achados e uma conversa de 20 minutos para entender cada um.
       Resposta em até {{ negocio.prazoRaioX }}.</p
     >
     <div v-reveal class="acoes"
@@ -48,27 +48,33 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
     <div class="container raiox-grid">
       <div id="form-raiox"><RaioXForm :origem="origem" /></div>
       <aside v-reveal>
-        <h2>O que você recebe</h2>
+        <h2>Por que pedir o seu Raio-X</h2>
         <ol class="beneficios">
           <li
             ><span class="passo__n" aria-hidden="true">01</span
             ><div
-              ><strong>3 achados sobre o seu posicionamento</strong
-              ><span>O que a bio, o feed e os destaques comunicam hoje, e para quem.</span></div
+              ><strong>Entender por que o cliente certo não te chama</strong
+              ><span>Os 3 achados mostram o que o seu perfil comunica hoje, e para quem.</span></div
             ></li
           >
           <li
             ><span class="passo__n" aria-hidden="true">02</span
             ><div
-              ><strong>Comparação com as suas referências</strong
-              ><span>Como os perfis do seu estilo que atraem o cliente certo se posicionam.</span></div
+              ><strong>Parar de adivinhar o que postar</strong
+              ><span
+                >Você sai sabendo quem é o cliente que escolhe o seu trabalho e o que o seu perfil precisa mostrar a
+                ele.</span
+              ></div
             ></li
           >
           <li
             ><span class="passo__n" aria-hidden="true">03</span
             ><div
-              ><strong>Uma conversa de 20 minutos</strong
-              ><span>Por WhatsApp ou vídeo, para explicar cada achado e responder às suas dúvidas.</span></div
+              ><strong>Sair sabendo o que fazer primeiro</strong
+              ><span
+                >Uma conversa de 20 minutos, por WhatsApp ou vídeo, para explicar cada achado e responder às suas
+                dúvidas.</span
+              ></div
             ></li
           >
         </ol>
@@ -112,7 +118,7 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
           ></BaseDetails
         >
         <BaseDetails titulo="Funciona para body piercer e estúdio?"
-          ><p>Sim. A análise considera o seu tipo de serviço e os perfis de referência da sua área.</p></BaseDetails
+          ><p>Sim. A leitura considera o seu tipo de serviço e o cliente que você quer atender.</p></BaseDetails
         >
       </div>
     </div>

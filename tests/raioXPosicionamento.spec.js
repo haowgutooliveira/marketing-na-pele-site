@@ -33,7 +33,9 @@ describe('CF-01: LP /raio-x com a copy do Raio-X do Posicionamento', () => {
     expect(textoLimpo(main.querySelector('h1'))).toBe(
       'O cliente que paga o que você vale já passou pelo seu perfil. O que ele viu?',
     )
-    expect(main.querySelector('.lead').textContent).toContain('Peça o Raio-X do Posicionamento do seu Instagram.')
+    expect(main.querySelector('.lead').textContent).toContain(
+      'O Raio-X do Posicionamento mostra o que está acontecendo',
+    )
     expect(main.querySelector('.lead').textContent).toContain(`Resposta em até ${negocio.prazoRaioX}.`)
     expect(textoLimpo(main.querySelector('a[href="#form-raiox"]'))).toBe('Quero meu Raio-X do Posicionamento')
   })
