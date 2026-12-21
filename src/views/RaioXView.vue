@@ -146,7 +146,7 @@ const FAQ = [
 </script>
 
 <template>
-  <HeroEscuro palavra="RAIO-X" data-secao="hero">
+  <HeroEscuro palavra="RAIO-X" class="hero-raiox" data-secao="hero">
     <span v-reveal class="rotulo rotulo--amarelo rotulo--escuro"
       >Raio-X do Posicionamento · gratuito · análise individual · sem senha</span
     >
@@ -246,11 +246,6 @@ const FAQ = [
           <p>Cada Raio-X é individual. Quando a semana enche, os próximos pedidos entram na fila da seguinte.</p>
         </div>
         <p class="nota-mono">Gratuito. Análise individual. Sem senha. Resposta em até {{ negocio.prazoRaioX }}.</p>
-        <ul class="raiox-check">
-          <li>Gratuito, sem compromisso</li>
-          <li>Não pedimos a sua senha</li>
-          <li>Seus dados ficam só com a gente (<RouterLink to="/privacidade">privacidade</RouterLink>)</li>
-        </ul>
       </aside>
       <div id="form-raiox"><RaioXForm :origem="origem" /></div>
     </div>
