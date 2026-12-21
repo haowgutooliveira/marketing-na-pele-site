@@ -160,6 +160,13 @@ exports[`Golden das telas > HTML e metadados de / não mudam > main 1`] = `
       </div>
     </div>
   </section>
+  <section class="secao secao--escura">
+    <div class="container">
+      <h2>Não é o seu trabalho. É para quem o seu perfil fala.</h2>
+      <p class="lead" style="max-width: 58ch;">O seu Instagram mostra bom trabalho, mas não diz para quem ele é. A bio fala do que você faz, o feed mostra de tudo, e o perfil atrai qualquer um, inclusive quem pede desconto. Por isso postar mais não resolve sozinho. O Raio-X do Posicionamento mostra para quem o seu perfil está falando hoje.</p>
+      <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver para quem o meu perfil fala</a></div>
+    </div>
+  </section>
   <section class="secao modulo-texto-imagem modulo-texto-imagem--esquerda" aria-labelledby="v-1">
     <div class="modulo-texto-imagem__in container-larga">
       <div class="modulo-texto-imagem__texto">
@@ -333,6 +340,7 @@ exports[`Golden das telas > HTML e metadados de /diagnostico não mudam > main 1
     <div class="container">
       <h2>Prazo e valor</h2>
       <p class="lead" style="max-width: 58ch;">Entregamos em 10 dias úteis depois da confirmação. O valor é informado na conversa do Raio-X, e se você seguir para o projeto, o Diagnóstico entra como parte dele.</p>
+      <!--v-if-->
     </div>
   </section>
   <section class="secao">
@@ -395,16 +403,26 @@ exports[`Golden das telas > HTML e metadados de /metodo não mudam > main 1`] = 
       <h1 id="v-0">Agenda por Evidência
         <!--v-if-->
       </h1>
-      <p class="lead">A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.</p>
+      <p class="lead">Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.</p>
       <div class="acoes"><a href="/raio-x" class="btn btn--primario">Ver isso aplicado no meu perfil</a>
         <!--v-if-->
       </div>
     </div>
   </section>
-  <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-1">
+  <section class="secao modulo-texto" aria-labelledby="v-1">
+    <div class="container">
+      <h2 id="v-1">Por que postar mais não resolve</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+      <div class="corpo">
+        <p>Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas <strong>não diz para quem ele é</strong>. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.</p>
+        <p>O efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga "é comigo". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.</p>
+        <p>A Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer.</p>
+      </div>
+    </div>
+  </section>
+  <section class="secao modulo-texto-imagem modulo-texto-imagem--direita" aria-labelledby="v-2">
     <div class="modulo-texto-imagem__in container-larga">
       <div class="modulo-texto-imagem__texto">
-        <h2 id="v-1">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
+        <h2 id="v-2">Como funciona</h2><!-- eslint-disable-next-line vue/no-v-html -- markdownSeguro: html:false, sem HTML cru do conteúdo -->
         <div class="corpo">
           <ol>
             <li><strong>Auditamos o mercado.</strong> Concorrentes diretos, indiretos e referências que já atendem o cliente que você quer atrair.</li>
