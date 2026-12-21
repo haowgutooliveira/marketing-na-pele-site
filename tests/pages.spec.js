@@ -37,7 +37,7 @@ describe('Navegação consistente (WCAG 3.2.3)', () => {
   it('o menu principal tem a mesma ordem em todas as páginas', async () => {
     const ordem = async (p) => (await abrir(p)).findAll('nav[aria-label="Principal"] a').map((a) => a.text())
     const a = await ordem('/')
-    expect(a).toEqual(['Blog', 'Método', 'Diagnóstico'])
+    expect(a).toEqual(['Método', 'Diagnóstico', 'Blog'])
     expect(await ordem('/blog')).toEqual(a)
     expect(await ordem('/metodo')).toEqual(a)
   })

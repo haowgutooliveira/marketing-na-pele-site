@@ -13,9 +13,9 @@ defineProps({ reduzido: Boolean })
       <template v-if="!reduzido">
         <nav aria-label="Principal">
           <ul>
-            <li><RouterLink to="/blog">Blog</RouterLink></li>
             <li><RouterLink to="/metodo">Método</RouterLink></li>
             <li><RouterLink to="/diagnostico">Diagnóstico</RouterLink></li>
+            <li><RouterLink to="/blog">Blog</RouterLink></li>
           </ul>
         </nav>
         <CtaButton texto="Pedir Raio-X" posicao="topo" />
