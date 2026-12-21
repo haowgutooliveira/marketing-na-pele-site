@@ -32,6 +32,7 @@ main:focus { outline: none; }
 .secao--claro { background: var(--claro); }
 .secao--escura { background: var(--tinta); color: var(--papel); }
 .secao--escura .lead, .secao--escura p { color: var(--claro-escuro); }
+.secao--escura .acoes { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
 .grid-2 { display: grid; gap: clamp(40px, 5vw, 80px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
 .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); color: var(--suave); max-width: 60ch; }
 .rotulo { display: inline-flex; align-items: center; gap: 12px; font: 500 .8rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }

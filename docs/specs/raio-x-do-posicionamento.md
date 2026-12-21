@@ -137,7 +137,7 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 - **Não citar a @tattoofamily.studio** nem "aprendiz". **Sem Raio-X de exemplo.**
 - **Hero da home não muda** (mudou no PR #16). A P.U.V. de contraste vai para o `/metodo`.
 - **Home:** seção nova da causa **depois do mural**, em faixa escura (`SecaoTextoEscuro`), com CTA.
-- **Kit:** `SecaoTextoEscuro` ganha a prop opcional `cta` (`{ texto?, posicao? }`, via `CtaButton`), também aceita no JSON. Sem `cta`, o HTML é o mesmo de hoje (o Diagnóstico não muda).
+- **Kit:** `SecaoTextoEscuro` ganha a prop opcional `cta` (`{ texto?, posicao? }`, via `CtaButton`), também aceita no JSON. Sem `cta`, nada muda na tela (o Diagnóstico ganha só o marcador invisível `<!--v-if-->` do Vue, como o `/metodo` na Fase 1).
 - **`/metodo`:** apoio do topo vira a P.U.V.; bloco novo (`ModuloTextoCompleto`) "Por que postar mais não resolve" **antes** de "Como funciona".
 - **Termos proibidos (guarda):** só afirmações de risco sobre nós mesmos. "Agenda cheia" continua permitida (nome do pilar e o FAQ "Vocês prometem agenda cheia?"). Uso crítico em artigo ("cursos prometem lotar a agenda") é permitido.
 - **Sem promessa de frequência sem prova:** nada de "a maioria dos perfis" ou "em X perfis analisados" até existirem Raio-X feitos.
@@ -165,14 +165,14 @@ A Fase 1 trocou a captação para o Raio-X do Posicionamento. A Fase 2 dá ao si
 - **AuthorBox:** "...a ter uma Agenda cheia e previsível com os clientes certos." → "...a ter uma agenda previsível com o cliente certo."
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [F2-CF-01] `SecaoTextoEscuro` com `cta` opcional (componente + validador do JSON). Testes: com `cta`, renderiza o botão com o texto e a posição e dispara `clique_cta`; sem `cta`, nenhum botão (HTML do Diagnóstico igual ao golden).
+- [ ] [F2-CF-01] `SecaoTextoEscuro` com `cta` opcional (componente + validador do JSON). Testes: com `cta`, renderiza o botão com o texto e a posição e dispara `clique_cta`; sem `cta`, nenhum botão (o golden do Diagnóstico muda só pelo marcador `<!--v-if-->`).
 - [ ] [F2-CF-02] Home com a seção da causa depois do mural. Testes: título e texto da spec; a seção vem logo depois do mural e antes do método; botão "Ver para quem o meu perfil fala" leva a `/raio-x` com `posicao=causa`; o hero não muda.
 - [ ] [F2-CF-03] `/raio-x`. Testes: apoio contém "para quem o seu perfil está falando hoje"; FAQ "Por que postar mais não resolve?" vem logo depois de "Por que é gratuito?" e cita "não diz para quem ele é".
 - [ ] [F2-CF-04] `/metodo`. Testes: apoio do topo é a P.U.V.; bloco "Por que postar mais não resolve" vem antes de "Como funciona" e cita "não diz para quem ele é" e "Agenda por Evidência".
 - [ ] [F2-CF-05] Voz. Testes: o sucesso do formulário diz "para a gente" e não cita "Guto"; o AuthorBox não tem "Agenda cheia" e tem "agenda previsível com o cliente certo"; o byline "Por Guto Oliveira" continua no artigo.
 - [ ] [F2-CI-01] Guarda de termos. Testes: varredura de `src/` (sem `__tests__`) e `index.html` sem: "o único/a única" + agência/método; "somos os primeiros/pioneiros/únicos"; "ajudamos/vamos/garantimos ... lotar"; "nossa equipe"; "nossos especialistas"; "tattoofamily"; "aprendiz"; e o termo interno "sem destinatário" (não vai ao ar). O uso crítico dos artigos continua passando.
 - [ ] [F2-CI-02] Voz plural nas páginas de captação. Testes: `/raio-x` e `/obrigado` renderizados não citam "Guto" (o byline do artigo é fora de captação).
-- [ ] [F2-CI-03] Goldens e a11y. Testes: snapshots de `/` e `/metodo` atualizados com justificativa no commit; `/diagnostico` **sem** mudança; axe sem violações em `/`, `/raio-x` e `/metodo`.
+- [ ] [F2-CI-03] Goldens e a11y. Testes: snapshots de `/` e `/metodo` atualizados com justificativa no commit; `/diagnostico` só com o marcador `<!--v-if-->`; axe sem violações em `/`, `/raio-x` e `/metodo`.
 
 ## Fora do escopo (registrado)
 - SEO da home ("Agenda cheia e previsível com os clientes certos") e o lead do `/blog`: continuam. Avaliar numa próxima spec.
