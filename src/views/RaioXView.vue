@@ -33,9 +33,10 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
       <span class="traco">O que ele viu?<TracoMarca /></span
     ></h1>
     <p v-reveal class="lead"
-      >Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques,
-      comparamos com os perfis que você admira e mostramos 3 achados sobre o que está atraindo ou afastando o cliente
-      certo. Depois, uma conversa de 20 minutos para explicar cada um. Resposta em até {{ negocio.prazoRaioX }}.</p
+      >Peça o Raio-X do Posicionamento do seu Instagram. Analisamos à mão a sua bio, o seu feed e os seus destaques para
+      descobrir para quem o seu perfil está falando hoje, comparamos com os perfis que você admira e mostramos 3 achados
+      sobre o que está atraindo ou afastando o cliente certo. Depois, uma conversa de 20 minutos para explicar cada um.
+      Resposta em até {{ negocio.prazoRaioX }}.</p
     >
     <div v-reveal class="acoes"
       ><a class="btn btn--primario desce" href="#form-raiox">Quero meu Raio-X do Posicionamento</a></div
@@ -92,6 +93,13 @@ const fotos = [FOTO_HERO.raiox, { ...FOTO_HERO.cliente, legenda: 'Referência' }
           ><p
             >É assim que entendemos o seu caso antes de falar de qualquer projeto. Como a análise é feita à mão,
             atendemos um número limitado de perfis por semana.</p
+          ></BaseDetails
+        >
+        <BaseDetails titulo="Por que postar mais não resolve?"
+          ><p
+            >Porque o problema pode estar antes do post: um perfil que mostra bom trabalho, mas não diz para quem ele é.
+            Mais posts de um perfil assim trazem mais contatos do mesmo tipo. O Raio-X do Posicionamento mostra para
+            quem o seu perfil está falando hoje.</p
           ></BaseDetails
         >
         <BaseDetails titulo="Precisam da minha senha?"
