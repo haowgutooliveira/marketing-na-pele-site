@@ -16,6 +16,10 @@ export const FATURAMENTOS = [
   'Acima de R$ 15.000',
 ]
 
+// Triagem: quem marca a faixa mais baixa ainda não é o perfil do Raio-X (Fase 3 da spec).
+// O lead é salvo normalmente; só muda a tela de agradecimento.
+export const foraDoPerfil = (faturamento) => faturamento === FATURAMENTOS[0]
+
 export function normalizarInsta(v = '') {
   const t = String(v).trim()
   if (!t) return ''

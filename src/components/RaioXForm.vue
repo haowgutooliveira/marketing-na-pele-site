@@ -8,6 +8,7 @@ import {
   TIPOS,
   DORES,
   FATURAMENTOS,
+  foraDoPerfil,
 } from '../lib/raioxForm.js'
 import { urlEnvio } from '../lib/whatsapp.js'
 import { negocio } from '../data/negocio.js'
@@ -53,6 +54,7 @@ const f = reactive({
   consentimento: false,
   website: '', // honeypot: pessoas não veem nem preenchem
 })
+const triagem = ref(false) // faixa mais baixa: agradece sem prometer o Raio-X
 const refTexto = ref('')
 const erroRef = ref('')
 const cheio = computed(() => f.referencias.length >= MAX_REFERENCIAS)
@@ -164,6 +166,11 @@ async function enviar() {
       return
     }
   }
+  if (foraDoPerfil(r.dados.faturamento)) {
+    triagem.value = true
+    track('enviar_raio_x_triagem')
+    return
+  }
   envio.value = urlEnvio(r.dados, { numero: props.numero, origem: props.origem })
   // a faixa de faturamento só vai à medição com aceite no aviso (o GTM carrega sempre)
   const aceitou = lerConsentimento(window.localStorage) === 'aceito'
@@ -187,7 +194,14 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
 
 <template>
   <div class="raiox">
-    <form v-show="!envio" novalidate class="form" @submit.prevent="enviar" @input="aoEditar" @change="aoEditar">
+    <form
+      v-show="!envio && !triagem"
+      novalidate
+      class="form"
+      @submit.prevent="enviar"
+      @input="aoEditar"
+      @change="aoEditar"
+    >
       <ol class="form__etapas" aria-label="Etapas"
         ><li>01 Preencha</li
         ><li>02 Envie pelo WhatsApp</li
@@ -387,6 +401,11 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
         salvando ? 'Enviando...' : 'Quero meu Raio-X'
       }}</BaseButton>
     </form>
+
+    <section v-if="triagem" class="sucesso" data-teste="triagem" aria-labelledby="titulo-triagem">
+      <h2 id="titulo-triagem">Recebemos os seus dados.</h2>
+      <p>Retornamos pelo WhatsApp que você informou.</p>
+    </section>
 
     <section v-if="envio" class="sucesso" data-teste="sucesso" aria-labelledby="titulo-sucesso">
       <h2 id="titulo-sucesso">Quase lá. Falta só enviar a sua aplicação.</h2>
