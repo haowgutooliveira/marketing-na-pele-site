@@ -23,7 +23,7 @@ const MIGRADAS = [
   {
     arquivo: 'metodo.json',
     rota: '/metodo',
-    modulos: ['ModuloStage', 'ModuloTextoImagem', 'SecaoJornada'],
+    modulos: ['ModuloStage', 'ModuloTextoCompleto', 'ModuloTextoImagem', 'SecaoJornada'],
     stage: true,
   },
   {

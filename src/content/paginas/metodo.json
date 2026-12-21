@@ -10,7 +10,7 @@
       "data": {
         "titulo": "Agenda por Evidência",
         "nivel": 1,
-        "apoio": "A maioria do marketing para tatuador começa por postar mais. O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.",
+        "apoio": "Enquanto o mercado promete resultado e esconde o processo, mostramos o processo: auditamos quem já atrai o seu cliente e criamos o seu marketing a partir do que esse público já provou que engaja.",
         "imagem": {
           "src": "/fotos/20.jpg",
           "alt": "Tatuador preparando o equipamento"
@@ -19,6 +19,13 @@
           "texto": "Ver isso aplicado no meu perfil",
           "posicao": "topo"
         }
+      }
+    },
+    {
+      "component": "ModuloTextoCompleto",
+      "data": {
+        "titulo": "Por que postar mais não resolve",
+        "texto": "Tem um problema que nenhuma quantidade de post resolve: um perfil que mostra bom trabalho, mas **não diz para quem ele é**. A bio descreve o que você faz, não quem deve te procurar. O feed mistura estilos, tamanhos e propostas. Os destaques respondem dúvidas que ninguém tem.\n\nO efeito é o contrário do que você quer: quem pede desconto não vê nada que o afaste, e quem paga o que o trabalho vale não encontra nada que diga \"é comigo\". Mais posts de um perfil assim trazem mais contatos do mesmo tipo.\n\nA Agenda por Evidência começa por aí: antes do próximo post, descobrimos com quem o seu perfil precisa falar, a partir dos perfis que já atraem o cliente que você quer."
       }
     },
     {
