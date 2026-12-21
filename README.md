@@ -69,6 +69,29 @@ Regras do conteúdo:
   `{{negocio.instagramHandle}}`. Marcador fora dessa lista quebra a validação.
 - **JSON-LD** por nome em `seo.jsonld` (hoje só `"organizacao"`); `"noindex": true` tira a página do Google.
 
+## Como escrever um artigo do blog
+
+Cada artigo é um arquivo em `src/content/blog/<slug>.md`, com frontmatter e texto em markdown (sem HTML cru):
+
+```markdown
+---
+titulo: Bio do Instagram para tatuador: o que ela diz antes do feed
+seoTitulo: Bio do Instagram para tatuador: o que ela diz antes do feed
+resumo: Descrição curta para o Google e para a prévia do link.
+emTrintaSegundos: Primeiro ponto.|Segundo ponto.|Terceiro ponto.
+pilar: instagram-que-converte
+data: 2026-12-21
+slug: bio-instagram-tatuador
+---
+```
+
+- **Capa:** a foto de destaque de cada artigo fica em `FOTO_ARTIGO`, em `src/data/fotos.js` (chave = slug, com `src` e `alt`).
+- **Imagem no texto:** `![texto alternativo](/fotos/artigo/arquivo.jpg "legenda opcional")`. O texto alternativo é obrigatório (sem ele o build falha). A imagem vira `<figure>` com AVIF/WebP gerados por `scripts/imagens.js`; arquivo `.svg` (infográfico) é exibido inteiro, sem recorte.
+- **Vídeo do YouTube:** uma linha própria, `::youtube[ID de 11 caracteres] legenda`. Carrega por `youtube-nocookie` e só ao entrar na tela; ID fora do padrão quebra o build.
+- **Link para outro artigo:** `[texto](/blog/slug-do-outro)`. A base do site (GitHub Pages) e a barra final são acrescentadas sozinhas.
+- **Prévia ao compartilhar o link (Open Graph):** `scripts/og.js` gera `public/og/<slug>.jpg` (1200x630) a partir da capa de cada artigo, mais `padrao.jpg` para as demais páginas. Roda sozinho no `dev` e no `build`; a pasta `public/og` não vai para o git.
+- Depois de escrever, rode `npm run test:unit`: os testes conferem que toda imagem citada existe em `public/`.
+
 ## Google Tag Manager
 
 Defina `VITE_GTM_ID` (ver `.env.example`; em produção, em `vars` do GitHub Actions). O GTM carrega em todas as páginas, com ou sem aceite no banner de cookies (só a faixa de faturamento do Raio-X depende do aceite); GA4, Pixel e demais tags são configurados dentro do contêiner.
