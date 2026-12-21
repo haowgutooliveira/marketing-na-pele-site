@@ -631,13 +631,13 @@ main:focus { outline: none; }
 .secao--escura .jornada-abas__painel .jornada-abas__bloco--escuro .jornada-abas__rotulo { color: var(--amarelo); }
 @media (max-width: 420px) { .jornada-abas__aba { padding: 14px; } .jornada-abas__aba strong { font-size: 1.2rem; } }
 .secao-duvidas { background: var(--papel); }
-.secao-duvidas .cab-home .lead { max-width: 36ch; }
 .secao-linha-passos { background: var(--claro); border-top: 1px solid var(--linha); }
-.secao-linha-passos .cab-home h2 { max-width: 20ch; }
 .secao-linha-passos__destaque { color: var(--azul); }
 .secao-para-quem h2 { max-width: 18ch; margin: 18px 0 40px; }
 .secao-para-quem__listas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.secao-para-quem .lista-filtro ul { gap: 10px; }
+.secao-para-quem .lista-filtro, .secao-para-quem .lista-filtro ul { display: grid; grid-template-rows: subgrid; row-gap: 10px; }
+.secao-para-quem .lista-filtro { grid-row: span 4; }
+.secao-para-quem .lista-filtro ul { grid-row: span 3; }
 .secao-para-quem .lista-filtro li { position: relative; padding: 18px 20px 18px 48px; border-radius: 6px; }
 .secao-para-quem .lista-filtro li::before { position: absolute; left: 20px; font-weight: 700; }
 .secao-para-quem .lista-filtro--sim li { background: var(--amarelo); color: var(--tinta); font-weight: 600; }
