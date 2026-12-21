@@ -264,7 +264,7 @@ describe('RaioXForm: perfis de referência', () => {
     await preencher(w)
     await w.find('form').trigger('submit')
     expect(decodeURIComponent(w.find('a[href^="https://wa.me"]').attributes('href'))).toContain(
-      'Perfis para analisar: @ref.um, @ref.dois, @ref.tres',
+      'Perfis do meu mercado: @ref.um, @ref.dois, @ref.tres',
     )
   })
   it('Enter no campo não envia o formulário', async () => {

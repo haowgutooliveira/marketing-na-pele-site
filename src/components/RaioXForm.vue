@@ -247,10 +247,9 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
         </div>
       </div>
       <div class="campo">
-        <label for="rx-referencias">Perfis de referência para analisarmos (de 3 a {{ MAX_REFERENCIAS }})</label>
+        <label for="rx-referencias">Perfis do seu mercado (de 3 a {{ MAX_REFERENCIAS }})</label>
         <p id="dica-ref" class="dica"
-          >Perfis do Instagram que já atendem bem o cliente que você quer atrair. Digite o @ e aperte Enter, espaço,
-          vírgula ou ponto e vírgula.</p
+          >Tatuadores ou estúdios que você acompanha. Digite o @ e aperte Enter, espaço, vírgula ou ponto e vírgula.</p
         >
         <div class="chips-ref" :class="{ 'chips-ref--erro': erroRefVisivel }">
           <div v-for="(r, i) in f.referencias" :key="r" class="chip" data-teste="chip">
