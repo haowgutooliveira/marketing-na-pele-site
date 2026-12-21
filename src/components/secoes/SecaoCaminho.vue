@@ -11,13 +11,14 @@ defineProps({
   // [{ selo?, meta, titulo, texto, destaque?, cta?: { texto?, posicao? }, link?: { texto, para } }]
   passos: { type: Array, required: true },
   nota: { type: String, default: '' },
+  fundo: { type: String, default: 'azul', validator: (v) => ['azul', 'claro'].includes(v) },
 })
 </script>
 
 <template>
-  <section class="secao secao--azul secao-caminho">
+  <section :class="['secao', fundo === 'azul' ? 'secao--azul' : 'secao-caminho--claro', 'secao-caminho']">
     <div class="container">
-      <span v-if="rotulo" class="rotulo rotulo--amarelo">{{ rotulo }}</span>
+      <span v-if="rotulo" :class="['rotulo', { 'rotulo--amarelo': fundo === 'azul' }]">{{ rotulo }}</span>
       <h2 v-reveal>{{ titulo }}</h2>
       <CardsCaminho v-reveal :passos="passos">
         <template #acao="{ passo }">

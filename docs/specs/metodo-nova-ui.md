@@ -46,23 +46,23 @@ em 3 passos com foto e a jornada em 6 rótulos). A /auditoria-UX da /metodo (not
 - Reutilizados: SecaoComparar, SecaoFaq, SecaoCtaFinal, CardsCaminho, ListaFiltro.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-K1] `JornadaAbas` — Testes: 1ª aba selecionada e só o 1º painel visível depois de montar; clique e setas
+- [x] [CF-K1] `JornadaAbas` — Testes: 1ª aba selecionada e só o 1º painel visível depois de montar; clique e setas
   (→, ←, Home, End) trocam a aba, o foco e o painel; `aria-controls`/`aria-labelledby` ligados; sem violações axe.
-- [ ] [CF-K2] `PilhaCamadas` — Testes: `ol` com um item por camada, número, título e texto; destaque no item marcado.
-- [ ] [CF-K3] `CardsEntrega` com `numero` e `entrega` opcionais — Testes: sem número não há `.cards-entrega__n`; com
+- [x] [CF-K2] `PilhaCamadas` — Testes: `ol` com um item por camada, número, título e texto; destaque no item marcado.
+- [x] [CF-K3] `CardsEntrega` com `numero` e `entrega` opcionais — Testes: sem número não há `.cards-entrega__n`; com
   `entrega` aparece "Você recebe:"; o HTML de quem não usa não muda (goldens).
-- [ ] [CF-01] Hero — Testes: H1 "Agenda por Evidência", apoio de hoje, CTA ao Raio-X, link #jornada, 3 camadas.
-- [ ] [CF-02] Contraste — Testes: frase e as 2 colunas (marketing comum × Agenda por Evidência).
-- [ ] [CF-03] Causa — Testes: sem bio/feed/destaques; contém "não dizer para quem ele é" e a frase de fecho aprovada.
-- [ ] [CF-04] Fases — Testes: rótulo "Como funciona", 3 cards Entender/Posicionar/Implantar, cada um com "Você recebe:".
-- [ ] [CF-05] Jornada — Testes: seção #jornada com 6 abas na ordem Atrair → Recomendação.
-- [ ] [CF-06] Compromissos — Testes: 4 cards, com "10 dias úteis", "Relatório todo mês", "sem multa" e "30 dias".
-- [ ] [CF-07] Por onde começar — Testes: 3 passos, CTA do Raio-X com `posicao=caminho`, link para /diagnostico.
-- [ ] [CF-08] FAQ e CTA final — Testes: as 5 perguntas novas; CTA final ao /raio-x.
-- [ ] [CF-09] Ordem das seções — Testes: hero, contraste, causa, fases, jornada, compromissos, caminho, FAQ, final;
+- [x] [CF-01] Hero — Testes: H1 "Agenda por Evidência", apoio de hoje, CTA ao Raio-X, link #jornada, 3 camadas.
+- [x] [CF-02] Contraste — Testes: frase e as 2 colunas (marketing comum × Agenda por Evidência).
+- [x] [CF-03] Causa — Testes: sem bio/feed/destaques; contém "não dizer para quem ele é" e a frase de fecho aprovada.
+- [x] [CF-04] Fases — Testes: rótulo "Como funciona", 3 cards Entender/Posicionar/Implantar, cada um com "Você recebe:".
+- [x] [CF-05] Jornada — Testes: seção #jornada com 6 abas na ordem Atrair → Recomendação.
+- [x] [CF-06] Compromissos — Testes: 4 cards, com "10 dias úteis", "Relatório todo mês", "sem multa" e "30 dias".
+- [x] [CF-07] Por onde começar — Testes: 3 passos, CTA do Raio-X com `posicao=caminho`, link para /diagnostico.
+- [x] [CF-08] FAQ e CTA final — Testes: as 5 perguntas novas; CTA final ao /raio-x.
+- [x] [CF-09] Ordem das seções — Testes: hero, contraste, causa, fases, jornada, compromissos, caminho, FAQ, final;
   testes antigos da /metodo e o golden de /metodo atualizados de propósito.
-- [ ] [CI-01] Copy proibida — Testes: a /metodo não contém bio, feed, destaques, auditamos, engajamento, referências,
+- [x] [CI-01] Copy proibida — Testes: a /metodo não contém bio, feed, destaques, auditamos, engajamento, referências,
   lotar, R$, à mão, nossa equipe.
-- [ ] [CI-02] Conteúdo inválido — Testes: `validarPagina` recusa `SecaoJornadaAbas` sem `etapas` e `SecaoHeroCamadas`
+- [x] [CI-02] Conteúdo inválido — Testes: `validarPagina` recusa `SecaoJornadaAbas` sem `etapas` e `SecaoHeroCamadas`
   sem `camadas`.
-- [ ] [CI-03] Acessibilidade — Testes: axe da /metodo sem violações; um só H1.
+- [x] [CI-03] Acessibilidade — Testes: axe da /metodo sem violações; um só H1.

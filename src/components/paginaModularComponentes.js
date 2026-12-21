@@ -20,6 +20,9 @@ import SecaoDores from './secoes/SecaoDores.vue'
 import SecaoCausa from './secoes/SecaoCausa.vue'
 import SecaoDiferenciais from './secoes/SecaoDiferenciais.vue'
 import SecaoCaminho from './secoes/SecaoCaminho.vue'
+import SecaoHeroCamadas from './secoes/SecaoHeroCamadas.vue'
+import SecaoFases from './secoes/SecaoFases.vue'
+import SecaoJornadaAbas from './secoes/SecaoJornadaAbas.vue'
 
 export const COMPONENTES = {
   ModuloStage,
@@ -42,4 +45,7 @@ export const COMPONENTES = {
   SecaoCausa,
   SecaoDiferenciais,
   SecaoCaminho,
+  SecaoHeroCamadas,
+  SecaoFases,
+  SecaoJornadaAbas,
 }

@@ -10,6 +10,8 @@ defineProps({
   texto: { type: String, required: true },
   cta: { type: Object, default: null }, // { texto?, posicao? } → CtaButton (Raio-X)
   itens: { type: Array, default: () => [] }, // [{ numero, texto }]
+  // parágrafo em destaque depois do texto; v-for sobre lista de 0 ou 1 item (em vez de v-if) não deixa <!--v-if--> no HTML
+  fecho: { type: String, default: '' },
 })
 </script>
 
@@ -20,6 +22,7 @@ defineProps({
         <span v-if="rotulo" class="rotulo rotulo--amarelo rotulo--escuro">{{ rotulo }}</span>
         <h2 v-reveal>{{ titulo }}</h2>
         <p class="lead">{{ texto }}</p>
+        <p v-for="f in fecho ? [fecho] : []" :key="f" class="secao-causa__fecho">{{ f }}</p>
         <div v-if="cta" class="acoes"
           ><CtaButton v-bind="cta.texto ? { texto: cta.texto } : {}" :posicao="cta.posicao || 'causa'"
         /></div>

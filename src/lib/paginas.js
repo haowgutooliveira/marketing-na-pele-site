@@ -112,6 +112,7 @@ export const MODULOS = {
       texto: campo('texto', true),
       cta: campo('objeto'),
       itens: campo('lista'),
+      fecho: campo('texto'),
     },
   },
   SecaoDiferenciais: {
@@ -129,6 +130,32 @@ export const MODULOS = {
       titulo: campo('texto', true),
       passos: campo('lista', true),
       nota: campo('texto'),
+      fundo: campo('texto'),
+    },
+  },
+  // módulos da /metodo nova (docs/specs/metodo-nova-ui.md)
+  SecaoHeroCamadas: {
+    campos: {
+      titulo: campo('texto', true),
+      nivel: campo('numero'),
+      rotulo: campo('texto'),
+      destaque: campo('texto'),
+      apoio: campo('texto'),
+      imagem: campo('imagem', true),
+      cta: campo('objeto'),
+      link: campo('objeto'),
+      camadas: campo('lista', true),
+    },
+  },
+  SecaoFases: {
+    campos: { rotulo: campo('texto'), titulo: campo('texto', true), itens: campo('lista', true) },
+  },
+  SecaoJornadaAbas: {
+    campos: {
+      rotulo: campo('texto'),
+      titulo: campo('texto', true),
+      lead: campo('texto'),
+      etapas: campo('lista', true),
     },
   },
   SecaoCtaFinal: {

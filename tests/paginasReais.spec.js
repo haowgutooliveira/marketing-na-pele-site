@@ -24,7 +24,17 @@ const MIGRADAS = [
   {
     arquivo: 'metodo.json',
     rota: '/metodo',
-    modulos: ['ModuloStage', 'ModuloTextoCompleto', 'ModuloTextoImagem', 'SecaoJornada'],
+    modulos: [
+      'SecaoHeroCamadas',
+      'SecaoComparar',
+      'SecaoCausa',
+      'SecaoFases',
+      'SecaoJornadaAbas',
+      'SecaoDiferenciais',
+      'SecaoCaminho',
+      'SecaoFaq',
+      'SecaoCtaFinal',
+    ],
     stage: true,
   },
   {

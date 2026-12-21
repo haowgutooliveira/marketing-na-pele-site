@@ -280,16 +280,16 @@ describe('F2-CF-04: /metodo abre pela causa', () => {
       'A maioria do marketing para tatuador começa por postar mais. O nosso começa por entender o cliente que você quer atender, para o seu perfil falar com ele.',
     )
   })
+  // Nova UI da /metodo (docs/specs/metodo-nova-ui.md, CF-03): a causa vem antes das fases ("Como funciona").
   it('o bloco "Por que postar mais não resolve" vem antes de "Como funciona"', async () => {
     await abrir('/metodo')
-    const h2 = [...document.querySelectorAll('main h2')]
-    const causa = h2.find((h) => h.textContent.trim() === 'Por que postar mais não resolve')
-    const como = h2.find((h) => h.textContent.trim() === 'Como funciona')
-    expect(causa).toBeDefined()
-    expect(antes(causa, como)).toBe(true)
-    const bloco = causa.closest('section')
-    expect(bloco.textContent).toContain(CAUSA)
-    expect(bloco.textContent).toContain('Agenda por Evidência')
+    const causa = document.querySelector('main .secao-causa')
+    const fases = document.querySelector('main .secao-fases')
+    expect(causa.querySelector('h2').textContent.trim()).toBe('Por que postar mais não resolve')
+    expect(fases.querySelector('.rotulo').textContent.trim()).toBe('Como funciona')
+    expect(antes(causa, fases)).toBe(true)
+    expect(causa.textContent).toContain(CAUSA)
+    expect(causa.textContent).toContain('Agenda por Evidência')
   })
 })
 
@@ -386,17 +386,17 @@ describe('F2b-CF-02: home sem o "como"', () => {
 })
 
 describe('F2b-CF-03: /metodo sem o "como"', () => {
-  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 passos novos', async () => {
+  // Nova UI da /metodo (docs/specs/metodo-nova-ui.md, CF-03 e CF-04): "Como funciona" virou as 3 fases.
+  it('o bloco da causa fecha entendendo o cliente, e "Como funciona" tem 3 fases', async () => {
     const w = await abrir('/metodo')
     const bloco = w.findAll('section').find((s) => s.text().includes('Por que postar mais não resolve'))
     expect(bloco.text()).toContain(
       'antes do próximo post, entendemos quem é o cliente que você quer atender e o que faz ele escolher você.',
     )
-    const passos = w.findAll('.modulo-texto-imagem ol li').map((l) => l.text())
-    expect(passos).toEqual([
-      'Entendemos o seu cliente ideal. O que o leva a escolher um tatuador e o que o faz desistir, no mercado em que ele está.',
-      'Definimos a comunicação. Estilo, cliente-alvo e linguagem do seu perfil.',
-      'Desenhamos e implantamos a jornada. Seis etapas, do primeiro olhar à recomendação.',
+    expect(w.findAll('.secao-fases .cards-entrega__item h3').map((h) => h.text())).toEqual([
+      'Entender',
+      'Posicionar',
+      'Implantar',
     ])
   })
 })
