@@ -33,3 +33,14 @@ export const ComRotulo = {
     destaque: 'paga o que o seu trabalho vale.',
   },
 }
+
+// Selos abaixo das ações e coluna lateral pelo slot padrão (a Home usa com a AgendaComparativa)
+export const ComSelosELateral = {
+  args: { nivel: 1, cta: { posicao: 'hero' }, selos: ['Só tatuagem', 'Começa grátis'] },
+  render: (args) => ({
+    components: { ModuloStage },
+    setup: () => ({ args }),
+    template:
+      '<ModuloStage v-bind="args"><div style="background: #fbfaf7; padding: 40px; border-radius: 10px">Coluna lateral</div></ModuloStage>',
+  }),
+}

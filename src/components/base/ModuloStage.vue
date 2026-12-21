@@ -23,13 +23,21 @@ const props = defineProps({
   cta: { type: Object, default: null },
   // { texto, para } — link interno secundário ao lado do CTA (o "link" do Stage/TextImage do template)
   link: { type: Object, default: null },
+  // frases curtas com ✓ abaixo das ações (ex.: "Começa grátis")
+  selos: { type: Array, default: () => [] },
 })
+// Selos e coluna lateral (slot padrão) usam v-for sobre uma lista de 0 ou 1 item em vez de v-if: sem eles, o Vue
+// não deixa o comentário <!--v-if--> no HTML, e as páginas que não os usam continuam idênticas (golden).
+const listaSelos = computed(() => (props.selos.length ? [props.selos] : []))
 const idTitulo = useId()
 const temTitulo = computed(() => textoPreenchido(props.titulo))
 </script>
 
 <template>
-  <section class="modulo-stage" :aria-labelledby="temTitulo ? idTitulo : undefined">
+  <section
+    :class="['modulo-stage', { 'modulo-stage--com-lateral': $slots.default }]"
+    :aria-labelledby="temTitulo ? idTitulo : undefined"
+  >
     <BaseImagem
       class="modulo-stage__foto"
       :src="imagem.src"
@@ -47,6 +55,10 @@ const temTitulo = computed(() => textoPreenchido(props.titulo))
         <CtaButton v-if="cta" v-bind="cta.texto ? { texto: cta.texto } : {}" :posicao="cta.posicao || 'stage'" />
         <BaseButton v-if="link" :to="link.para" variante="secundario">{{ link.texto }}</BaseButton>
       </div>
+      <ul v-for="lista in listaSelos" :key="lista.length" class="modulo-stage__selos">
+        <li v-for="s in lista" :key="s">{{ s }}</li>
+      </ul>
+      <div v-for="n in $slots.default ? [1] : []" :key="n" class="modulo-stage__lateral"><slot /></div>
     </div>
   </section>
 </template>
