@@ -392,7 +392,7 @@ const descreve = (c) => (erros.value[c] ? `erro-${c}` : undefined)
     <section v-if="envio" class="sucesso" data-teste="sucesso" aria-labelledby="titulo-sucesso">
       <h2 id="titulo-sucesso">Quase lá. Falta só enviar a sua aplicação.</h2>
       <ol>
-        <li>Envie a mensagem abaixo para o Guto.</li>
+        <li>Envie a mensagem abaixo para a gente.</li>
         <li>Analisamos o seu perfil público em até {{ negocio.prazoRaioX }}.</li>
         <li>Você recebe os 3 achados e marcamos uma conversa de 20 minutos.</li>
       </ol>
