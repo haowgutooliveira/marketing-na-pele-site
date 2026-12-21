@@ -685,6 +685,10 @@ main:focus { outline: none; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .cab__menu span, .cab__menu span::before, .cab__menu span::after { transition: none; } }
 
+.bloco-tema { margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: calc(var(--cab) + 16px); }
+.bloco-tema h2 { margin: 12px 0 8px; }
+.bloco-tema .card-artigo { margin-top: 28px; max-width: 470px; }
+.bloco-tema .blog-lista { margin-top: 28px; }
 /* hero mobile */
 @media (max-width: 899px) {
   .modulo-stage::before { background: linear-gradient(0deg, rgba(20, 20, 20, .94) 0%, rgba(20, 20, 20, .78) 55%, rgba(20, 20, 20, .7) 100%); }

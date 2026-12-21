@@ -136,7 +136,7 @@ describe('CF-07 / CI-04: banner na listagem do blog', () => {
       const banners = document.querySelectorAll('main .banner-cta')
       expect(banners).toHaveLength(1)
       expect(banners[0].matches('[data-teste="cta-lista"]')).toBe(true)
-      const cards = [...document.querySelectorAll('main .card-artigo')]
+      const cards = [...document.querySelectorAll('main #tema .card-artigo')] // a hero fixa também tem um cartão
       expect(cards.length).toBeLessThanOrEqual(3)
       expect(antes(cards.at(-1), banners[0])).toBe(true)
     })
