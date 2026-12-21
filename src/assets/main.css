@@ -432,6 +432,42 @@ main:focus { outline: none; }
 .cards-entrega__item--destaque { background: var(--tinta); color: var(--papel); }
 .cards-entrega__item--destaque p { color: var(--claro-escuro); }
 .cards-entrega__item--destaque .cards-entrega__n { color: var(--amarelo); }
+/* Kit da nova /metodo: jornada em abas, pilha de camadas e a entrega dentro do card */
+.jornada-abas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
+.jornada-abas__lista { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.jornada-abas__lista li { display: grid; gap: 6px; padding: 18px 20px; border: 1px solid #3a3733; border-radius: 6px; color: var(--claro-escuro); }
+.jornada-abas__lista strong { font: 800 1.5rem/1 var(--display); font-stretch: 80%; color: var(--papel); }
+.jornada-abas__n { font: 500 .75rem/1 var(--mono); letter-spacing: .08em; }
+.jornada-abas__abas { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.jornada-abas__aba { display: flex; flex-direction: column; gap: 6px; min-height: 88px; padding: 16px 18px; border: 2px solid #3a3733; border-radius: 6px; background: transparent; color: var(--papel); font-family: inherit; text-align: left; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.jornada-abas__aba strong { font: 800 1.5rem/1 var(--display); font-stretch: 80%; }
+.jornada-abas__aba[aria-selected='true'] { border-color: var(--amarelo); background: var(--amarelo); color: var(--tinta); }
+.jornada-abas__aba:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+.jornada-abas__painel { display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 3vw, 40px); border-radius: 10px; background: var(--claro); color: var(--tinta); box-shadow: clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px) 0 var(--azul); }
+.jornada-abas__titulo { display: flex; align-items: baseline; gap: 16px; margin: 0; font: 800 2.5rem/1 var(--display); font-stretch: 76%; }
+.jornada-abas__titulo .jornada-abas__n { font: 900 4.5rem/.8 var(--display); font-stretch: 66%; color: var(--azul); letter-spacing: 0; }
+.jornada-abas__bloco { display: grid; gap: 8px; padding: 18px 20px; border-radius: 6px; background: var(--papel); }
+.jornada-abas__bloco p { margin: 0; font-size: 1.2rem; }
+.jornada-abas__bloco--escuro { background: var(--tinta); color: var(--papel); }
+.jornada-abas__rotulo { font: 500 .75rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.jornada-abas__bloco--escuro .jornada-abas__rotulo { color: var(--amarelo); }
+.jornada-abas__barra { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: auto; }
+.jornada-abas__barra span { height: 6px; border-radius: 3px; background: var(--linha); }
+.jornada-abas__barra .jornada-abas__barra--ativa { background: var(--azul); }
+@media (prefers-reduced-motion: reduce) { .jornada-abas__aba { transition: none; } }
+.pilha-camadas { list-style: none; margin: 0; padding: 0; width: min(100%, 460px); display: flex; flex-direction: column; gap: 12px; }
+.pilha-camadas__item { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; padding: 22px 24px; border-radius: 8px; background: var(--claro); color: var(--tinta); box-shadow: 10px 10px 0 var(--azul); }
+.pilha-camadas__item:nth-child(2) { margin-left: 24px; }
+.pilha-camadas__item:nth-child(3) { margin-left: 48px; }
+.pilha-camadas__item--destaque { background: var(--amarelo); }
+.pilha-camadas__n { font: 900 3.25rem/.85 var(--display); font-stretch: 68%; color: var(--azul); }
+.pilha-camadas__item--destaque .pilha-camadas__n { color: var(--tinta); }
+.pilha-camadas__titulo { display: block; font: 800 1.4rem/1.1 var(--display); font-stretch: 82%; }
+.pilha-camadas__texto { font-size: .95rem; color: var(--suave); }
+.pilha-camadas__item--destaque .pilha-camadas__texto { color: var(--tinta); }
+@media (max-width: 560px) { .pilha-camadas__item:nth-child(n) { margin-left: 0; } }
+.cards-entrega__item .cards-entrega__entrega { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--linha); font-size: .95rem; color: var(--tinta); }
+.cards-entrega__item--destaque .cards-entrega__entrega { border-top-color: #3a3733; color: var(--papel); }
 .lista-filtro { display: grid; gap: 14px; align-content: start; }
 .lista-filtro__titulo { margin: 0; font: 500 .8rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amarelo); }
 .lista-filtro ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }

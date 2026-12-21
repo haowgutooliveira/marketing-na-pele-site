@@ -20,3 +20,13 @@ export const ComDestaque = {
   },
 }
 export const SemDestaque = { args: { itens: [{ numero: '01', titulo: 'Item único', texto: 'Texto.' }] } }
+
+// Sem número e com a linha "Você recebe:" (a /metodo usa nas 3 fases)
+export const ComEntrega = {
+  args: {
+    itens: [
+      { titulo: 'Fase um', texto: 'O que acontece nesta fase.', entrega: 'o primeiro entregável.' },
+      { titulo: 'Fase dois', texto: 'O que acontece nesta fase.', entrega: 'o segundo entregável.' },
+    ],
+  },
+}
