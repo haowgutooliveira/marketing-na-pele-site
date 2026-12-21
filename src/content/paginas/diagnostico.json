@@ -1,7 +1,7 @@
 {
   "seo": {
     "titulo": "Diagnóstico de Território | Marketing na Pele",
-    "descricao": "Auditoria dos perfis que já atraem o seu cliente ideal e um plano de posicionamento e conteúdo feito a partir dos dados.",
+    "descricao": "Plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal.",
     "caminho": "/diagnostico"
   },
   "components": [
@@ -11,7 +11,7 @@
         "titulo": "Pare de adivinhar o que postar. Veja o que o seu cliente ideal",
         "destaque": "já provou que quer.",
         "nivel": 1,
-        "apoio": "O Diagnóstico de Território audita de 5 a 8 perfis do seu estilo que já atraem o cliente que você quer, e entrega um plano de posicionamento e conteúdo feito a partir desses dados.",
+        "apoio": "O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.",
         "imagem": {
           "src": "/fotos/03.jpg",
           "alt": "Máquina de tatuagem em uso"
@@ -26,7 +26,7 @@
       "component": "SecaoComparar",
       "data": {
         "frase": "A maioria do marketing para tatuador começa por postar mais.",
-        "fraseDestaque": "O nosso começa por descobrir o que o seu cliente ideal já mostrou que quer ver.",
+        "fraseDestaque": "O nosso começa por entender o cliente que você quer atender.",
         "colunas": [
           {
             "rotulo": "Raio-X do Posicionamento · gratuito",
@@ -34,7 +34,7 @@
             "simbolo": "—",
             "itens": [
               "3 achados sobre o posicionamento",
-              "Comparação com as suas referências",
+              "Quem é o cliente que escolhe o seu trabalho",
               "Conversa de 20 min",
               "Resposta em até {{negocio.prazoRaioX}}"
             ]
@@ -45,8 +45,8 @@
             "simbolo": "→",
             "destaque": true,
             "itens": [
-              "Auditoria de 5 a 8 perfis de referência do seu estilo",
-              "Mapa do que o seu público-alvo já engajou",
+              "Leitura aprofundada do cliente que escolhe o seu trabalho",
+              "O que leva esse cliente a escolher você, e o que o faz desistir",
               "Plano de posicionamento e de conteúdo, por escrito",
               "Conversa de devolutiva para explicar cada ponto"
             ]
@@ -58,7 +58,7 @@
       "component": "ModuloTextoImagem",
       "data": {
         "titulo": "O que você recebe",
-        "texto": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.\n\n- Auditoria de 5 a 8 perfis de referência do seu estilo.\n- Mapa do que o seu público-alvo já engajou.\n- Plano de posicionamento e de conteúdo, por escrito.\n- Conversa de devolutiva para explicar cada ponto.",
+        "texto": "Para tatuadores, body piercers e estúdios de tatuagem com trabalho de qualidade e demanda, mas agenda irregular.\n\n- Leitura aprofundada do cliente que escolhe o seu trabalho.\n- O que leva esse cliente a escolher você, e o que o faz desistir.\n- Plano de posicionamento e de conteúdo, por escrito.\n- Conversa de devolutiva para explicar cada ponto.",
         "imagem": {
           "src": "/fotos/28.jpg",
           "alt": "Tatuador trabalhando no estúdio"

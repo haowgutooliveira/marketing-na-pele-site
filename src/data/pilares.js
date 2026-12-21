@@ -55,7 +55,7 @@ export const CTA_POR_PILAR = {
   },
   'autoridade-e-posicionamento': {
     titulo: 'Por que o cliente escolhe outro tatuador do mesmo estilo?',
-    botao: 'Comparar o meu perfil com as referências',
+    botao: 'Ver onde o meu perfil se confunde',
   },
 }
 export const CTA_PADRAO = { titulo: 'Quer ver isso no seu perfil?', botao: 'Pedir meu Raio-X do Posicionamento' }

@@ -417,7 +417,7 @@ describe('F2b-CF-04: /diagnostico sem o "como"', () => {
       'O Diagnóstico de Território entrega um plano de posicionamento e de conteúdo para o seu perfil, feito a partir de quem é o seu cliente ideal e do que o faz escolher você.',
     )
     expect(w.find('.frase-grande').text()).toContain('O nosso começa por entender o cliente que você quer atender.')
-    const itens = w.findAll('.comparar li').map((l) => l.text())
+    const itens = w.findAll('.comparar li').map((l) => l.text().replace(/^[—→]/, ''))
     expect(itens).toContain('Quem é o cliente que escolhe o seu trabalho')
     expect(itens).toContain('Leitura aprofundada do cliente que escolhe o seu trabalho')
     expect(itens).toContain('O que leva esse cliente a escolher você, e o que o faz desistir')
